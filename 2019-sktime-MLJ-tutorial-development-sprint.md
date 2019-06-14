@@ -3,7 +3,7 @@ The [Alan Turing Institute](https://turing.ac.uk) is developing ML/AI toolboxes,
 * the sktime Python package.
 
 # Aims
-The aims of this joint development sprint is to:
+The aims of this joint development sprint are to:
 * Conduct first-line user testing of our latest stable version,
 * Create tutorials,
 * Improve documentation,
