@@ -16,7 +16,7 @@ tbc
 # Potential projects
 
 ## Time series classification
-* ** Workshop Project 1: Time Series Classification with Deep Learning.** Lead James Large. 
+* **Workshop Project 1: Time Series Classification with Deep Learning.** Lead James Large. 
 https://github.com/alan-turing-institute/sktime/projects/5
 
 Deep learning has become the most popular approach for time series classification. In this project we wish to provide an interface between sktime and keras that makes it easy to develop alternative network structures within the same framework we use for other classification algorithms. List of tasks is here
