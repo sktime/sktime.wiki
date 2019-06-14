@@ -16,27 +16,30 @@ tbc
 # Potential projects
 
 ## Time series classification
-* Workshop Project 1: Time Series Classification with Deep Learning. Lead James Large. 
+* ** Workshop Project 1: Time Series Classification with Deep Learning.** Lead James Large. 
 https://github.com/alan-turing-institute/sktime/projects/5
 
 Deep learning has become the most popular approach for time series classification. In this project we wish to provide an interface between sktime and keras that makes it easy to develop alternative network structures within the same framework we use for other classification algorithms. List of tasks is here
 For background, the starting point is this paper 
 https://arxiv.org/abs/1809.04356
 the lead author, Hassan Fawaz, has begun the integration. 
-* Workshop Project 2 Time Series Classification with Shapelets. Lead David Guijo
+* **Workshop Project 2 Time Series Classification with Shapelets.** Lead David Guijo
 https://github.com/alan-turing-institute/sktime/projects/6
 Shapelets are a popular time series data mining primitive. We use them as a transform (overlap with project 5). Other popular uses are as a forest and as a form of convolution. There is some shapelet functionality already in sktime. This project will look at standardising this, then porting in popular variants, such as Shapelet Forest 
 paper (https://dl.acm.org/citation.cfm?id=2992709) repo (https://github.com/isakkarlsson/wildboar)
 
-* Workshop Project 3 Time Series Classification with Dictionary Based Classifiers. Lead Matthew Middlehurst.
+* **Workshop Project 3 Time Series Classification with Dictionary Based Classifiers**. Lead Matthew Middlehurst.
 https://github.com/alan-turing-institute/sktime/projects/7
 dictionary based classifiers count the frequency of patterns, then classify based on the similarity of a series. For each series, the steps involve running a sliding window across the whole series. For each window, the sub-time series is discretised into a word (sequence of discrete symbols). A count is made of the occurrence of each word, and the resulting histogram is used as features to classify. A good visual is here (https://www2.informatik.hu-berlin.de/~schaefpa/boss/).
 This project will involve adding the functionality of three algorithms to sktime. 
 1) Bag-of-Patterns (BoP)  (http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.444.177&rep=rep1&type=pdf)
 2) Bag-of-SFA-Symbols (BOSS) (https://www2.informatik.hu-berlin.de/~schaefpa/boss.pdf)
 3) Word ExtrAction for time SEries cLassification (WEASEL)  (https://arxiv.org/pdf/1701.07681.pdf)
+The author of the last two papers, Patrick Schäfer <patrick.schaefer@hu-berlin.de> is happy to help. There is a python implementation here to use as a comparison https://github.com/johannfaouzi/pyts/tree/master/pyts
 
-
+* **Workshop Project 4: Time Series to Series Transformers** Lead Tony Bagnall
+Many time series tasks are based on transformation. This project will involve the inclusion of many popular transformation based techniques. This is a good project for those getting started, as most transformations can be performed by interfacing to sklearn.  
+https://github.com/alan-turing-institute/sktime/projects/7
 
 ## Forecasting
 * Implement pipeline and transformer functionality for classical forecasting,
