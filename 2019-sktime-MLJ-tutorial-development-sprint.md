@@ -15,27 +15,23 @@ The aims of this joint development sprint are to:
 **Day 1 – Introductions, tutorials, user testing.**
 
 * 9-10am arrival, registration, breakfast
-arrival: Torrington Place 1-19, ground floor, main entrance reception, please wait in lobby
 
-* 10am-11:00am: welcome, introduction rounds (what bring to table, expectations, interest), overview of week
+*arrival*: Torrington Place 1-19, ground floor, main entrance reception, please wait in lobby
 
-FIREWALK
-
-* 11am – 12:30noon: (short) Julia intro, MLJ intro
-
-LUNCH
-
+* 10am-11:00am: welcome, introduction rounds (what bring to table, expectations, interest), overview of week, fire walk
+* 11am – 12:30pm: (short) Julia intro, MLJ intro
+* 12:30pm: lunch
 * 1:30-2:30pm: MLJ user testing
-2:30pm – 4pm: time series learning intro, (short) scikit-learn reminder, sktime intro 4pm – 5pm: sktime user testing
-Evening: dinner/social
+* 2:30pm – 4pm: time series learning intro, (short) scikit-learn reminder, sktime intro 4pm – 5pm: sktime user testing
+* Evening: dinner/social
 
 **Day 2 – API overview, writing new models, contributing interfaced models**
 * 10am – 10:45am: ML APIs, with focus on “joint principles”; contrib via Github
 * 10:45am – 11:30am: MLJ/sktime interfaces, interfacing models, models to interface (medium difficulty projects)
 * 11:30am: discussion of projects, brainstorming and coordination (split in groups) 11:30am – 5pm: user testing/ model implementation
-* 12:30am lunch
+* 12:30pm: lunch
 * 4pm: joint design questions discussion
-Evening: dinner
+* Evening: dinner
 
 **Day 3 – special projects**
 * 10-11am: “MLJ special projects part I”: tutorial & todos -> Turing.jl integration 11am – 1pm: work + lunch
