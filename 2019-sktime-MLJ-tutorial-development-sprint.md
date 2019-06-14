@@ -25,6 +25,8 @@ https://arxiv.org/abs/1809.04356
 the lead author, Hassan Fawaz, has begun the integration. 
 * Workshop Project 2
 https://github.com/alan-turing-institute/sktime/projects/6
+Shapelets are a popular time series data mining primitive. We use them as a transform (overlap with project 5). Other popular uses are as a forest and as a form of convolution. There is some shapelet functionality already in sktime. This project will look at standardising this, then porting in popular variants, such as Shapelet Forest 
+paper (https://dl.acm.org/citation.cfm?id=2992709) repo (https://github.com/isakkarlsson/wildboar)
 
 
 ## Forecasting
