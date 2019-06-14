@@ -15,7 +15,7 @@ tbc
 
 # Potential projects
 
-## Time series classification,
+## Time series classification
 * Advance time series classification code to proper research tool,
 * Integration of deep learning methods interfacing keras.
 
