@@ -23,10 +23,19 @@ Deep learning has become the most popular approach for time series classificatio
 For background, the starting point is this paper 
 https://arxiv.org/abs/1809.04356
 the lead author, Hassan Fawaz, has begun the integration. 
-* Workshop Project 2
+* Workshop Project 2 Time Series Classification with Shapelets. Lead David Guijo
 https://github.com/alan-turing-institute/sktime/projects/6
 Shapelets are a popular time series data mining primitive. We use them as a transform (overlap with project 5). Other popular uses are as a forest and as a form of convolution. There is some shapelet functionality already in sktime. This project will look at standardising this, then porting in popular variants, such as Shapelet Forest 
 paper (https://dl.acm.org/citation.cfm?id=2992709) repo (https://github.com/isakkarlsson/wildboar)
+
+* Workshop Project 3 Time Series Classification with Dictionary Based Classifiers. Lead Matthew Middlehurst.
+https://github.com/alan-turing-institute/sktime/projects/7
+dictionary based classifiers count the frequency of patterns, then classify based on the similarity of a series. For each series, the steps involve running a sliding window across the whole series. For each window, the sub-time series is discretised into a word (sequence of discrete symbols). A count is made of the occurrence of each word, and the resulting histogram is used as features to classify. A good visual is here (https://www2.informatik.hu-berlin.de/~schaefpa/boss/).
+This project will involve adding the functionality of three algorithms to sktime. 
+1) Bag-of-Patterns (BoP)  (http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.444.177&rep=rep1&type=pdf)
+2) Bag-of-SFA-Symbols (BOSS) (https://www2.informatik.hu-berlin.de/~schaefpa/boss.pdf)
+3) Word ExtrAction for time SEries cLassification (WEASEL)  (https://arxiv.org/pdf/1701.07681.pdf)
+
 
 
 ## Forecasting
