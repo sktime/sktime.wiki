@@ -89,6 +89,7 @@ We are happy to interface to tools from common packages such as scipy, but will 
 
 ## Forecasting
 * Integrate existing methods, see e.g. baselines and more advanced methods from the [M4 competition](https://github.com/M4Competition/M4-methods), 
+* Adding regressor counterparts to existing time series classifiers, e.g. TimeSeriesForestRegressor 
 * Implement pipeline and transformer functionality for classical forecasting,
 * Develop tuning framework,
 * Extend orchestration and evaluation from time series classification to forecasting setting,
