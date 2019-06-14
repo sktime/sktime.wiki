@@ -1,6 +1,6 @@
 The [Alan Turing Institute](https://turing.ac.uk) is developing ML/AI toolboxes, including
 * a Julia package called [MLJ](https://github.com/alan-turing-institute/MLJ.jl), Machine Learning in Julia,
-* a Python package sktime (skicit-learn compatible toolbox for time series related modelling tasks).
+* a Python package sktime ([skicit-learn](https://scikit-learn.org/stable/) compatible toolbox for time series related modelling tasks).
 
 # Aims
 The aims of this joint development sprint is to:
