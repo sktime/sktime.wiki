@@ -15,8 +15,15 @@ tbc
 
 # Potential projects
 
-## Time series classification
+## Time series classification,
+* Advance time series classification code to proper research tool,
+* Integration of deep learning methods interfacing keras.
 
 ## Forecasting
+* Implement pipeline and transformer functionality for classical forecasting,
+* Develop tuning framework,
+* Extend orchestration and evaluation from time series classification to forecasting setting,
+* Add other reduction strategies.
 
 ## Supervised forecasting
+tbc
