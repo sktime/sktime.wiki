@@ -38,8 +38,13 @@ This project will involve adding the functionality of three algorithms to sktime
 The author of the last two papers, Patrick Schäfer <patrick.schaefer@hu-berlin.de> is happy to help. There is a python implementation here to use as a comparison https://github.com/johannfaouzi/pyts/tree/master/pyts
 
 * **Workshop Project 4: Time Series to Series Transformers** Lead Tony Bagnall
+https://github.com/johannfaouzi/pyts/tree/master/pyts
 Many time series tasks are based on transformation. This project will involve the inclusion of many popular transformation based techniques. This is a good project for those getting started, as most transformations can be performed by interfacing to sklearn.  
 https://github.com/alan-turing-institute/sktime/projects/7
+Details of existing implementations we might use are here. 
+https://github.com/alan-turing-institute/sktime/issues/6
+We are happy to interface to tools from common packages such as scipy, but will want to port in code from less established repos such as tslearn. 
+
 
 ## Forecasting
 * Implement pipeline and transformer functionality for classical forecasting,
