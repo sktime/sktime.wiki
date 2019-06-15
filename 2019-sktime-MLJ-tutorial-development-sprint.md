@@ -13,7 +13,9 @@ Please find below:
 * the [schedule](#schedule),
 * potential sktime [projects](#workshop-projects) to work on.
 
-Please also check out these [guidelines](https://github.com/alan-turing-institute/sktime/blob/dev/CONTRIBUTING.md) on how to best contribute.
+Please also check out:
+* our [Code of Conduct](https://github.com/alan-turing-institute/sktime/blob/dev/CODE_OF_CONDUCT.md), 
+* these [tips](https://github.com/alan-turing-institute/sktime/blob/dev/CONTRIBUTING.md) on how to best contribute. 
 
 # Schedule
 
