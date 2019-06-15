@@ -85,7 +85,7 @@ Shapelets are a popular time series data mining primitive. We use them as a tran
 
 ### Time Series Classification with Dictionary Based Classifiers
 
-Lead: Matthew Middlehurst.
+Lead: Matthew Middlehurst
 
 List of tasks: https://github.com/alan-turing-institute/sktime/projects/7
 
