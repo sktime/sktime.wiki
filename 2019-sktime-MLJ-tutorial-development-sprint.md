@@ -11,7 +11,9 @@ The aims of this joint development sprint are to:
 
 Please find below:
 * the [schedule](#schedule),
-* potential sktime [projects](#workshop-projects) to work on.
+* potential sktime [projects](#workshop-projects) to work on,
+
+Please also check out these [guidelines](https://github.com/alan-turing-institute/sktime/blob/dev/CONTRIBUTING.md) on how to best contribute.
 
 # Schedule
 
