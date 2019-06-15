@@ -29,20 +29,23 @@ The aims of this joint development sprint are to:
 **Day 2 – API overview, writing new models, contributing interfaced models**
 * 10am – 10:45am: ML APIs, with focus on “joint principles”; contrib via Github
 * 10:45am – 11:30am: MLJ/sktime interfaces, interfacing models, models to interface (medium difficulty projects)
-* 11:30am: discussion of projects, brainstorming and coordination (split in groups) 11:30am – 5pm: user testing/ model implementation
+* 11:30am: discussion of projects, brainstorming and coordination (split in groups) 
+* 11:30am – 5pm: user testing/ model implementation
 * 12:30pm: lunch
 * 4pm: joint design questions discussion
 * Evening: dinner
 
 **Day 3 – special projects**
-* 10-11am: “MLJ special projects part I”: tutorial & todos -> Turing.jl integration 11am – 1pm: work + lunch
+* 10-11am: “MLJ special projects part I”: tutorial & todos -> Turing.jl integration 
+* 11am – 1pm: work + lunch
 * 1-2pm: “sktime special projects part I”: tutorial & todos -> pipelines and reduction
 * 2-5pm: work
 * 4pm post: joint design questions discussion 
 * Evening: dinner/social
 
 **Day 4 – special projects**
-* 10-11am: “sktime special projects part II”: tutorial & todos -> supervised forecasting, deep learning 11am – 1pm: work + lunch
+* 10-11am: “sktime special projects part II”: tutorial & todos -> supervised forecasting, deep learning 
+* 11am – 1pm: work + lunch
 * 1-2pm: “MLJ special projects part II”: tutorial & todos -> MLJFlux.jl (flux integration)
 * 2-5pm: work
 * 4pm post: joint design questions discussion 
@@ -50,7 +53,8 @@ The aims of this joint development sprint are to:
 
 **Day 5 – wrap-up and next step**
 * 10am – 2pm: work & lunch
-* 2-3:30pm: next steps discussion, planning 3:30-4pm: goodbye
+* 2-3:30pm: next steps discussion, planning 
+* 3:30-4pm: goodbye
 * 4pm post: social
 
 # Projects
