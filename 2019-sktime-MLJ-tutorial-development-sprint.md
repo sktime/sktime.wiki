@@ -22,7 +22,8 @@ The aims of this joint development sprint are to:
 * 11am – 12:30pm: (short) Julia intro, MLJ intro
 * 12:30pm: lunch
 * 1:30-2:30pm: MLJ user testing
-* 2:30pm – 4pm: time series learning intro, (short) scikit-learn reminder, sktime intro 4pm – 5pm: sktime user testing
+* 2:30pm – 4pm: time series learning intro, (short) scikit-learn reminder, sktime intro 
+* 4pm – 5pm: sktime user testing
 * Evening: dinner/social
 
 **Day 2 – API overview, writing new models, contributing interfaced models**
