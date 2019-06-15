@@ -126,5 +126,6 @@ Supervised forecasting describes the learning task of temporal forward predictio
 ## Other projects
 * Create new tutorials,
 * Improve documentation,
+* Improve extension guidelines and tests,
 * Write and integrate consistent data input checks for algorithms,
 * Extend unit tests.
