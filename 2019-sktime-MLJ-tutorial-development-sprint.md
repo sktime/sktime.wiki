@@ -37,13 +37,15 @@ The aims of this joint development sprint are to:
 * 10-11am: “MLJ special projects part I”: tutorial & todos -> Turing.jl integration 11am – 1pm: work + lunch
 * 1-2pm: “sktime special projects part I”: tutorial & todos -> pipelines and reduction
 * 2-5pm: work
-* 4pm post: joint design questions discussion Evening: dinner & social
+* 4pm post: joint design questions discussion 
+* Evening: dinner/social
 
 **Day 4 – special projects**
 * 10-11am: “sktime special projects part II”: tutorial & todos -> supervised forecasting, deep learning 11am – 1pm: work + lunch
 * 1-2pm: “MLJ special projects part II”: tutorial & todos -> MLJFlux.jl (flux integration)
 * 2-5pm: work
-* 4pm post: joint design questions discussion Evening: dinner
+* 4pm post: joint design questions discussion 
+* Evening: dinner
 
 **Day 5 – wrap-up and next step**
 * 10am – 2pm: work & lunch
