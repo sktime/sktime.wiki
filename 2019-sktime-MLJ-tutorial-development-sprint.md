@@ -11,6 +11,8 @@ The aims of this joint development sprint are to:
 
 Please find below:
 * the [schedule](#schedule),
+* a [getting start guide](#getting-started) for Python and sktime,
+* [exercises](#exercises-for-user-testing) for user testing,
 * potential sktime [projects](#workshop-projects) to work on.
 
 Please also check out:
@@ -64,6 +66,14 @@ Please also check out:
 * 2-3:30pm: next steps discussion, planning 
 * 3:30-4pm: goodbye
 * 4pm post: social
+
+# Getting started
+To install Python, we recommend downloading the [Anaconda Distribution](https://www.anaconda.com) and follow their installation instructions [here](https://docs.anaconda.com/anaconda/user-guide/getting-started/). You will also need Jupyter Notebooks (which should come with the default Anaconda Distribution), here's a [guide](https://jupyter.org/install.html) on how to get started with Jupyter.  
+
+To install sktime, follow our installation instructions [here](https://github.com/alan-turing-institute/sktime/blob/dev/README.rst). In order to contribute to sktime, you may also want to [fork](https://help.github.com/en/articles/fork-a-repo) the repository on Github and create a local [clone](https://help.github.com/en/articles/cloning-a-repository) of it, following the instructions in our [contributing guidelines](https://github.com/alan-turing-institute/sktime/blob/master/CONTRIBUTING.md).
+
+# Exercises for user testing
+Please find the exercise notebook for the sktime user testing session [here](https://github.com/alan-turing-institute/sktime/tree/dev/dev_sprint_2019).
 
 # Workshop projects
 
