@@ -19,7 +19,7 @@ Please also check out:
 
 # Schedule
 
-**Day 1 – Introductions, tutorials, user testing.**
+**Day 1 – Introductions, tutorials, user testing**
 
 * 9-10am arrival, registration, breakfast
 
