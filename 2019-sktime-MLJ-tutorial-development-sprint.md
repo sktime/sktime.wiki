@@ -117,7 +117,7 @@ Lead: Tony Bagnall
 
 List of tasks: https://github.com/alan-turing-institute/sktime/projects/8
 
-Many time series tasks are based on transformation. This project will involve the inclusion of many popular transformation based techniques. This is a good project for those getting started, as most transformations can be performed by interfacing to sklearn. Details of existing implementations we might use are [here](https://github.com/alan-turing-institute/sktime/issues/6). We are happy to interface to tools from common packages such as scipy, but will want to port in code from less established repos such as tslearn. 
+Many time series tasks are based on transformation. This project will involve the inclusion of many popular transformation based techniques. This is a good project for those getting started, as most transformations can be performed by interfacing to sklearn. Details of existing implementations we might use are [here](https://github.com/alan-turing-institute/sktime/issues/6). We are happy to interface to tools from common packages such as scipy or [tsfresh](https://tsfresh.readthedocs.io/en/latest/), but will want to port in code from less established repos such as tslearn. 
 
 ## Classical forecasting
 
