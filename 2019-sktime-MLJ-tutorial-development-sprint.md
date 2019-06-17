@@ -86,6 +86,8 @@ List of tasks: https://github.com/alan-turing-institute/sktime/projects/5
 
 Deep learning has become the most popular approach for time series classification. In this project we wish to provide an interface between sktime and keras that makes it easy to develop alternative network structures within the same framework we use for other classification algorithms. For background, the starting point is this [paper](https://arxiv.org/abs/1809.04356), the lead author, Hassan Fawaz, has begun the integration. 
 
+See (https://github.com/James-Large/sprint-dlsetup) for details
+
 ### Time Series Classification with Shapelets
 
 Lead: David Guijo
@@ -95,6 +97,7 @@ List of tasks: https://github.com/alan-turing-institute/sktime/projects/6
 Shapelets are a popular time series data mining primitive. We use them as a transform (overlap with project 5). Other popular uses are as a forest and as a form of convolution. There is some shapelet functionality already in sktime. This project will look at standardising this, then porting in popular variants, such as Shapelet Forest ([paper](https://dl.acm.org/citation.cfm?id=2992709), [repo](https://github.com/isakkarlsson/wildboar))
 
 ### Time Series Classification with Dictionary Based Classifiers
+
 
 Lead: Matthew Middlehurst
 
