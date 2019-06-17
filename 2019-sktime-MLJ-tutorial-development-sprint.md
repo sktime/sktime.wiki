@@ -11,7 +11,7 @@ The aims of this joint development sprint are to:
 
 Please find below:
 * the [schedule](#schedule),
-* a [getting start guide](#getting-started) for Python and sktime,
+* a [getting started guide](#getting-started) for Python and sktime,
 * [exercises](#exercises-for-user-testing) for user testing,
 * potential sktime [projects](#workshop-projects) to work on,
 * interesting [design questions](#design-questions) to discuss. 
