@@ -14,7 +14,7 @@ Please find below:
 * a [getting start guide](#getting-started) for Python and sktime,
 * [exercises](#exercises-for-user-testing) for user testing,
 * potential sktime [projects](#workshop-projects) to work on,
-* interesting [design questions](#design-discussion) to discuss. 
+* interesting [design questions](#design-questions) to discuss. 
 
 Please also check out:
 * our [Code of Conduct](https://github.com/alan-turing-institute/sktime/blob/dev/CODE_OF_CONDUCT.md), 
