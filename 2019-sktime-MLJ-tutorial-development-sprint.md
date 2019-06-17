@@ -18,7 +18,7 @@ Please find below:
 
 Please also check out:
 * our [Code of Conduct](https://github.com/alan-turing-institute/sktime/blob/dev/CODE_OF_CONDUCT.md), 
-* these [tips](https://github.com/alan-turing-institute/sktime/blob/dev/CONTRIBUTING.md) on how to best contribute to sktime,
+* our [tips](https://github.com/alan-turing-institute/sktime/blob/dev/CONTRIBUTING.md) on how to best contribute to sktime,
 * the accompanying [MLJ wiki pages](https://github.com/alan-turing-institute/MLJ.jl/wiki/2019-Sprint-Resources).
 
 # Schedule
