@@ -13,7 +13,8 @@ Please find below:
 * the [schedule](#schedule),
 * a [getting start guide](#getting-started) for Python and sktime,
 * [exercises](#exercises-for-user-testing) for user testing,
-* potential sktime [projects](#workshop-projects) to work on.
+* potential sktime [projects](#workshop-projects) to work on,
+* interesting [design questions](#design-discussion) to discuss. 
 
 Please also check out:
 * our [Code of Conduct](https://github.com/alan-turing-institute/sktime/blob/dev/CODE_OF_CONDUCT.md), 
@@ -147,3 +148,6 @@ Supervised forecasting describes the learning task of temporal forward predictio
 * Improve extension guidelines and tests,
 * Write and integrate consistent data input checks for algorithms,
 * Extend unit tests.
+
+## Design discussion
+* Scientific typing of complex objects, e.g. data arrays for time series
