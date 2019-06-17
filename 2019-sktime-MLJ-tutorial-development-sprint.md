@@ -150,4 +150,5 @@ Supervised forecasting describes the learning task of temporal forward predictio
 * Extend unit tests.
 
 # Design questions
-* Scientific typing of complex objects, e.g. data arrays for time series
+* Scientific typing of complex objects, e.g. data arrays for time series,
+* Tuning of heterogeneous ensemble models.
