@@ -1,1 +1,3 @@
 Welcome to the sktime wiki!
+
+[2019 sktime MLJ tutorial development sprint information](https://github.com/alan-turing-institute/sktime/wiki/2019-sktime-MLJ-tutorial-development-sprint) 
