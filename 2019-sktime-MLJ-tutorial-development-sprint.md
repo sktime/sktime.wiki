@@ -149,5 +149,5 @@ Supervised forecasting describes the learning task of temporal forward predictio
 * Write and integrate consistent data input checks for algorithms,
 * Extend unit tests.
 
-## Design discussion
+# Design questions
 * Scientific typing of complex objects, e.g. data arrays for time series
