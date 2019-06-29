@@ -1,8 +1,14 @@
-# Using Python to work with time series/panel data
+The Python ecosystem contains numerous packages that can be used to process time series. The following list is by no means exhaustive, feel free to open an [issue](https://github.com/alan-turing-institute/sktime/issues/new/choose) if you miss anything.
 
-The python ecosystem contains different packages that can be used to process time series. The following list is by no means exhaustive, feel free to open an issue or pull request if you miss something.
 
-# Data container
+# Time series data container
+
+| Project name | Description |
+| ------- | ------ |
+| [Featuretools](https://github.com/Featuretools/featuretools) | Time series feature extraction, with possible conditionality on other variables with a pandas compatible relational-database-like data container |
+| [xarray](https://github.com/pydata/xarray) | Labelled, multi-dimensional data structures as long as they have a shared time index |
+| [xpandas](https://github.com/alan-turing-institute/xpandas) | Labelled 1D and 2D data container for storing type-heterogeneous tabular data of any type, including time series, and encapsulates feature extraction and transformation modelling in an sklearn-compatible transformer interface, work in progress. |
+| [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible library for supervised forecasting |
 
 
 # Machine learning, statistics, analytics
@@ -15,54 +21,61 @@ The python ecosystem contains different packages that can be used to process tim
 | [cesium](https://github.com/cesium-ml/cesium) | Time series platform with feature extraction aiming for non uniformly sampled signals |
 | [GENDIS](https://github.com/IBCNServices/GENDIS) | Shapelet discovery by genetic algorithms |  
 | [fecon235](https://github.com/rsvp/fecon235) |  Computational tools for financial economics |
-| [ffn](https://github.com/pmorissette/ffn) | financial function library |
-| [flint](https://github.com/twosigma/flint) | A Time Series Library for Apache Spark |
-| [hctsa](https://github.com/benfulcher/hctsa) | Matlab based feature extraction which can be controlled from python |
-| [khiva-python](https://github.com/shapelets/khiva-python) | A Time Series library with accelerated analytics on GPUS, it provides feature extraction and motif discovery among other functionalities.|
-| [Nitime](https://github.com/nipy/nitime) |  Timeseries analysis for neuroscience data |
-| [Pastas](https://github.com/pastas/pastas) | Timeseries analysis for hydrological data |
-| [prophet](https://github.com/facebook/prophet) |  Time series forecasting for time series data that has multiple seasonality with linear or non-linear growth |
-| [pyDSE](https://github.com/blue-yonder/pydse) |  ARMA models for Dynamic System Estimation |
+| [ffn](https://github.com/pmorissette/ffn) | Library for quantitative finance |
+| [flint](https://github.com/twosigma/flint) | A time series library for Apache Spark |
+| [hctsa](https://github.com/benfulcher/hctsa) | Matlab based feature extraction which can be controlled from Python |
+| [khiva-python](https://github.com/shapelets/khiva-python) | A time series library with accelerated analytics on GPUs, it provides feature extraction and motif discovery among other functionality|
+| [Nitime](https://github.com/nipy/nitime) |  Time series analysis for neuroscience data |
+| [Pastas](https://github.com/pastas/pastas) | Time series analysis for hydrological data |
+| [prophet](https://github.com/facebook/prophet) | Facebook's forecasting library for time series with multiple seasonality with linear or non-linear growth |
+| [pyDSE](https://github.com/blue-yonder/pydse) | ARMA models for dynamic system estimation |
 | [PyFlux](https://github.com/RJT1990/pyflux) | Classical time series forecasting models |
-| [pyramid](https://github.com/tgsmith61591/pyramid) | port of R's auto.arima method to Python |
+| [pyramid](https://github.com/tgsmith61591/pyramid) | Port of R's auto.arima method to Python plus feature extractors and pipelining |
 | [pyts](https://github.com/johannfaouzi/pyts) | Contains time series preprocessing, transformation as well as classification techniques |
 | [seglearn](https://github.com/dmbee/seglearn) | Extends the scikit-learn pipeline concept to sequence data |
 | [statsmodels](https://github.com/statsmodels/statsmodels) | Contains a submodule for classical time series models and hypothesis tests |
 | [stumpy](https://github.com/TDAmeritrade/stumpy) | Calculates matrix profile for time series subsequence all-pairs-similarity-search |
-| [TensorFlow-Time-Series-Examples](https://github.com/hzy46/TensorFlow-Time-Series-Examples) | Time Series Prediction with tf.contrib.timeseries |
+| [TensorFlow-Time-Series-Examples](https://github.com/hzy46/TensorFlow-Time-Series-Examples) | Time series Prediction with tf.contrib.timeseries |
 | [Traces](https://github.com/datascopeanalytics/traces) | A library for unevenly-spaced time series analysis |
-| [ta-lib](https://github.com/mrjbq7/ta-lib) | Calculate technical indicators for financial time series (python wrapper around TA-Lib) |
+| [ta-lib](https://github.com/mrjbq7/ta-lib) | Calculate technical indicators for financial time series (Python wrapper around TA-Lib) |
 | [ta](https://github.com/bukosabino/ta) | Calculate technical indicators for financial time series |
 | [tsfresh](https://github.com/blue-yonder/tsfresh) | Extracts and filters features from time series, allowing supervised classificators and regressor to be applied to time series data |
 | [tslearn](https://github.com/rtavenar/tslearn) | Direct time series classifiers and regressors |
-| [tspreprocess](https://github.com/MaxBenChrist/tspreprocess) | Preprocess time series (resampling, denoising etc.), still WIP |
+| [tspreprocess](https://github.com/MaxBenChrist/tspreprocess) | Preprocess time series (resampling, denoising etc.), work in progress |
+| [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible library for supervised forecasting |
+| [Featuretools](https://github.com/Featuretools/featuretools) | Time series feature extraction, with possible conditionality on other variables with a pandas compatible relational-database-like data container |
+| [sktime](https://github.com/alan-turing-institute/sktime) | A scikit-learn compatible library for learning with time series/panel data with for multiple time series related learning tasks |
 
-## Single examples
+
+## Specific model implementations
 
 | Project name | Description |
 | ------- | ------ |
-| [LSTM-Neural-Network-for-Time-Series-Prediction](https://github.com/jaungiers/LSTM-Neural-Network-for-Time-Series-Prediction) |  LSTM based forecasting model |  
-| [LSTM_tsc](https://github.com/RobRomijnders/LSTM_tsc) | An LSTM based time-series classification neural network|
-| [shapelets-python](https://github.com/mohaseeb/shaplets-python) |  Shapelet Classifier based on a multi layer neural network |
-| [UCR_Time_Series_Classification_Deep_Learning_Baseline](https://github.com/cauchyturing/UCR_Time_Series_Classification_Deep_Learning_Baseline) |  Fully Convolutional Neural Networks for state-of-the-art time series classification |
-| [WTTE-RNN](https://github.com/ragulpr/wtte-rnn/) | Time to Event forecast by RNN based Weibull density estimation |
+| [Deep learning methods for time series classification](https://github.com/hfawaz/dl-4-tsc) | A collection of common deep learning architectures for time series classification |
+| [LSTM-Neural-Network-for-Time-Series-Prediction](https://github.com/jaungiers/LSTM-Neural-Network-for-Time-Series-Prediction) | LSTM for forecasting model |  
+| [LSTM_tsc](https://github.com/RobRomijnders/LSTM_tsc) | An LSTM for time series classification |
+| [shapelets-python](https://github.com/mohaseeb/shaplets-python) |  Shapelet classifier based on a multi layer neural network |
+| [UCR_Time_Series_Classification_Deep_Learning_Baseline](https://github.com/cauchyturing/UCR_Time_Series_Classification_Deep_Learning_Baseline) |  Fully convolutional neural networks for state-of-the-art time series classification |
+| [WTTE-RNN](https://github.com/ragulpr/wtte-rnn/) | Time to event forecast by RNN based Weibull density estimation |
 
-# Data sets
+
+# Public time series data sets
+
 | Project Name | Description |
 | ------- | ------ |
-| [awesome-public-datasets](https://github.com/awesomedata/awesome-public-datasets#time-series) | This huge list of public datasets also has a section on time series datasets|
-| [ecmwf_models](https://github.com/TUW-GEO/ecmwf_models) | Readers and converters for climate reanalysis data |
-| [pandas-datareader](https://github.com/pydata/pandas-datareader) | Pulls financial data from different sources (e.g. yahoo, google, Quandl) |
+| [Timeseriesclassification.com](https://timeseriesclassification.com) | An extensive repository for time series classification datasets |
+| [M4 competition](https://github.com/M4Competition) | Forecasting competition on 100,000 time series |
 
 
-# Databases, frameworks
+# Time series databases and frameworks
 | Project Name | Description |
 | ------- | ------ |
 | [artic](https://github.com/manahl/arctic) | High performance datastore for time series and tick data |
 | [automl_service](https://github.com/crawles/automl_service) | Fully automated time series classification pipeline, deployed as a web service |
-| [cesium](https://github.com/cesium-ml/cesium) | Time series platform with feature extraction aming for non uniformly sampled signals |
-| [thunder](https://github.com/thunder-project/thunder) | scalable analysis of image and time series data in python based on spark |
+| [cesium](https://github.com/cesium-ml/cesium) | Time series platform with feature extraction aiming for non uniformly sampled signals |
+| [thunder](https://github.com/thunder-project/thunder) | Scalable analysis of image and time series data in Python based on spark |
 | [whisper](https://github.com/graphite-project/whisper) | File-based time-series database format |
 
 
-Thanks to [MaxBenChrist](https://github.com/MaxBenChrist/awesome_time_series_in_python/blob/master/README.md)
+# Acknowledgements
+Thanks to [Max Christ](https://github.com/MaxBenChrist/) who started the list [here](https://github.com/MaxBenChrist/awesome_time_series_in_python/blob/master/README.md). 
