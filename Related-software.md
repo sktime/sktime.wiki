@@ -52,19 +52,12 @@ The Python ecosystem contains numerous packages that can be used to process time
 | Project name | Description |
 | ------- | ------ |
 | [Deep learning methods for time series classification](https://github.com/hfawaz/dl-4-tsc) | A collection of common deep learning architectures for time series classification |
+| [M4 competition](https://github.com/M4Competition) | Collection of statistical and machine learning forecasting methods |
 | [LSTM-Neural-Network-for-Time-Series-Prediction](https://github.com/jaungiers/LSTM-Neural-Network-for-Time-Series-Prediction) | LSTM for forecasting model |  
 | [LSTM_tsc](https://github.com/RobRomijnders/LSTM_tsc) | An LSTM for time series classification |
 | [shapelets-python](https://github.com/mohaseeb/shaplets-python) |  Shapelet classifier based on a multi layer neural network |
 | [UCR_Time_Series_Classification_Deep_Learning_Baseline](https://github.com/cauchyturing/UCR_Time_Series_Classification_Deep_Learning_Baseline) |  Fully convolutional neural networks for state-of-the-art time series classification |
 | [WTTE-RNN](https://github.com/ragulpr/wtte-rnn/) | Time to event forecast by RNN based Weibull density estimation |
-
-
-# Public time series data sets
-
-| Project Name | Description |
-| ------- | ------ |
-| [Timeseriesclassification.com](https://timeseriesclassification.com) | An extensive repository for time series classification datasets |
-| [M4 competition](https://github.com/M4Competition) | Forecasting competition on 100,000 time series |
 
 
 # Time series databases and frameworks
