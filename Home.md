@@ -1,3 +1,3 @@
-* [Website](https://alan-turing-institute.github.io/sktime/)
-* Our last [development sprint](https://github.com/alan-turing-institute/sktime/wiki/2019-sktime-MLJ-tutorial-development-sprint)
+* Our [website](https://alan-turing-institute.github.io/sktime/) with sktime tutorials and API documentation
+* Notes from our last [development sprint](https://github.com/alan-turing-institute/sktime/wiki/2019-sktime-MLJ-tutorial-development-sprint)
 * Related [literature](https://github.com/alan-turing-institute/sktime/wiki/literature)
