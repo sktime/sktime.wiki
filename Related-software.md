@@ -68,6 +68,7 @@ The Python ecosystem contains numerous packages that can be used to process time
 | [cesium](https://github.com/cesium-ml/cesium) | Time series platform with feature extraction aiming for non uniformly sampled signals |
 | [thunder](https://github.com/thunder-project/thunder) | Scalable analysis of image and time series data in Python based on spark |
 | [whisper](https://github.com/graphite-project/whisper) | File-based time-series database format |
+| [FinTime](https://cs.nyu.edu/shasha/fintime.html) | Financial time series database framework, design, benchmarks |
 
 
 # Acknowledgements
