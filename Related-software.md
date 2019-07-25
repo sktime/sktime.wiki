@@ -51,6 +51,7 @@ The Python ecosystem contains numerous packages that can be used to process time
 
 | Project name | Description |
 | ------- | ------ |
+| [ES-RNN forecasting algorithm](https://github.com/damitkwr/ESRNN-GPU) | Python implementation of the winning forecasting method of the M4 competition combining exponential smoothing with a recurrent neural network using PyTorch |
 | [Deep learning methods for time series classification](https://github.com/hfawaz/dl-4-tsc) | A collection of common deep learning architectures for time series classification |
 | [M4 competition](https://github.com/M4Competition) | Collection of statistical and machine learning forecasting methods |
 | [LSTM-Neural-Network-for-Time-Series-Prediction](https://github.com/jaungiers/LSTM-Neural-Network-for-Time-Series-Prediction) | LSTM for forecasting model |  
