@@ -17,6 +17,7 @@ The Python ecosystem contains numerous packages that can be used to process time
 
 | Project name | Description |
 | ------- | ------ |
+| [Anticipy](https://github.com/sky-uk/anticipy) | Forecasting toolbox |
 | [Arrow](https://github.com/crsmithdev/arrow) | A sensible, human-friendly approach to creating, manipulating, formatting and converting dates, times, and timestamps |
 | [cesium](https://github.com/cesium-ml/cesium) | Time series platform with feature extraction aiming for non uniformly sampled signals |
 | [GENDIS](https://github.com/IBCNServices/GENDIS) | Shapelet discovery by genetic algorithms |  
