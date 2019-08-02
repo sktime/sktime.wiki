@@ -3,3 +3,4 @@
 * Notes from our last [development sprint](https://github.com/alan-turing-institute/sktime/wiki/2019-sktime-MLJ-tutorial-development-sprint)
 * [Related software](https://github.com/alan-turing-institute/sktime/wiki/related-software)
 * [Time series datasets](https://github.com/alan-turing-institute/sktime/wiki/Datasets)
+* [Glossary](https://github.com/alan-turing-institute/sktime/wiki/Glossary) of important terms and concepts used in the toolbox
