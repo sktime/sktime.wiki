@@ -5,7 +5,7 @@ When releasing a new sktime version, follow these steps:
 2. Update the online documentation on the website as described below. 
 2. Push all changes to the protected `master` branch via a pull request, ideally following the recommended [Git workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) with a separate release branch that collects all the new changes.
 3. Create a new [release](https://help.github.com/en/articles/creating-releases) on Github using [tags](https://git-scm.com/book/en/v2/Git-Basics-Tagging) with [semantic versioning](https://semver.org).
-3. To package and distribute the new version via [pypi](https://pypi.org/project/sktime/), follow the steps [here](https://packaging.python.org/tutorials/packaging-projects/). Once the package is on pypi, one should be able to install it via `pip install sktime`.
+3. Distribute the new version via [pypi](https://pypi.org/project/sktime/) following the steps [here](https://packaging.python.org/tutorials/packaging-projects/).
 
 # Website
 * Create symbolic links using `ln -s <file> <new_file>` to link the original tutorial notebooks in the example folder to the example folder in `sktime/documentation/source/examples/`.
