@@ -1,5 +1,3 @@
-Find below brief instructions on how to distribute a new release and how to update the website and online documentation.
-
 # Distribution
 
 When releasing a new sktime version, follow these steps:
@@ -10,6 +8,7 @@ When releasing a new sktime version, follow these steps:
 3. Distribute the new version via [pypi](https://pypi.org/project/sktime/) following the steps [here](https://packaging.python.org/tutorials/packaging-projects/).
 
 # Website
+A remarks on updating the website:
 * Create symbolic links using `ln -s <file> <new_file>` to link the original tutorial notebooks in the example folder to the example folder in `sktime/documentation/source/examples/`.
 * Update the `examples.rst` adding any new tutorial notebooks.
 * If needed, make changes to the website configuration in `conf.py`.
