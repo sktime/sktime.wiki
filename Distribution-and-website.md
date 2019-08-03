@@ -1,3 +1,5 @@
+Find below brief instructions on how to distribute a new release and how to update the website and online documentation.
+
 # Distribution
 
 When releasing a new sktime version, follow these steps:
