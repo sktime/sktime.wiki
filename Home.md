@@ -2,7 +2,7 @@
 * Notes from our last [development sprint](https://github.com/alan-turing-institute/sktime/wiki/2019-sktime-MLJ-tutorial-development-sprint)
 
 ### Online documentation
-You can find tutorials and a full API reference on our [website](https://alan-turing-institute.github.io/sktime/) 
+You can find tutorials and a full API reference on our [website](https://alan-turing-institute.github.io/sktime/). 
 
 ### Related time series resources
 * [Related software](https://github.com/alan-turing-institute/sktime/wiki/related-software)
