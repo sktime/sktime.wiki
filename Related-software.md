@@ -25,6 +25,7 @@ The Python ecosystem contains numerous packages that can be used to process time
 | [ffn](https://github.com/pmorissette/ffn) | Library for quantitative finance |
 | [flint](https://github.com/twosigma/flint) | A time series library for Apache Spark |
 | [hctsa](https://github.com/benfulcher/hctsa) | Matlab based feature extraction which can be controlled from Python |
+| [catch22](https://github.com/chlubba/op_importance) | Feature selection pipeline for [hctsa](https://github.com/benfulcher/hctsa) and the so-called catch22 feature set |
 | [khiva-python](https://github.com/shapelets/khiva-python) | A time series library with accelerated analytics on GPUs, it provides feature extraction and motif discovery among other functionality|
 | [Nitime](https://github.com/nipy/nitime) |  Time series analysis for neuroscience data |
 | [Pastas](https://github.com/pastas/pastas) | Time series analysis for hydrological data |
