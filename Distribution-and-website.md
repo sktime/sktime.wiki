@@ -9,8 +9,9 @@ When releasing a new sktime version, follow these steps:
 
 # Website
 A remarks on updating the website:
-* Create symbolic links using `ln -s <file> <new_file>` to link the original tutorial notebooks in the example folder to the example folder in `sktime/documentation/source/examples/`.
+* Create symbolic links using `ln -s <file> <new_file>` to link the original tutorial notebooks in the example folder to the example folder in `sktime/documentation/source/examples/` or use helper script `update_examples.sh` from inside `sktime/documentation`.
 * Update the `examples.rst` adding any new tutorial notebooks.
 * If needed, make changes to the website configuration in `conf.py`.
-* Update the `index.rst` file to change the home page of the website and to add new pages.
-* Add new pages by adding new `.rst` files to the `sktime/documentation/source/` folder.
+* If needed, update the `index.rst` file to change the home page of the website and to add new pages. For example, add new pages by adding new `.rst` files to the `sktime/documentation/source/` folder.
+
+Finally, check website locally before pushing: first run `make html` in `sktime/documentation/` directory to create and update html files, then open `sktime/documentation/build_doc_site/index.html` in browser to check website.  
