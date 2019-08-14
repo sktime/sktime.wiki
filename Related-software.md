@@ -1,22 +1,13 @@
 The Python ecosystem contains numerous packages that can be used to process time series. The following list is by no means exhaustive, feel free to open an [issue](https://github.com/alan-turing-institute/sktime/issues/new/choose) if you miss anything.
 
-
-# Time series data container
-
-| Project name | Description |
-| ------- | ------ |
-| [Featuretools](https://github.com/Featuretools/featuretools) | Time series feature extraction, with possible conditionality on other variables with a pandas compatible relational-database-like data container |
-| [xarray](https://github.com/pydata/xarray) | Labelled, multi-dimensional data structures as long as they have a shared time index |
-| [xpandas](https://github.com/alan-turing-institute/xpandas) | Labelled 1D and 2D data container for storing type-heterogeneous tabular data of any type, including time series, and encapsulates feature extraction and transformation modelling in an sklearn-compatible transformer interface, work in progress. |
-| [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible library for supervised forecasting |
-
-
 # Machine learning, statistics, analytics
 
 ## Libraries
 
 | Project name | Description |
 | ------- | ------ |
+| [glm-sklearn](https://github.com/jcrudy/glm-sklearn) | scikit-learn compatible wrapper around the GLM module in [statsmodels](https://github.com/statsmodels/statsmodels) |
+| [HMMLearn](https://github.com/hmmlearn/hmmlearn) | Hidden Markov Models with scikit-learn compatible API |
 | [Anticipy](https://github.com/sky-uk/anticipy) | Forecasting toolbox |
 | [Arrow](https://github.com/crsmithdev/arrow) | A sensible, human-friendly approach to creating, manipulating, formatting and converting dates, times, and timestamps |
 | [cesium](https://github.com/cesium-ml/cesium) | Time series platform with feature extraction aiming for non uniformly sampled signals |
@@ -34,7 +25,7 @@ The Python ecosystem contains numerous packages that can be used to process time
 | [PyFlux](https://github.com/RJT1990/pyflux) | Classical time series forecasting models |
 | [pyramid](https://github.com/tgsmith61591/pyramid) | Port of R's auto.arima method to Python plus feature extractors and pipelining |
 | [pyts](https://github.com/johannfaouzi/pyts) | Contains time series preprocessing, transformation as well as classification techniques |
-| [seglearn](https://github.com/dmbee/seglearn) | Extends the scikit-learn pipeline concept to sequence data |
+| [seglearn](https://github.com/dmbee/seglearn) | Sequence classification library compatible with scikit-learn (HMMs, structured perceptron) |
 | [statsmodels](https://github.com/statsmodels/statsmodels) | Contains a submodule for classical time series models and hypothesis tests |
 | [stumpy](https://github.com/TDAmeritrade/stumpy) | Calculates matrix profile for time series subsequence all-pairs-similarity-search |
 | [TensorFlow-Time-Series-Examples](https://github.com/hzy46/TensorFlow-Time-Series-Examples) | Time series Prediction with tf.contrib.timeseries |
@@ -44,7 +35,7 @@ The Python ecosystem contains numerous packages that can be used to process time
 | [tsfresh](https://github.com/blue-yonder/tsfresh) | Extracts and filters features from time series, allowing supervised classificators and regressor to be applied to time series data |
 | [tslearn](https://github.com/rtavenar/tslearn) | Direct time series classifiers and regressors |
 | [tspreprocess](https://github.com/MaxBenChrist/tspreprocess) | Preprocess time series (resampling, denoising etc.), work in progress |
-| [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible library for supervised forecasting |
+| [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible machine learning library for supervised/panel forecasting |
 | [Featuretools](https://github.com/Featuretools/featuretools) | Time series feature extraction, with possible conditionality on other variables with a pandas compatible relational-database-like data container |
 | [sktime](https://github.com/alan-turing-institute/sktime) | A scikit-learn compatible library for learning with time series/panel data with for multiple time series related learning tasks |
 
@@ -62,6 +53,14 @@ The Python ecosystem contains numerous packages that can be used to process time
 | [UCR_Time_Series_Classification_Deep_Learning_Baseline](https://github.com/cauchyturing/UCR_Time_Series_Classification_Deep_Learning_Baseline) |  Fully convolutional neural networks for state-of-the-art time series classification |
 | [WTTE-RNN](https://github.com/ragulpr/wtte-rnn/) | Time to event forecast by RNN based Weibull density estimation |
 
+# Time series data container
+
+| Project name | Description |
+| ------- | ------ |
+| [Featuretools](https://github.com/Featuretools/featuretools) | Time series feature extraction, with possible conditionality on other variables with a pandas compatible relational-database-like data container |
+| [xarray](https://github.com/pydata/xarray) | Labelled, multi-dimensional data structures as long as they have a shared time index |
+| [xpandas](https://github.com/alan-turing-institute/xpandas) | Labelled 1D and 2D data container for storing type-heterogeneous tabular data of any type, including time series, and encapsulates feature extraction and transformation modelling in an sklearn-compatible transformer interface, work in progress. |
+| [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible library for supervised forecasting |
 
 # Time series databases and frameworks
 | Project Name | Description |
