@@ -71,7 +71,7 @@ The Python ecosystem contains numerous packages that can be used to process time
 | [thunder](https://github.com/thunder-project/thunder) | Scalable analysis of image and time series data in Python based on spark |
 | [whisper](https://github.com/graphite-project/whisper) | File-based time-series database format |
 | [FinTime](https://cs.nyu.edu/shasha/fintime.html) | Financial time series database framework, design, benchmarks |
-
+| [MNE](https://martinos.org/mne/stable/index.html) | Python software for exploring, visualizing, and analyzing neurophysiological time series data (MEG, EEG, etc) |
 
 # Acknowledgements
 Thanks to [Max Christ](https://github.com/MaxBenChrist/) who started the list [here](https://github.com/MaxBenChrist/awesome_time_series_in_python/blob/master/README.md). 
