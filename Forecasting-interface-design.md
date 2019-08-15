@@ -2,7 +2,7 @@
 # Forecasting interface design proposal
 
 ## Main goal
-* Conciliate supervised time series prediction setting with (panel) forcasting setting? In the supervised 
+* Conciliate supervised time series prediction setting with (panel) forcasting setting. In the supervised 
 time series setting, we makes prediction from (one or multiple) time series to some target variable, 
 but no temporal forward prediction of the same time series. In forecasting, we make temporal forward predictions 
 of the same variable based on some previous part of the time series.
