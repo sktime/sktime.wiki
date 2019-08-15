@@ -8,6 +8,7 @@ but no temporal forward prediction of the same time series. In forecasting, we m
 of the same variable based on some previous part of the time series.
 
 ## Supervised setting
+Existing scikit-learn like interface for the supervised time series setting: 
 ```python
 class SupervisedTimeSeriesEstimator():
     # Time series regressor/classifier
@@ -36,17 +37,20 @@ class Transformer():
         pass
 ```
 
-Note that `X` is _not_ a tabular dataframe, but instead a nested dataframe, with rows
+* Note that `X` is _not_ a tabular dataframe, but instead a nested dataframe, with rows
  representing i.i.d. instances (or samples), columns representing different kinds of measurements, and cells
-  representing measurement values including primitive values but also time series. `y` is a vector representing the
-  target variable for the i.i.d. instances. This is still largely in line with scikit-learn, except for the expected
-  data format of `X`.
+  representing measurement values including primitive values but also time series. 
+* `y` a vector representing the target variable. 
+
+This is still largely in line with scikit-learn, except for the expected data format of `X`.
 
 ## Idea 1: Two modes of fitting
-* When comparing the supervised settings with the forecasting setting, there seem to be different modes of fitting: In
+When comparing the supervised settings with the forecasting setting, there seem to be different modes of fitting: In
  the supervised setting, models are fitted over instances. In the forecasting setting, models are fitted over time 
- points. So, should we distinguish these modes of fitting in terms of methods, e.g introduce a `fit_rowwise
- ()` method, which fits the model on the time points of a single row of the dataframe, in addition to the supervised
+ points for a single instance. 
+
+* So, should we distinguish these modes of fitting in terms of methods, e.g introduce a `fit_rowwise
+ ()` method which fits the model on the time points of a single row of the dataframe, in addition to the supervised
   `fit()` method from scikit-learn?
 
 ### Forecasting
@@ -66,11 +70,13 @@ class Forecaster():
         # technically, this is a predict_rowwise, but call predict for compatibility? 
         pass
 ```
-Here, `y` is the target series to forecast, `fh` the forecasting horizon, `x` possible exogenous time series
- variables. 
+* `y` is the target series to forecast, 
+* `fh` the forecasting horizon, 
+* `x` a matrix of possible exogenous time series, with a single row, columns representing different kinds of 
+measurements, and cells containing time series.
 
 #### Forecasting horizon
-* Note that some methods require the forecasting horizon already when fitting (e.g. reduction to time
+* Some methods require the forecasting horizon already when fitting (e.g. reduction to time
   series regression where a separate regressor is fit for each time point of the forecast horizon), others only in
   prediction (e.g ARIMA)
 * Currently, the forecasting horizon is relative to the end of the series seen in training, which makes it easy to
@@ -78,14 +84,19 @@ Here, `y` is the target series to forecast, `fh` the forecasting horizon, `x` po
  have   
     * a separate method (e.g. `predict_insample(self, fh)`), or
     * an extra kwarg in `predict` (e.g `predict_insample=False`), 
-    * or work with forecasting horizon relative to the start of the series seen in training, 
+    * or work with a forecasting horizon relative to the start of the series seen in training, 
     * any other option?
   
 #### Exogenous variables: nowcasting vs forecasting
-* By default, when exogenous variables were seen in training, they would have to be provided for the forecasting
- horizon when predicting, i.e. by default, with exogenous variable, one would do nowcasting. Forecasting with
-  exogenous variables could be covered by reduction wrappers (e.g forecasting exogenous variables first, then
-   nowcasting based on the forecasted variables). 
+By default, when exogenous variables were seen in training, they would have to be provided for the forecasting
+ horizon when predicting, i.e. with exogenous variables, the default would be nowcasting rather than forecasting
+  where the exogeneous variables are only observed up to the point in time where one makes the forecast.
+
+To allow both nowcasting and forecasting with exogenous variables, one could
+* introduce additional kwargs, 
+* introduce a specific method for nowcasting,
+* write specific classes, e.g. a reduction wrappers that forecasts exogenous variables first and then does nowcasting
+ based on the forecasted variables). 
 
 ### Supervised forecasting
 ```python
@@ -109,8 +120,11 @@ class SupervisedForecaster():
         # to be passed
         pass
 ```
+* `y` is here a vector or matrix, with rows representing i.i.d. instances and columns representing time points of the
+ forecasting horizon,
+* `X` is the same as in the supervised setting.
 
-### Temporal transformers
+### Rowwise transformations
 ```python
 class Transformer():
     # transform that works in the time dimension/rowwise, e.g. a detrender
@@ -152,7 +166,6 @@ vectors (e.g. `y`). In the forecasting setting, exogenous variables are row vect
 multiple columns, hence lowercase `x`? In the panel forecasting setting, target may be a matrix, hence captial `Y`? 
 
 * Other options for `fit_rowwise()`: `fit_instance()`, `fit_in_time()`, `fit_timepoints()`?
-
 
 ## Idea 2: Dispatch on task
 Another idea is to encapsulate the instructions in a task object and `fit` would change behaviour according to
@@ -198,7 +211,7 @@ class SupervisedForecaster():
         pass
 ```
 
-### Disadvantages:
+### Comments:
 * Requires to re-write existing composition and tuning wrappers from scikit-learn for the task
  interface (e.g. pipelining, ensembling, grid search)
 * Implies that we would end up with two versions of these wrappers, one for low-level, one for the high-level, which
