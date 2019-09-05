@@ -12,21 +12,21 @@ The Python ecosystem contains numerous packages that can be used to process time
 | [GENDIS](https://github.com/IBCNServices/GENDIS) | Shapelet discovery by genetic algorithms | 
 | [glm-sklearn](https://github.com/jcrudy/glm-sklearn) | scikit-learn compatible wrapper around the GLM module in [statsmodels](https://github.com/statsmodels/statsmodels) |
 | [Featuretools](https://github.com/Featuretools/featuretools) | Time series feature extraction, with possible conditionality on other variables with a pandas compatible relational-database-like data container |
-| [fecon235](https://github.com/rsvp/fecon235) |  Computational tools for financial economics |
+| [fecon235](https://github.com/rsvp/fecon235) | Computational tools for financial economics |
 | [ffn](https://github.com/pmorissette/ffn) | financial function library |
 | [flint](https://github.com/twosigma/flint) | A Time Series Library for Apache Spark |
-| [gluon-ts](https://github.com/awslabs/gluon-ts) | Probabilistic forecasting and anomaly detection using deep learning |
+| [gluon-ts](https://github.com/awslabs/gluon-ts) | Probabilistic forecasting and anomaly detection using deep learning by Amazon |
 | [hctsa](https://github.com/benfulcher/hctsa) | Matlab based feature extraction which can be controlled from python |
 | [HMMLearn](https://github.com/hmmlearn/hmmlearn) | Hidden Markov Models with scikit-learn compatible API |
 | [khiva-python](https://github.com/shapelets/khiva-python) | A Time Series library with accelerated analytics on GPUS, it provides feature extraction and motif discovery among other functionalities.|
-| [Nitime](https://github.com/nipy/nitime) |  Timeseries analysis for neuroscience data |
-| [Pastas](https://github.com/pastas/pastas) | Timeseries analysis for hydrological data |
+| [Nitime](https://github.com/nipy/nitime) |  Time series analysis for neuroscience data |
+| [Pastas](https://github.com/pastas/pastas) | Time series analysis for hydrological data |
 | [prophet](https://github.com/facebook/prophet) |  Time series forecasting for time series data that has multiple seasonality with linear or non-linear growth |
-| [pyDSE](https://github.com/blue-yonder/pydse) |  ARMA models for Dynamic System Estimation |
+| [pyDSE](https://github.com/blue-yonder/pydse) |  ARMA models for dynamic system Estimation |
 | [PyFlux](https://github.com/RJT1990/pyflux) | Classical time series forecasting models |
 | [PyHubs](https://sourceforge.net/projects/pyhubs/) | Hubness-aware machine learning in Python including time series classification via dynamic time warping based KNN classification |
 | [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible machine learning library for supervised/panel forecasting |
-| [pyramid](https://github.com/tgsmith61591/pyramid) | port of R's auto.arima method to Python |
+| [pyramid](https://github.com/tgsmith61591/pyramid) | Port of R's auto.arima method to Python |
 | [pyts](https://github.com/johannfaouzi/pyts) | Contains time series preprocessing, transformation as well as classification techniques |
 | [seglearn](https://github.com/dmbee/seglearn) | Extends the scikit-learn pipeline concept to sequence data |
 | [sktime](https://github.com/alan-turing-institute/sktime) | A scikit-learn compatible library for learning with time series/panel data including time series classification/regression and (supervised/panel) forecasting |
