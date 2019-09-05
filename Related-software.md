@@ -15,7 +15,7 @@ The Python ecosystem contains numerous packages that can be used to process time
 | [fecon235](https://github.com/rsvp/fecon235) |  Computational tools for financial economics |
 | [ffn](https://github.com/pmorissette/ffn) | financial function library |
 | [flint](https://github.com/twosigma/flint) | A Time Series Library for Apache Spark |
-| [gluon-ts](https://github.com/awslabs/gluon-ts) | Probabilistic Time Series Modelling |
+| [gluon-ts](https://github.com/awslabs/gluon-ts) | Probabilistic forecasting and anomaly detection using deep learning |
 | [hctsa](https://github.com/benfulcher/hctsa) | Matlab based feature extraction which can be controlled from python |
 | [HMMLearn](https://github.com/hmmlearn/hmmlearn) | Hidden Markov Models with scikit-learn compatible API |
 | [khiva-python](https://github.com/shapelets/khiva-python) | A Time Series library with accelerated analytics on GPUS, it provides feature extraction and motif discovery among other functionalities.|
