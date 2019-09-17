@@ -1,6 +1,12 @@
-The Python ecosystem contains numerous packages that can be used to process time series. The following list is by no means exhaustive, feel free to open an [issue](https://github.com/alan-turing-institute/sktime/issues/new/choose) if you miss anything.
+The Python ecosystem contains numerous packages that can be used to store and process time series data. The following list is by no means exhaustive. If you miss anything, feel free to open an [issue](https://github.com/alan-turing-institute/sktime/issues/new/choose).
 
-# Machine learning, statistics, analytics
+**Table of contents**
+* [Packages for machine learning, statistics or analytics with time series](#machine-learning),
+* [Time series data containers](#time-series-data-containers),
+* [Other time series related frameworks or database systems](#time-series-databases-and-frameworks). 
+
+
+# Machine learning
 
 ## Libraries
 
@@ -54,7 +60,10 @@ The Python ecosystem contains numerous packages that can be used to process time
 | [UCR_Time_Series_Classification_Deep_Learning_Baseline](https://github.com/cauchyturing/UCR_Time_Series_Classification_Deep_Learning_Baseline) |  Fully convolutional neural networks for state-of-the-art time series classification |
 | [WTTE-RNN](https://github.com/ragulpr/wtte-rnn/) | Time to event forecast by RNN based Weibull density estimation |
 
-# Time series data container
+# Time series data containers
+For the purpose of doing machine learning with time series data, some key requirements for data containers are to handle (i) a single time series and multiple i.i.d. instances of time series (panel data), (ii) univariate and multivariate time series, as well as (iii) time heterogeneous data where time indices vary across instances and/or variables (e.g. unequal length series). While [Pandas](https://github.com/pandas-dev/pandas), the most flexible and powerful data container in Python, supports time series data, it fails to meet (iii), at least in it's intended use with cells containing only primitives (numbers, strings, etc) and not entire series.   
+
+There is currently no consensus on how to best store time series data and no library that is flexible enough to meet all of the requirements as far as we know. 
 
 | Project name | Description |
 | ------- | ------ |
@@ -62,6 +71,8 @@ The Python ecosystem contains numerous packages that can be used to process time
 | [xarray](https://github.com/pydata/xarray) | Labelled, multi-dimensional data structures as long as they have a shared time index |
 | [xpandas](https://github.com/alan-turing-institute/xpandas) | Labelled 1D and 2D data container for storing type-heterogeneous tabular data of any type, including time series, and encapsulates feature extraction and transformation modelling in an sklearn-compatible transformer interface, work in progress. |
 | [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible library for supervised forecasting |
+| [Dask bag](https://docs.dask.org/en/latest/bag.html) | A generic Dask container of Python objects with basic parallelised operations for selecting and manipulating data |
+
 
 # Time series databases and frameworks
 | Project Name | Description |
