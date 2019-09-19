@@ -1,5 +1,11 @@
-# Distribution
+# Packaging and distribution
+sktime has some Cython files that have to be compiled before they can be used. One option to achieve this is to make users compile the source code on their operating systems. This, however, requires all users to have or install a compiler. To avoid this, we follow [Cython's recommendation](https://cython.readthedocs.io/en/latest/src/userguide/source_files_and_compilation.html) and try to distribute the compiled files directly. Compiled files (or wheels) are [platform-specific](https://packaging.python.org/guides/distributing-packages-using-setuptools/#platform-wheels) (Linux, MacOS, Windows). To distribute wheels for users on different platforms, we use continuous integration services, including travis and appveyor, which allow to compile sktime on different platforms and download the resultant wheels for distribution. Alternatives are azure-pipelines and circle CI. 
 
+The basic configuration files are `.travis.yml` and `appveyor.yml`, which rely on scripts adapted from scikit-learn in `sktime/build_tools/`.
+
+For useful guides to packaging and distribution, see this [overview](https://packaging.python.org/guides/).
+
+## Release instructions
 When releasing a new sktime version, follow these steps:
 1. Update the version number in the [`__init__.py`](https://github.com/alan-turing-institute/sktime/blob/master/sktime/__init__.py) file in the root directory using [semantic versioning](https://semver.org).
 2. Update the online documentation on the website as described below. 
