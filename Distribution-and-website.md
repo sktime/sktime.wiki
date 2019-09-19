@@ -12,7 +12,7 @@ When releasing a new sktime version, follow these steps:
 2. Push all changes to the protected `master` branch via a pull request, ideally following the recommended [Git workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) with a separate release branch that collects all the new changes.
 3. Create a new [release](https://help.github.com/en/articles/creating-releases) on Github using [tags](https://git-scm.com/book/en/v2/Git-Basics-Tagging) with [semantic versioning](https://semver.org).
 3. Changes on master (or new tags depending on CI configuration) will trigger new builds on the CI services which provide the wheels for different platforms, either via automatic deployment to Github releases or as downloadable build artefacts.  
-3. Collect all platform-specific wheels in local `/dist` folder and distribute the new version via [pypi](https://pypi.org/project/sktime/) following the steps [here](https://packaging.python.org/tutorials/packaging-projects/).
+3. Collect all platform-specific wheels in local `/dist` folder and distribute the new version via [pypi](https://pypi.org/project/sktime/) following the steps [here](https://packaging.python.org/tutorials/packaging-projects/). See available wheels on pypi [here](https://pypi.org/simple/sktime/).
 
 ## Website
 Instructions for updating the website:
