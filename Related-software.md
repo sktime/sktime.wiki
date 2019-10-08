@@ -25,6 +25,7 @@ The Python ecosystem contains numerous packages that can be used to store and pr
 | [hctsa](https://github.com/benfulcher/hctsa) | Matlab based feature extraction which can be controlled from python |
 | [HMMLearn](https://github.com/hmmlearn/hmmlearn) | Hidden Markov Models with scikit-learn compatible API |
 | [khiva-python](https://github.com/shapelets/khiva-python) | A Time Series library with accelerated analytics on GPUS, it provides feature extraction and motif discovery among other functionalities.|
+| [matrixprofile-ts](https://github.com/target/matrixprofile-ts)| A Python library for detecting patterns and anomalies in massive datasets using the Matrix Profile |
 | [Nitime](https://github.com/nipy/nitime) |  Time series analysis for neuroscience data |
 | [Pastas](https://github.com/pastas/pastas) | Time series analysis for hydrological data |
 | [prophet](https://github.com/facebook/prophet) |  Time series forecasting for time series data that has multiple seasonality with linear or non-linear growth |
