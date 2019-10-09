@@ -1,7 +1,7 @@
 # Current setup
 sktime has some Cython files that have to be compiled before they can be used. One option to achieve this is to make users compile the source code on their operating systems. This, however, requires all users to have or install a compiler. To avoid this, we follow [Cython's recommendation](https://cython.readthedocs.io/en/latest/src/userguide/source_files_and_compilation.html) and try to distribute the compiled files directly. Compiled files (or wheels) are [platform-specific](https://packaging.python.org/guides/distributing-packages-using-setuptools/#platform-wheels) (Linux, MacOS, Windows). To distribute wheels for different platforms, we use continuous integration (CI) services, including travis and appveyor, which allow to compile sktime on different platforms and download the resultant wheels. Alternative CI services include azure-pipelines and circle CI. 
 
-The basic configuration files are `.travis.yml` and `appveyor.yml`, which rely on scripts adapted from scikit-learn in `sktime/build_tools/`.
+The basic configuration files for the CI services are `.travis.yml` and `appveyor.yml`, which rely on scripts in `sktime/build_tools/`. The scripts are adapted from scikit-learn.
 
 For useful guides to packaging and distribution, see this [overview](https://packaging.python.org/guides/).
 
