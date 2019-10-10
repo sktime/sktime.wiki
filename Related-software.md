@@ -30,6 +30,7 @@ The Python ecosystem contains numerous packages that can be used to store and pr
 | [Pastas](https://github.com/pastas/pastas) | Time series analysis for hydrological data |
 | [prophet](https://github.com/facebook/prophet) |  Time series forecasting for time series data that has multiple seasonality with linear or non-linear growth |
 | [pyDSE](https://github.com/blue-yonder/pydse) |  ARMA models for dynamic system Estimation |
+|[PyEMMA](https://github.com/markovmodel/PyEMMA)| Analysis of extensive molecular dynamics simulations based on Markov models |
 | [PyFlux](https://github.com/RJT1990/pyflux) | Classical time series forecasting models |
 | [PyHubs](https://sourceforge.net/projects/pyhubs/) | Hubness-aware machine learning in Python including time series classification via dynamic time warping based KNN classification |
 | [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible machine learning library for supervised/panel forecasting |
