@@ -1,7 +1,14 @@
 # Interface design
 
-## Supervised time series setting
-Existing scikit-learn like interface for supervised time series setting: 
+* [Time series regression/classification](#Time-series-regression/classification)
+* [Forecasting](#Forecasting)
+* [Supervised forecasting](#Supervised-forecasting)
+* [Annotation](#Time-series-annotation)
+* [Supervised annotation](#Supervised-annotation)
+* [Transformers](#Transformers)
+
+## Time series regression/classification
+Existing scikit-learn like interface for time series regression/classification: 
 ```python
 class SupervisedTimeSeriesEstimator():
     # Time series regressor/classifier
@@ -29,10 +36,11 @@ class Transformer():
   representing measurement values, including primitive values (numbers, strings) but also entire time series (series as features) -- this is the only difference to the standard tabular setting supported by scikit-learn. 
 
 
-## Classical forecasting
-When comparing the supervised settings with the forecasting setting, there seem to be different modes of fitting: 
+## Forecasting
+In forecasting, one wants to make temporal forward predictions of an observed time series. When comparing the supervised
+ settings with the forecasting setting, there seem to be different modes of fitting: 
 
-* In supervised learning, models are fitted over instances. 
+* In supervised learning, models are fitted over multiple instances. 
 * In forecasting, models are fitted over time points for a single instance. 
 
 The same applies to prediction. 
@@ -76,7 +84,8 @@ To allow for both nowcasting and forecasting with exogenous variables, one could
 * write specific classes, e.g. a reduction wrappers that forecasts exogenous variables first and then does nowcasting based on the forecasted variables). 
 
 ## Supervised forecasting
-In supervised forecasting, one observes multiple i.i.d. instances for time series and wants to make temporal forward predictions. 
+In supervised forecasting, one observes multiple i.i.d. instances for time series and wants to make temporal forward
+ predictions for new i.i.d. instances. 
 
 ```python
 class SupervisedForecaster():
@@ -99,7 +108,34 @@ class SupervisedForecaster():
  
 For example, consider the reduction to forecasting, in which one tunes hyper-parameters of a given forecaster (e.g. ARIMA) over the i.i.d. training instances (`fit`) and then fits a separate model on each test set instances (`fit_on_timepoints`). 
 
-## Transformations
+## Time series annotation
+```python
+class Annotator():
+    def fit(self, y):
+        pass
+
+    def predict(self):
+        # annotate the input series y
+        pass
+```
+* returned series of annotations could be of `pd.Categorical` type
+
+## Supervised annotation
+```python
+class SupervisedAnnotator():
+    def fit(self, X, Y):
+        # input panel data X and corresponding panel data annotations Y 
+        pass
+
+    def annotate(self, X):
+        # new input panel data X
+        pass
+```
+
+* returned series of annotations could be nested `pd.Series` with cells containing 
+series of annotation of `pd.Categorical` type
+
+## Transformers
 We distinguish between four kinds of transformers:
 
 1. scikit-learn like supervised transformer for time series features,
@@ -107,7 +143,7 @@ We distinguish between four kinds of transformers:
 3. series-to-primitive transformer, 
 4. series-to-series transformer.
 
-### 1. Supervised time series transformer
+### 1. Supervised
 The supervised time series transformer works on multiple i.i.d. instances with time series as features. This is a
  generic transformation compatible with the supervised time series setting. 
 
@@ -123,7 +159,7 @@ class Transformer:
         pass
 ```
 
-### 2. Detrending transformer
+### 2. Detrender
 The detrending transformer fits a model over time points for a single instances. 
 The time series seen during training is assumed to be the same as the one 
 passed to `transform`, as it applies transformations according to
@@ -141,11 +177,11 @@ class DetrendingTransformer:
         pass
 ```
 
-### 3. Series-to-primitive transformer
+### 3. Series-to-primitive 
 The series-to-series transformer works on a single instance and extracts a primitive from a series (e.g. mean or
  standard deviation) 
 
-### 4. Series-to-series transformer
+### 4. Series-to-series 
 The series-to-series transformer also works on a single series, but returns a series and not a primitive (e.g
 . Fourier transform)
 
