@@ -27,6 +27,7 @@ The Python ecosystem contains numerous packages that can be used to store and pr
 | [khiva-python](https://github.com/shapelets/khiva-python) | A Time Series library with accelerated analytics on GPUS, it provides feature extraction and motif discovery among other functionalities.|
 | [matrixprofile-ts](https://github.com/target/matrixprofile-ts)| A Python library for detecting patterns and anomalies in massive datasets using the Matrix Profile |
 | [Nitime](https://github.com/nipy/nitime) |  Time series analysis for neuroscience data |
+| [pomegranate](https://pomegranate.readthedocs.io/en/latest/index.html) | Probabilistic models ranging from individual probability distributions to compositional models such as Bayesian networks and hidden Markov models. |
 | [Pastas](https://github.com/pastas/pastas) | Time series analysis for hydrological data |
 | [prophet](https://github.com/facebook/prophet) |  Time series forecasting for time series data that has multiple seasonality with linear or non-linear growth |
 | [pyDSE](https://github.com/blue-yonder/pydse) |  ARMA models for dynamic system Estimation |
