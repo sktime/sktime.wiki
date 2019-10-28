@@ -13,7 +13,7 @@ The Python ecosystem contains numerous packages that can be used to store and pr
 | Project Name | Description |
 | ------- | ------ |
 | [Arrow](https://github.com/crsmithdev/arrow) | A sensible, human-friendly approach to creating, manipulating, formatting and converting dates, times, and timestamps |
-| [Arundo adtk](https://github.com/arundo/adtk) | Python package for unsupervised/rule-based time series anomaly detection |
+| [adtk](https://github.com/arundo/adtk) | Anomaly Detection Tool Kit, a Python package for unsupervised/rule-based time series anomaly detection |
 | [cesium](https://github.com/cesium-ml/cesium) | Time series platform with feature extraction aiming for non uniformly sampled signals |
 | [catch22](https://github.com/chlubba/op_importance) | Feature selection pipeline for [hctsa](https://github.com/benfulcher/hctsa) and the so-called catch22 feature set |
 | [GENDIS](https://github.com/IBCNServices/GENDIS) | Shapelet discovery by genetic algorithms | 
