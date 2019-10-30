@@ -61,6 +61,7 @@ The Python ecosystem contains numerous packages that can be used to store and pr
 | [LSTM-Neural-Network-for-Time-Series-Prediction](https://github.com/jaungiers/LSTM-Neural-Network-for-Time-Series-Prediction) | LSTM for forecasting model |  
 | [LSTM_tsc](https://github.com/RobRomijnders/LSTM_tsc) | An LSTM for time series classification |
 | [shapelets-python](https://github.com/mohaseeb/shaplets-python) |  Shapelet classifier based on a multi layer neural network |
+| [ROCKET](https://github.com/angus924/rocket) | Time series classification using random convolutional kernels |
 | [UCR_Time_Series_Classification_Deep_Learning_Baseline](https://github.com/cauchyturing/UCR_Time_Series_Classification_Deep_Learning_Baseline) |  Fully convolutional neural networks for state-of-the-art time series classification |
 | [WTTE-RNN](https://github.com/ragulpr/wtte-rnn/) | Time to event forecast by RNN based Weibull density estimation |
 
