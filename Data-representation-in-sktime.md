@@ -21,7 +21,7 @@ There are alternative data containers in Python that we considered, for an overv
 
 ## Why not xarray?
 * xarray only supports equal length series and series that share a common time index (grid like time series data)
-* Padding unequal length series may be one solution to still use xarray, but we would then have make sure to distinguish between actually missing values from padded values. 
+* Padding unequal length series may be one solution so that one could still use xarray, but we would then have make sure to distinguish between actually missing values and padded values. One way to achieve this (as suggested by Omar) is to introduce a new type (e.g. `sktime.pad`) to distinguish it from `np.nan`.  
 
 ## Extending pandas
 In future work, we hope to add functionality to pandas. Our reasons for extending pandas are as follows:
