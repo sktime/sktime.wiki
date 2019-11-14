@@ -37,8 +37,7 @@ class Transformer():
 
 
 ## Forecasting
-In forecasting, one wants to make temporal forward predictions of an observed time series. When comparing the supervised
- settings with the forecasting setting, there seem to be different modes of fitting: 
+In forecasting, one wants to make temporal forward predictions of an observed time series. When comparing the supervised settings with the forecasting setting, there seem to be different modes of fitting: 
 
 * In supervised learning, models are fitted over multiple instances. 
 * In forecasting, models are fitted over time points for a single instance. 
@@ -72,8 +71,8 @@ class Forecaster():
  specify it when forecasting, but unintuitive when making in-sample predictions. To specify in-sample predictions, one could introduce   
     * a separate method (e.g. `predict_insample(self, fh)`), or
     * an extra kwarg in `predict` (e.g `predict_insample=False`), 
-    * a forecasting horizon that is relative to the _start_ (not the end) of the time series seen in training.
-  
+    * a forecasting horizon that is relative to the _start_ (not the end) of the time series seen in training.  
+
 ### Exogenous variables: nowcasting vs forecasting
 By default, when exogenous variables were seen in training, they would have to be provided for the forecasting
  horizon when predicting, i.e. with exogenous variables, so the default for multivariate data would be _nowcasting_ rather than forecasting where the exogeneous variables are only observed up to the point in time where one makes the forecast.
@@ -83,9 +82,18 @@ To allow for both nowcasting and forecasting with exogenous variables, one could
 * introduce a specific method for nowcasting,
 * write specific classes, e.g. a reduction wrappers that forecasts exogenous variables first and then does nowcasting based on the forecasted variables). 
 
+### Online learning
+When forecasting, data becomes available in a sequential order. Online learning is used when it is necessary for the algorithm to dynamically adapt to new data. Online learning can take two forms:
+
+* re-fitting the algorithm to the new data,
+* updating the fitted parameters of the algorithm (e.g. using Kalman smoothing for hidden state representation of ARIMA models).
+
+Models that can be updated the parameters will have an additional `update()` method which accepts the new data and updates the fitted parameters.
+
+Some forecasters make use of past data only during training and once the algorithm is fitted, no past data is needed to make predictions (e.g. ARIMA). Other forecasters learn parameters during training, but still require past data for prediction (e.g. reduction approaches to time series regression). In these cases, when making the first forecast after training, the training set is used. As new data becomes available, one wants to update the forecast by using the latest available data for making a new forecast. To allow forecasters to make new forecasts with more recent data without refitting the trained model, it is necessary to have a predict function which accepts new data. 
+
 ## Supervised forecasting
-In supervised forecasting, one observes multiple i.i.d. instances for time series and wants to make temporal forward
- predictions for new i.i.d. instances. 
+In supervised forecasting, one observes multiple i.i.d. instances for time series and wants to make temporal forward predictions for new i.i.d. instances. 
 
 ```python
 class SupervisedForecaster():
