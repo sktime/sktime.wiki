@@ -73,10 +73,12 @@ There is currently no consensus on how to best store time series data and no lib
 
 | Project name | Description |
 | ------- | ------ |
+| [artic](https://github.com/man-group/arctic) | Arctic is a high performance datastore for numeric data. It supports Pandas, numpy arrays and pickled objects out-of-the-box, with pluggable support for other data types and optional versioning. |
 | [Featuretools](https://github.com/Featuretools/featuretools) | Time series feature extraction, with possible conditionality on other variables with a pandas compatible relational-database-like data container |
 | [xarray](https://github.com/pydata/xarray) | Labelled, multi-dimensional data structures as long as they have a shared time index |
 | [xpandas](https://github.com/alan-turing-institute/xpandas) | Labelled 1D and 2D data container for storing type-heterogeneous tabular data of any type, including time series, and encapsulates feature extraction and transformation modelling in an sklearn-compatible transformer interface, work in progress. |
 | [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible library for supervised forecasting |
+| [pystore](https://github.com/ranaroussi/pystore) | PyStore is a simple (yet powerful) datastore for Pandas dataframes, and while it can store any Pandas object, it was designed with storing timeseries data in mind. It's built on top of Pandas, Numpy, Dask, and Parquet (via Fastparquet) | 
 | [Dask bag](https://docs.dask.org/en/latest/bag.html) | A generic Dask container of Python objects with basic parallelised operations for selecting and manipulating data |
 
 
