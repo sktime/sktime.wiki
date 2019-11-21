@@ -9,12 +9,17 @@ In sktime, our goal is to design a uniform interface for forecasters. All foreca
 5. Application (prediction/forecasting, in and out of sample)
 6. Persistence (save, load) 
 
-Forecasting involves a number of choices on how to fit forecasters and how to use them to make and update forecasts. We have considered two main proposals for the design of the forecasting API. 
+Forecasting involves a number of choices on how to fit forecasters and how to use them to make and update forecasts. We have considered two main proposals for the forecasting API. 
 
 1. Based on class methods and more complex method signatures,
 2. Based on task object to encapsulate the different choices in a single object, together with simple class methods. 
 
-Of course, we could also try to combine both approaches.
+Of course, we could also try to combine both approaches giving users the option which one to use.
+
+Before looking at the proposals, we discuss some key concepts and questions below. 
+
+## Model specification
+Models should be specified without data. To specify a model, different hyper-parameters can be passed, ideally with sensible defaults for all of them.  
 
 ## Training
 In training, we fit a forecaster to the available past data (i.e. the training set). 
@@ -25,12 +30,14 @@ In addition to taking in data, the interface needs to optionally take in the for
 
 __Questions:__
 * Should the training data always be stored in the forecaster? 
+* Alternatively, the forecasting horizon could be provided in the constructor, would that be a good idea?
 
 ## Forecasting horizon
 
 The forecasting horizon specifies the time periods (or steps) which we want to predict. In deployment, it is in the future; in model evaluation, it is a part of the test set; and when assessing the goodness-of-fit, it is part of the training set. 
 
 In sktime, the forecasting horizon is specified as an array with the time periods ahead to forecast. For example:
+
 
 ```python
 fh = np.array([1])
@@ -48,11 +55,12 @@ __Implementation notes:__
 __Questions:__
 * Should we encode in-sample predictions in the forecasting horizon, for example as negative forecasting horizons, or with additional keyword arguments indicating whether the forecasting horizon is relative to the start or the end of the training time series?
 * For convenience, the forecasting horizon may be specified as an integer. Should the given integer in this case indicate the exact step ahead or the number of steps ahead?
+* Is any of this affected when we eventually add support for date and time indices? 
 
 ## Updating: online learning 
-In most real-world applications, we want to update our forecasters when new data becomes available. 
+In most real-world applications, we want to update our forecasts when new data becomes available. 
 
-Some forecasters use past data only during training. Once they are fitted, no past data is needed for prediction (e.g. ARIMA). These forecasters can be updated by udpating their fitted parameters (e.g. using Kalman smoothing for hidden state representation of ARIMA models or running additional iterations of the optimiser). Other forecasters use past data during training and prediction (e.g. reduction approaches to time series regression). These forecasters can be updated by updating both or either one of the past data that is available to them during prediction and their fitted parameters (e.g. in the reduced time series regression setting, updating the last window used by a perceptron algorithm to make forecasts and running a batch update to update its fitted weights). 
+Some forecasters use past data only during training. Once they are fitted, no past data is needed for prediction (e.g. ARIMA). These forecasters can be updated by udpating their fitted parameters (e.g. using Kalman smoothing for hidden state representation of ARIMA models or running additional iterations of the optimiser). Other forecasters use past data during training and prediction (e.g. reduction approaches to time series regression). These forecasters can be updated by updating both or either one of (i) the past data that is available to them during prediction and (ii) their fitted parameters (e.g. in the reduced time series regression setting, updating the last window used by a perceptron algorithm to make forecasts and running a batch update to update its fitted weights). 
 
 So, the updating interface needs to accept: 
 * New data 
@@ -78,7 +86,12 @@ __Implementation notes:__
 
 
 ## Prediction intervals
-...
+In addition to the point forecasts, we are also interested in obtaining some measure of uncertainty around the point forecasts. 
+
+__Questions:__
+* Do prediction intervals depend on training? 
+* Do prediction intervals depend on point predictions, i.e. is it necessary to call predict before computing prediction intervals? 
+* Should we have a separate method for prediction intervals or should we allow predict to vary the return object, either returning point forecasts only or point forecasts with intervals, depending on a kewword argument?
 
 ## Exogeneous variables: nowcasting vs forecasting
 Many forecasters can also use information in additional exogeneous, potentially multivariate time series data.
@@ -93,7 +106,7 @@ __Questions:__
 * If we followed scitypes, we would keep them separate, but given that we're interfacing existing package, it may require a lot of code duplications to actually keep them separate.
 
 ## Model evaluation
-* Should we keep train test split outside of methods (e.g. in rolling window model evaluation)?
+* Should we keep train test split outside of methods (e.g. in rolling window model evaluation), so that users have to manually loop over time periods with provided iterators/time series splitters (CV objects), or include support for online predictions based on some CV object and the entire y_test time series? Perhaps have more a sophisticated evaluation method, similar to the score method in scikit-learn, which can do online prediction? 
 
 ## Interfacing other libraries
 __Implementation notes:__
@@ -105,7 +118,7 @@ We have considered two main proposals for the design of the forecasting API.
 1. Based on methods and keyword arguments,
 2. Based on task object to encapsulate the different choices in a single object.
 
-Of course, we could also try to combine both approaches.
+Of course, we could also try to combine both approaches, giving users the option to choose how they want to specify models.  
 
 ### Proposal based on methods/keyword arguments
 
@@ -128,32 +141,49 @@ class Forecaster:
     def predict_interval(alpha=0.05, fh=None, X=None, insample=False):
         pass
     
+```
 
+__Implementation notes:__
+* We could add a separate nowcaster class, to be in line with scitypes, as proposed below. The only difference between nowcasters and forecasters would be that nowcasters accept exogeneous variables in prediction whereas forecasters would not. Given that we interface existing libraries which default to nowcasting when exogeneous variables are passed to fit, it may prove difficult to nicely separate the two without much code duplication.
+
+
+```python
 class Nowcaster:
     
     def __init__(self, **hyperparams):
         pass
     
-    def fit(y, fh=None, X=None):
+    def fit(y, X, fh=None):
+        # for nowcasters, X would no longer be an optional argument
         pass
     
-    def update(y, X=None, update_params=False, update_data=False):
+    def update(y, X, update_params=False, update_data=False):
         pass
     
-    def predict(fh=None, X=None, insample=False):
+    def predict(X, fh=None, insample=False):
         pass
     
     def predict_interval(alpha=0.05, fh=None, X=None, insample=False):
         pass        
 ```
 
-### Proposal based on task object
+### Proposal based on task object
+
+* How to specify in-sample vs out-of-sample forecasts?
+* How to return prediction intervals, separate method? How to change predicton interval parameters (e.g. alpha) after training if alpha is passed with task?
+* How to change the forecasting horizon after training?
 
 
 ```python
 class ForecastingTask:
     
-    def __init__(self, **kwargs):
+    def __init__(
+        self, 
+        target,
+        fh,
+        exogeneous=None,
+        alpha=0.05,
+    ):
         pass
     
     
@@ -168,11 +198,14 @@ class Forecaster:
     def update(self, data):
         pass
     
-    def predict(self):
+    def predict(self, insample=False):
         pass
+    
+    def predict_interval(insample=False):
+        pass   
 ```
 
-### Class hierarchy
+### Proposal of class hierarchy
 
 * What is a sensible class hierarchy for forecasters?
 
@@ -183,11 +216,11 @@ from sklearn.base import BaseEstimator
 class BaseForecaster(BaseEstimator):
     pass
 
-class ForecasterX(BaseForecaster):
+class BaseForecasterX(BaseForecaster):
     # with exogeneous variables
     pass
 
-class Forecaster(BaseForecaster):
+class BaseForecasterNoX(BaseForecaster):
     # without exogeneous variables
     pass
 
