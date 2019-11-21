@@ -15,7 +15,7 @@ This richness of generative scenarios is mirrored not only in a richness of lear
 ## How does sktime represent time series data?
 For the purpose of machine learning with time series, the common formats of representing time series have drawbacks. In machine learning, it is important to clearly represent and separate observations from different independent instances and different kind of measurements (variables). Because of this, we choose to choose to follow scikit-learn's data representation based on numpy arrays by representing instances as rows and variables as columns, but extending it by allowing variables to consist not only of primitive values but also of entire time series. 
 
-sktime uses pandas data containers, but in a slightly different way than they are intended to be used. Pandas data containers are intended to store primitive types in their cells, e.g. integers, floats or strings. Technically, however, pandas cells can store arbitrary types. We make use of this technical possibility to store series in the cells. This gives us a very flexible representation of time series data, enabling us to represent series which do not share a common time index across instances and/or variables. 
+sktime uses [pandas](https://pandas.pydata.org) data containers, but in a slightly different way than the intended usage. Pandas data containers are designed to store primitive data types in their cells, e.g. integers, floats or strings. Technically, however, pandas cells can store arbitrary types. Inspired by [xpandas](https://github.com/alan-turing-institute/xpandas), we exploit this possibility to store not just primitive types, but entire series in cells. This gives us a very flexible representation of time series data. It enables us to represent time heterogenous series, i.e. series which do not share a common time index across instances and/or variables. At the same time, we can still make use of most of pandas' functionality and familiar interface. Nevertheless, there are a number of disadvantages, which we try to address in future work (see below).
 
 There are alternative data containers in Python that we considered, for an overview see our [wiki entry on related software](https://github.com/alan-turing-institute/sktime/wiki/Related-software). 
 
@@ -24,16 +24,15 @@ There are alternative data containers in Python that we considered, for an overv
 * Padding unequal length series may be one solution so that one could still use xarray, but we would then have make sure to distinguish between actually missing values and padded values. One way to achieve this (as suggested by Omar) is to introduce a new type (e.g. `sktime.pad`) to distinguish it from `np.nan`.  
 
 ## Extending pandas
-In future work, we hope to add functionality to pandas. Our reasons for extending pandas are as follows:
+In future work, we hope to add functionality to pandas. Our main reasons for extending pandas are as follows:
 
-* typing time series columns,
-* typing columns using scientific types (scitypes),
-* separation of meta-data for high-level interface,
-* single input checks (checking data against column types, presence of missing values, unequal length series, shared time index, etc.)
-* slicing/selecting in nested dataframe, with time as third dimension,
-* linking data to file via secure hash values.
+* Typing columns with new types for time series,
+* Single input checks (checking data against column types, presence of missing values, unequal length series, shared time index, etc.) which create flags in the data container, rather than running the checks every time the data is passed to an estimator,
+* Separation of additional meta-data, i.e. series lengths, column types, flags from input checks,
+* More efficient slicing/selecting in nested dataframe, especially in the time index/dimension,
+* More efficient nesting and un-nesting operations (e.g. tabularisation), repeated and possibly unnecessary data re-formatting can be a bottleneck, as composite implementations of highly composite learner have shown.
+* Intuitive user interface for time series data, optimally pandas data frame like 
 
-## Key data container requirements  
-* Inspectability, especially regarding (implicit) type, content, format; e.g., to allow type checks or content dependent control statements - one of the reasons we were considering xpandas as a custom solution
-* Efficiency and access layer - repeated and possibly unnecessary data re-formatting can be a bottleneck, as composite implementations of highly composite learner such as RISE/BOSS have shown
-* Light-weight and intuitive user interface, optimally pandas data frame like 
+Other reasons are:
+* linking data to file via secure hash values,
+* typing columns using scientific types (scitypes) to allow for task and estimator look ups and compatibility checks with the given data. 
