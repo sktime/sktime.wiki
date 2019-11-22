@@ -30,7 +30,7 @@ __Questions:__
 
 The forecasting horizon specifies the time periods (or steps) which we want to predict. In deployment, it is in the future; in model evaluation, it is a part of the test set; and when assessing the goodness-of-fit, it is part of the training set. 
 
-In sktime, the forecasting horizon is specified as an array with the time periods ahead to forecast. For example:
+In sktime, the forecasting horizon is specified as an array with the time periods ahead to forecast, relative to the end of the training set. For example:
 
 
 ```python
@@ -58,7 +58,7 @@ Some forecasters use past data only during training. Once they are fitted, no pa
 
 So, the updating interface needs to accept: 
 * New data 
-* Option to specify whether to do one or both of the following possible udpate steps: (i) update past data available to make forecasts or (ii) update the fitted parameters of the forecasters.
+* Option to specify whether to do one or both of the following possible udpate steps: (i) update past data available to make forecasts and (ii) update the fitted parameters.
 
 One could of course also update forecasts by completely refitting the forecasters to the new data, but this is already covered by the training interface.  
 
@@ -66,12 +66,12 @@ __Implementation notes:__
 * Checks to verify that passed data is newer that data seen during training.
 
 ## Prediction
-Once we have a fitted forecaster, we can make forecasts for a given forecasting horizon, possibly using available past data. If past data is required to make forecasts, the necessary data can be stored in the forecaster during training.
+Once we have a fitted forecaster, we can make forecasts for a given forecasting horizon, possibly using available past data. If past data is required to make forecasts, the necessary data (i.e. the last window of the training set) can be stored in the forecaster during training and accessed during prediction.
 
-As noted above in the section on forecasting horizons, we may also be interested in in-sample predictions on the training set.
+In addition to forecasting future values, we are also interested in in-sample predictions on the training set. For example, to assess the goodness-of-fit and to run other model diagnostic tools. 
 
 So, the prediction interface needs to accept: 
-* Forecasting horizon
+* Forecasting horizon (optional)
 * Option to distinguish between in-sample and out-of-sample predictions
 
 
@@ -93,7 +93,7 @@ Many forecasters can also use information in additional exogeneous, potentially 
 In many popular libraries (e.g. R's forecast or statsmodels in Python), the forecaster becomes a nowcaster when exogenous variables are passed, so that we also have to pass values for the exogenous variables for time periods of the forecasting horizon when making predictions (e.g. in ARIMA). By contrast, in forecasting, strictly speaking, the exogenous variables are only available up to the point in time at which we make forecasts and need not be provided in prediction. 
 
 __Implementation notes:__
-* Affects training, updating and prediction interfaces. 
+* The decision whether defaulting to nowcasting when exogenous data is given affects training, updating and prediction interfaces. 
 
 __Questions:__
 * How should we distinguish between nowcasters and forecasters?
@@ -107,7 +107,7 @@ __Implementation notes:__
 * When interfacing or wrapping other methods, their hyper-parameters and fitted parameters should be exposed in a uniform interface, similar to the forecasters implemented directly in sktime. 
 
 ## API proposals
-We have considered two main proposals for the forecasting API. 
+We consider two main proposals for the forecasting API. 
 
 1. Based on class methods and more complex method signatures,
 2. Based on task object to encapsulate the different choices in a single object, together with simple class methods, inspired by [mlr](https://mlr.mlr-org.com) and [openML](https://www.openml.org).
@@ -115,7 +115,6 @@ We have considered two main proposals for the forecasting API.
 Of course, we could also try to combine both approaches giving users the option which one to use.
 
 ### Proposal based on methods/keyword arguments
-
 
 ```python
 class Forecaster:
@@ -130,6 +129,7 @@ class Forecaster:
         pass
     
     def predict(fh=None, insample=False):
+        # if we do not separate nowcaster and forecasters, predict would also optionally accept X 
         pass
     
     def predict_interval(alpha=0.05, fh=None, X=None, insample=False):
