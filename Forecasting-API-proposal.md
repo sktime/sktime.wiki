@@ -9,14 +9,7 @@ In sktime, our goal is to design a uniform interface for forecasters. All foreca
 5. Application (prediction/forecasting, in and out of sample)
 6. Persistence (save, load) 
 
-Forecasting involves a number of choices on how to fit forecasters and how to use them to make and update forecasts. We have considered two main proposals for the forecasting API. 
-
-1. Based on class methods and more complex method signatures,
-2. Based on task object to encapsulate the different choices in a single object, together with simple class methods. 
-
-Of course, we could also try to combine both approaches giving users the option which one to use.
-
-Before looking at the proposals, we discuss some key concepts and questions below. 
+Forecasting involves a number of choices on how to fit forecasters and how to use them to make and update forecasts. Before looking at the proposals, we discuss some key concepts and questions below. 
 
 ## Model specification
 Models should be specified without data. To specify a model, different hyper-parameters can be passed, ideally with sensible defaults for all of them.  
@@ -29,6 +22,7 @@ In addition to taking in data, the interface needs to optionally take in the for
 * Forecasting horizon (optional)
 
 __Questions:__
+* Is there any situation where it is of substantial advantage to specify the forecasting horizon in prediction and not already in training?
 * Should the training data always be stored in the forecaster? 
 * Alternatively, the forecasting horizon could be provided in the constructor, would that be a good idea?
 
@@ -113,12 +107,12 @@ __Implementation notes:__
 * When interfacing or wrapping other methods, their hyper-parameters and fitted parameters should be exposed in a uniform interface, similar to the forecasters implemented directly in sktime. 
 
 ## API proposals
-We have considered two main proposals for the design of the forecasting API. 
+We have considered two main proposals for the forecasting API. 
 
-1. Based on methods and keyword arguments,
-2. Based on task object to encapsulate the different choices in a single object.
+1. Based on class methods and more complex method signatures,
+2. Based on task object to encapsulate the different choices in a single object, together with simple class methods, inspired by [mlr](https://mlr.mlr-org.com) and [openML](https://www.openml.org).
 
-Of course, we could also try to combine both approaches, giving users the option to choose how they want to specify models.  
+Of course, we could also try to combine both approaches giving users the option which one to use.
 
 ### Proposal based on methods/keyword arguments
 
