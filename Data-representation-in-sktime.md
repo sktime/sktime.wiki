@@ -1,5 +1,5 @@
 ## Representing time series data
-Time series data comes in many different forms and there are many different ways to represent them. For an overview, see our [paper](https://arxiv.org/pdf/1909.07872.pdf). For the ongoing discussion about data representation, see [issue #15](https://github.com/alan-turing-institute/sktime/issues/15).
+Time series data comes in many different forms and there are many different ways to represent them. For an overview, see our [paper](https://arxiv.org/pdf/1909.07872.pdf) or this [document](https://github.com/MaxBenChrist/awesome_time_series_in_python/blob/master/standardize_time_series_formats.md) by one of the tsfresh developers. For the ongoing discussion about data representation in sktime, see [issue #15](https://github.com/alan-turing-institute/sktime/issues/15). 
 
 When learning with time series, it is important to understand the different forms such data may take. The data can come in the form of a single (or univariate) time series; but in many applications, multiple time series are observed. It is crucial to distinguish the two fundamentally different ways in which this may happen:
 * Multivariate time series data, where two or more variables are observed over time, with variables representing different kinds of measurements within a single experimental unit;
