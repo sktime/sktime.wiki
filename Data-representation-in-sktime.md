@@ -32,7 +32,7 @@ To do this, sktime uses [pandas](https://pandas.pydata.org) data containers, but
 In future work, we hope to add functionality to pandas. Our main reasons for extending pandas are as follows:
 
 * Typing columns with new types for time series,
-* Single input checks (checking data against column types, presence of missing values, unequal length series, shared time index, etc.) which create flags in the data container, rather than running the checks every time the data is passed to an estimator,
+* Single input checks (checking data against column types, presence of missing values, unequal length series, shared time index, univariate or multivariate, presence of additional time-constant variables, etc.) which create flags in the data container, rather than running the checks every time the data is passed to an estimator,
 * Separation of additional meta-data, i.e. series lengths, column types, flags from input checks,
 * More efficient slicing/selecting in nested dataframe, especially in the time index/dimension,
 * More efficient nesting and un-nesting operations (e.g. tabularisation), repeated and possibly unnecessary data re-formatting can be a bottleneck, as composite implementations of highly composite learner have shown.
