@@ -6,18 +6,23 @@ When learning with time series, it is important to understand the different form
 * Panel data, sometimes also called longitudinal data, where multiple independent instances of the same kinds of
 In multivariate data, it is implausible to assume the different univariate component time series are i.i.d. In panel data, the i.i.d. assumption applied to the different instances is plausible, while time series observations within a given instances may still depend on adjacent observations. In addition, panel data may be multivariate, which corresponds to i.i.d. instances of multivariate time series. In this case, the different instances are i.i.d., but the univariate component series within an instance are not.
 
-This richness of generative scenarios is mirrored not only in a richness of learning tasks applicable to such data, but also in a richness of data representations. For example, panel data is often represented in one of the following two ways:
+This richness of generative scenarios is mirrored not only in a richness of learning tasks applicable to such data, but also in a richness of data representations. To name just two examples, panel data is often represented in one of the following two ways:
 
 * In the long format, rows represent time points and columns represent the unique identifier of independent instances and variables.
 * In the wide format, rows represent instances and columns represent time points.
 
- 
+For the purpose of specifying and applying machine learning workflows with time series data, some key requirements for data containers are to handle 
+* a single time series as well as multiple i.i.d. instances of time series (panel data), 
+* univariate and multivariate time series, and
+* time heterogeneous data where time indices vary across instances and/or variables (e.g. unequal length series). 
+
+There is currently no consensus on how to best represent time series data for this purpose, and to the best of our knowledge, there is no library that is flexible enough to meet all of the requirements. For a list of available data containers that we have considered, please see our [wiki entry on related software](https://github.com/alan-turing-institute/sktime/wiki/Related-software#time-series-data-containers). 
+
+
 ## How does sktime represent time series data?
-For the purpose of machine learning with time series, the common formats of representing time series have drawbacks. In machine learning, it is important to clearly represent and separate observations from different independent instances and different kind of measurements (variables). Because of this, we choose to choose to follow scikit-learn's data representation based on numpy arrays by representing instances as rows and variables as columns, but extending it by allowing variables to consist not only of primitive values but also of entire time series. 
+For the purpose of machine learning with time series, the common formats of representing time series have drawbacks. We decided to follow the scikit-learn's and the standard mathematical representation, with rows representing i.i.d. instances and columns representing variables. To meet the requirements above, we extend this representation by allowing variables to not only represent primitive values (e.g. integers, floats and strings) but also entire series. 
 
-sktime uses [pandas](https://pandas.pydata.org) data containers, but in a slightly different way than the intended usage. Pandas data containers are designed to store primitive data types in their cells, e.g. integers, floats or strings. Technically, however, pandas cells can store arbitrary types. Inspired by [xpandas](https://github.com/alan-turing-institute/xpandas), we exploit this possibility to store not just primitive types, but entire series in cells. This gives us a very flexible representation of time series data. It enables us to represent time heterogenous series, i.e. series which do not share a common time index across instances and/or variables. At the same time, we can still make use of most of pandas' functionality and familiar interface. Nevertheless, there are a number of disadvantages, which we try to address in future work (see below).
-
-There are alternative data containers in Python that we considered, for an overview see our [wiki entry on related software](https://github.com/alan-turing-institute/sktime/wiki/Related-software). 
+To do this, sktime uses [pandas](https://pandas.pydata.org) data containers, but in a slightly different way than the intended usage. Pandas data containers are designed to store primitive data types in their cells, e.g. integers, floats or strings. Technically, however, pandas cells can store arbitrary types. Inspired by [xpandas](https://github.com/alan-turing-institute/xpandas), we exploit this possibility to store not just primitive types, but entire series in cells. This gives us a very flexible representation of time series data. It enables us to represent time heterogenous series, i.e. series which do not share a common time index across instances and/or variables. At the same time, we can still make use of most of pandas' functionality and familiar interface. Nevertheless, there are a number of disadvantages, which we try to address in future work (see below).
 
 ## Why not xarray?
 * xarray only supports equal length series and series that share a common time index (grid like time series data)
