@@ -2,9 +2,9 @@
 Forecasting describes the learning task in which we want to make temporal forward predictions of a given univariate time series. 
 
 In sktime, our goal is to design a uniform interface for forecasters. All forecasters should have at least methods for the following functionality: 
-1. Specification (constructor)
+1. Specification (constructor, hyper-parameters)
 2. Training/estimation
-3. Inspection
+3. Inspection (fitted parameters, also setter interface for fitted parameters)
 4. Updating
 5. Application (prediction/forecasting, in and out of sample)
 6. Persistence (save, load) 
@@ -12,12 +12,15 @@ In sktime, our goal is to design a uniform interface for forecasters. All foreca
 Forecasting involves a number of choices on how to fit forecasters and how to use them to make and update forecasts. Before looking at the proposals, we discuss some key concepts and questions below. 
 
 ## Model specification
-Models should be specified without data. To specify a model, different hyper-parameters can be passed, ideally with sensible defaults for all of them.  
+Models should be specified without data. To specify a model, different hyper-parameters can be passed, ideally with sensible defaults for all of them.
+
+__Questions:__
+* Should the forecasting horizon be specified in the constructor? For some forecasters, the forecasting horizon changes the structure of the forecasters (e.g. reduction to regression where one model is learnt for each period of the forecasting horizon). Based on what principle to we decide which arguments go in the constructor and in other methods?  - tuneable, model instance specification from family of models 
 
 ## Training
 In training, we fit a forecaster to the available past data (i.e. the training set). 
 
-In addition to taking in data, the interface needs to optionally take in the forecasting horizon specifying the time periods we want to predict. This is because some forecasters need the forecasting horizon already during training, while others only need it during prediction. To create a uniform interface, all forecasters should accept the forecasting horizon in training, even if the specific forecasting algorithm does not use it during training. So the training interface needs to accept: 
+In addition to taking in data, the interface needs to optionally take in the forecasting horizon specifying the time periods we want to predict. This is because some forecasters need the forecasting horizon already during training, while others only need it during prediction. To create a uniform interface, all forecasters should accept the forecasting horizon in training, even if the specific forecasting algorithm does not use it during training. So the training method needs to know: 
 * Training data
 * Forecasting horizon (optional)
 
@@ -30,8 +33,11 @@ __Questions:__
 
 The forecasting horizon specifies the time periods (or steps) which we want to predict. In deployment, it is in the future; in model evaluation, it is a part of the test set; and when assessing the goodness-of-fit, it is part of the training set. 
 
-In sktime, the forecasting horizon is specified as an array with the time periods ahead to forecast, relative to the end of the training set. For example:
+* When do we specify the forecasting horizon (at construction, training or prediction)?
+* How do we specify the forecasting horizon (e.g. as a data structure, kwargs, etc)?
+* Should the interface to specify the forecasting horizon be uniform? Yes! 
 
+In sktime, the forecasting horizon is specified as an array with the time periods ahead to forecast, relative to the end of the training set. For example:
 
 ```python
 fh = np.array([1])
@@ -47,30 +53,40 @@ __Implementation notes:__
 * Appropriate errors should be raised if no forecasting horizon is passed but required and warnings if the forecasting horizon given in trainig is overwritten in prediction.  
 
 __Questions:__
-* Should we encode in-sample predictions in the forecasting horizon, for example as negative forecasting horizons, or with additional keyword arguments indicating whether the forecasting horizon is relative to the start or the end of the training time series?
+* Should we encode in-sample predictions in the forecasting horizon, for example as negative forecasting horizons, or with additional keyword arguments indicating whether the forecasting horizon is *relative* to the start or the end of the training time series? For example:
+
+```python
+fh = "insample"
+fh = np.array([-len(y_train), 0])
+fh = np.array([-2, -1, 0])
+```
+
 * For convenience, the forecasting horizon may be specified as an integer. Should the given integer in this case indicate the exact step ahead or the number of steps ahead?
-* Is any of this affected when we eventually add support for date and time indices? 
+* Is any of this affected when we eventually add support for date and time indices (on an absolute time scale)? 
 
 ## Updating: online learning 
 In most real-world applications, we want to update our forecasts when new data becomes available. 
 
 Some forecasters use past data only during training. Once they are fitted, no past data is needed for prediction (e.g. ARIMA). These forecasters can be updated by udpating their fitted parameters (e.g. using Kalman smoothing for hidden state representation of ARIMA models or running additional iterations of the optimiser). Other forecasters use past data during training and prediction (e.g. reduction approaches to time series regression). These forecasters can be updated by updating both or either one of (i) the past data that is available to them during prediction and (ii) their fitted parameters (e.g. in the reduced time series regression setting, updating the last window used by a perceptron algorithm to make forecasts and running a batch update to update its fitted weights). 
 
-So, the updating interface needs to accept: 
+So, the updating method needs to know: 
 * New data 
 * Option to specify whether to do one or both of the following possible udpate steps: (i) update past data available to make forecasts and (ii) update the fitted parameters.
 
 One could of course also update forecasts by completely refitting the forecasters to the new data, but this is already covered by the training interface.  
 
+update method for online model evaluation or model building/exploration (e.g. `update_predict()`) needs to additionally know 
+* cv iterator
+
 __Implementation notes:__
-* Checks to verify that passed data is newer that data seen during training.
+* Checks to verify that passed data is newer that data seen during training? But one may also update forecasters by passing additional past data. 
 
 ## Prediction
 Once we have a fitted forecaster, we can make forecasts for a given forecasting horizon, possibly using available past data. If past data is required to make forecasts, the necessary data (i.e. the last window of the training set) can be stored in the forecaster during training and accessed during prediction.
 
 In addition to forecasting future values, we are also interested in in-sample predictions on the training set. For example, to assess the goodness-of-fit and to run other model diagnostic tools. 
 
-So, the prediction interface needs to accept: 
+So, the prediction interface needs to know about: 
 * Forecasting horizon (optional)
 * Option to distinguish between in-sample and out-of-sample predictions
 
