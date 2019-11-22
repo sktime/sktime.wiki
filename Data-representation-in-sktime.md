@@ -6,12 +6,12 @@ When learning with time series, it is important to understand the different form
 * Panel data, sometimes also called longitudinal data, where multiple independent instances of the same kinds of
 In multivariate data, it is implausible to assume the different univariate component time series are i.i.d. In panel data, the i.i.d. assumption applied to the different instances is plausible, while time series observations within a given instances may still depend on adjacent observations. In addition, panel data may be multivariate, which corresponds to i.i.d. instances of multivariate time series. In this case, the different instances are i.i.d., but the univariate component series within an instance are not.
 
-This richness of generative scenarios is mirrored not only in a richness of learning tasks applicable to such data, but also in a richness of data representations. To name just two examples, panel data is often represented in one of the following two ways:
+This richness of generative scenarios is mirrored not only in a richness of learning tasks applicable to such data, but also in a richness of data representations. To name just two examples, panel data is often represented:
 
-* In the long format, rows represent time points and columns represent the unique identifier of independent instances and variables.
-* In the wide format, rows represent instances and columns represent time points.
+* in the long format, with rows representing time points and columns representing the unique identifier of independent instances and variables;
+* in the wide format, with rows representing instances and columns representing time points.
 
-For the purpose of specifying and applying machine learning workflows with time series data, some key requirements for data containers are to handle 
+For the purpose of specifying and applying machine learning workflows to time series data, some key requirements for data containers are to handle:
 * a single time series as well as multiple i.i.d. instances of time series (panel data), 
 * univariate and multivariate time series, and
 * time heterogeneous data where time indices vary across instances and/or variables (e.g. unequal length series). 
