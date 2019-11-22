@@ -67,9 +67,7 @@ The Python ecosystem contains numerous packages that can be used to store and pr
 | [WTTE-RNN](https://github.com/ragulpr/wtte-rnn/) | Time to event forecast by RNN based Weibull density estimation |
 
 # Time series data containers
-For the purpose of doing machine learning with time series data, some key requirements for data containers are to handle (i) a single time series and multiple i.i.d. instances of time series (panel data), (ii) univariate and multivariate time series, as well as (iii) time heterogeneous data where time indices vary across instances and/or variables (e.g. unequal length series). While [Pandas](https://github.com/pandas-dev/pandas), the most flexible and powerful data container in Python, supports time series data, it fails to meet (iii), at least in it's intended use with cells containing only primitives (numbers, strings, etc) and not entire series.   
-
-There is currently no consensus on how to best store time series data and no library that is flexible enough to meet all of the requirements as far as we know. 
+For a discussion on representing time series data, please see our [wiki entry](https://github.com/alan-turing-institute/sktime/wiki/Data-representation-in-sktime/).
 
 | Project name | Description |
 | ------- | ------ |
