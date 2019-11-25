@@ -9,35 +9,39 @@ In sktime, our goal is to design a uniform interface for forecasters. All foreca
 5. Application (prediction/forecasting, in and out of sample)
 6. Persistence (save, load) 
 
-Forecasting involves a number of choices on how to fit forecasters and how to use them to make and update forecasts. Before looking at the proposals, we discuss some key concepts and questions below. 
+Forecasting involves a number of choices on how to fit forecasters and how to make and update forecasts. Before looking at the proposals, we discuss some key concepts and questions below. 
 
 ## Model specification
 Models should be specified without data. To specify a model, different hyper-parameters can be passed, ideally with sensible defaults for all of them.
 
 __Questions:__
-* Should the forecasting horizon be specified in the constructor? For some forecasters, the forecasting horizon changes the structure of the forecasters (e.g. reduction to regression where one model is learnt for each period of the forecasting horizon). Based on what principle to we decide which arguments go in the constructor and in other methods?  - tuneable, model instance specification from family of models 
+* Should the forecasting horizon be specified in the constructor? For some forecasters, the forecasting horizon changes the structure of the forecasters (e.g. reduction to regression where one model is learnt for each period of the forecasting horizon). 
+* Based on what principle to we decide which arguments go in the constructor and in other methods? Typically, (tuneable) hyper-parameters and parameters that specify a particular model instance from a wider family of models are defined the the constructor. But note that these principles are not always strictly followed. For example, scikit-learn includes information that define the learning task, e.g. the classes weights used in classification, possible because of the lack of a more expressive task object.    
 
 ## Training
 In training, we fit a forecaster to the available past data (i.e. the training set). 
 
-In addition to taking in data, the interface needs to optionally take in the forecasting horizon specifying the time periods we want to predict. This is because some forecasters need the forecasting horizon already during training, while others only need it during prediction. To create a uniform interface, all forecasters should accept the forecasting horizon in training, even if the specific forecasting algorithm does not use it during training. So the training method needs to know: 
+In some cases, we also need to know the forecasting horizon for training. The forecasting horizon specifies the time periods we want to predict. While many forecasters only need the forecasting horizon during prediction, some forecasters need the forecasting horizon already during training. To create a uniform interface, all forecasters should accept the forecasting horizon in training, even if the specific forecasting algorithm does not use it during training. So the training method needs to know: 
 * Training data
 * Forecasting horizon (optional)
 
 __Questions:__
 * Is there any situation where it is of substantial advantage to specify the forecasting horizon in prediction and not already in training?
 * Should the training data always be stored in the forecaster? 
-* Alternatively, the forecasting horizon could be provided in the constructor, would that be a good idea?
+* Alternatively, the forecasting horizon could be provided in the constructor (see above)?
 
 ## Forecasting horizon
 
-The forecasting horizon specifies the time periods (or steps) which we want to predict. In deployment, it is in the future; in model evaluation, it is a part of the test set; and when assessing the goodness-of-fit, it is part of the training set. 
+The forecasting horizon specifies the time periods (or steps) which we want to predict. In deployment, it is in the future. In model evaluation, it is a part of the test set. When assessing the goodness-of-fit, it is part of the training set. 
 
+There are three key questions:
 * When do we specify the forecasting horizon (at construction, training or prediction)?
 * How do we specify the forecasting horizon (e.g. as a data structure, kwargs, etc)?
-* Should the interface to specify the forecasting horizon be uniform? Yes! 
+* Should the interface to specify the forecasting horizon be uniform?
 
-In sktime, the forecasting horizon is specified as an array with the time periods ahead to forecast, relative to the end of the training set. For example:
+While the first two questions are less clear, most people agree that whatever interface we choose, it should be uniform, i.e. the forecasting horizon should be specified and provided in the same way for all forecasters.
+
+The forecasting horizon can be specified as an array with the time periods ahead to forecast, relative to the end of the training set. For example:
 
 ```python
 fh = np.array([1])
@@ -56,9 +60,9 @@ __Questions:__
 * Should we encode in-sample predictions in the forecasting horizon, for example as negative forecasting horizons, or with additional keyword arguments indicating whether the forecasting horizon is *relative* to the start or the end of the training time series? For example:
 
 ```python
-fh = "insample"
-fh = np.array([-len(y_train), 0])
-fh = np.array([-2, -1, 0])
+fh = "insample"  # convenient keyword arguments
+fh = np.array([-len(y_train), 0])  # from the first to the last time point of the training set
+fh = np.array([-2, -1, 0]). # the last three time points of the training set
 ```
 
 * For convenience, the forecasting horizon may be specified as an integer. Should the given integer in this case indicate the exact step ahead or the number of steps ahead?
@@ -75,8 +79,11 @@ So, the updating method needs to know:
 
 One could of course also update forecasts by completely refitting the forecasters to the new data, but this is already covered by the training interface.  
 
-update method for online model evaluation or model building/exploration (e.g. `update_predict()`) needs to additionally know 
-* cv iterator
+In addition to having a method for making a single update, forecasters need a method to update and make forecasts more dynamically (e.g. `update_predict()`). This is especially relevant when one wants to obtain predictions over the test set during model evaluation or model building/exploration in an online learning setting. Many forecasters also allow to have more efficient implementations of the joint update and predict functionality than simply calling them iteratively. 
+
+This method needs to know:
+* New data (e.g. entire test set) 
+* cv iterator (how to iterate over the data)
 
 __Implementation notes:__
 * Checks to verify that passed data is newer that data seen during training? But one may also update forecasters by passing additional past data. 
@@ -125,10 +132,14 @@ __Implementation notes:__
 ## API proposals
 We consider two main proposals for the forecasting API. 
 
-1. Based on class methods and more complex method signatures,
+1. Based on class methods and method signatures,
 2. Based on task object to encapsulate the different choices in a single object, together with simple class methods, inspired by [mlr](https://mlr.mlr-org.com) and [openML](https://www.openml.org).
 
-Of course, we could also try to combine both approaches giving users the option which one to use.
+While the first proposal tries to develop a uniform forecasting interface by adapting and extending the familiar scikit-learn API, the second proposal follows a different approach. Tasks appear in general to be a clean way of structuring code and separating information about the learning tasks from information about the estimator used to solve the task. However, they introduce a divergence from scikit-learn's interface, making it harder to use and integrate scikit-learn's existing functionality and for new users to become familiar with the API. There are also some open questions about tasks:
+
+*  How could users change task during the machine learning workflow, e.g. changing the forecasting horizon after training?  
+
+Of course, we could also try to combine both approaches giving users the option which one to use, similar to [Keras](https://keras.io) which also offers two ways of defining models (functional and sequential API). In this case, the tasks could allow for greater expressivity and more specialised options, while the scikit-learn familiar approach based on methods is still available for simpler workflows. 
 
 ### Proposal based on methods/keyword arguments
 
