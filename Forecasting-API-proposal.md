@@ -135,7 +135,11 @@ We consider two main proposals for the forecasting API.
 1. Based on class methods and method signatures,
 2. Based on task object to encapsulate the different choices in a single object, together with simple class methods, inspired by [mlr](https://mlr.mlr-org.com) and [openML](https://www.openml.org).
 
-While the first proposal tries to develop a uniform forecasting interface by adapting and extending the familiar scikit-learn API, the second proposal follows a different approach. Tasks appear in general to be a clean way of structuring code and separating information about the learning tasks from information about the estimator used to solve the task. However, they introduce a divergence from scikit-learn's interface, making it harder to use and integrate scikit-learn's existing functionality and for new users to become familiar with the API. There are also some open questions about tasks:
+While the first proposal tries to develop a uniform forecasting interface by adapting and extending the familiar scikit-learn API, the second proposal follows a different approach. Tasks are an attempt to separate information about the learning tasks from information about the estimator which used to solve a given task. For example, tasks would encapsulate information on which variables are exogenous and which one is the endogenous variable, the forecasting horizon and so on. Tasks may also be useful in the simpler, cross-sectional supervised learning setting. For example, in scikit-learn, the estimators interface confounds both task information (e.g. class weights in classifiers) and estimator parameters. 
+
+However, tasks are not supported by scikit-learn's interface. So the task based proposal will make it harder for developer to use and integrate scikit-learn's existing functionality as well as for new users to become familiar with the new API. 
+
+There are also some open questions about tasks:
 
 *  How could users change task during the machine learning workflow, e.g. changing the forecasting horizon after training?  
 
