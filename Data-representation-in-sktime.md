@@ -42,3 +42,12 @@ In future work, we hope to add functionality to pandas. Our main reasons for ext
 Other reasons are:
 * linking data to file via secure hash values,
 * typing columns using scientific types (scitypes) to allow for task and estimator look ups and compatibility checks with the given data. 
+
+
+## Alternative data containers in Python
+* [awkward-array](https://github.com/scikit-hep/awkward-array)
+* [modin.pandas](https://github.com/modin-project/modin)
+* sparse numpy/scipy arrays
+* tensorflow [ragged tensors](https://www.tensorflow.org/guide/ragged_tensor)
+* pandas custom series with [ExtensionArrays](https://pandas.pydata.org/pandas-docs/stable/development/extending.html)
+* [xarray](http://xarray.pydata.org/en/stable/)
