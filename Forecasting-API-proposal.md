@@ -265,3 +265,8 @@ class Forecaster(BaseForecaster):
 __Implementation notes:__
 * To allow user to modify their specified task object, there must be a way to update the task information in the forecaster. This is relevant for example, when one wants to change predicton interval parameters (e.g. alpha) after training if alpha or change the forecasting horizon after training.
 * In contrast to the approach based on methods/keyword arguments, the input data format varies. If exogeneous variables are available, it has to be a data frame. If no exogeneous variables are available, it should be a series.  
+
+# Contributions
+@mloning, @fkiraly, @matteogales, @big-o, @prockenschaub 
+
+
