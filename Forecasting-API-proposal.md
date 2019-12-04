@@ -67,7 +67,7 @@ __Questions:__
 __Implementation notes:__
 * Appropriate input checks for the passed forecasting horizon are needed, checks should return sorted forecasting horizon in form of a numpy array (e.g. transforming string values to corresponding forecasting horizon based on training data).
 * Is any of this affected when we eventually add support for date and time indices (on an absolute time scale)? For example, date/time ranges could be passed which do not necessarily align with the actual observed time points. 
-
+* One could also allow for fractional indices to be given in the forecasting horizon instead of only integers, e.g. one may want to make forecasts on interpolated time points at higher frequencies than the observed frequency.   
 
 ## Model specification
 To specify a model, user can specify different hyper-parameters, ideally with sensible defaults for all of them. In principle, models specification should be separate from data and separate from task specific information. 
