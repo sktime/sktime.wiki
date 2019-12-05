@@ -124,7 +124,7 @@ So, the updating method needs to know:
 
 One could of course also update forecasts by completely re-fitting the forecasters to the new data, but this is already covered by the training interface.
 
-In addition to having an `update()` method for making a single update, forecasters need an `update_predict()` method to update and make forecasts more dynamically. 
+In addition to having an `update()` method for making a single update, forecasters need an `update_predict()` method to make updates more dynamically. 
 
 In model evaluation, this gives a more convenient method for obtaining predictions over the entire test set. In addition, many forecasters have more efficient joint update and predict procedures than simply calling them iteratively. 
 
