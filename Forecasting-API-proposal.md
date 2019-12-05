@@ -108,7 +108,7 @@ So, the prediction interface needs to know:
 
 __Implementation notes:__
 * For those forecasters that require some past data to make forecasts, the required past data has to be stored in training, both the first window for insample predictions and the last window for out-of-sample predictions. 
-* For those forecasters that depend on the forecasting horizon in training, we need checks that any new forecasting horizon passed in prediciton is a subset of the one passed in training. 
+* For those forecasters that depend on the forecasting horizon in training, we need checks that any new forecasting horizon passed in predicition is a subset of the one passed in training. Warnings should be raised if the forecasting horizon given in training is overwritten with a forecasting horizon passed in prediction.
 
 
 ## Updating: online learning 
@@ -134,10 +134,6 @@ The joint update-predict method then needs to know:
 
 __Question:__
 * In some cases, one may want to update forecasters by passing additional past data. Should we still raise warnings if the passed data is not newer than the data seen during training?
-
-
-__Implementation notes__:
-* Warnings should be raised if the forecasting horizon given in training is overwritten with a forecasting horizon passed in prediction.
 
 ## Prediction intervals
 In addition to point forecasts, we are also interested in obtaining some measure of uncertainty around our point forecasts.
