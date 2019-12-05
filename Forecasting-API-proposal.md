@@ -136,6 +136,9 @@ __Question:__
 * In some cases, one may want to update forecasters by passing additional past data. Should we still raise warnings if the passed data is not newer than the data seen during training?
 
 
+__Implementation notes__:
+* Warnings should be raised if the forecasting horizon given in training is overwritten with a forecasting horizon passed in prediction.
+
 ## Prediction intervals
 In addition to point forecasts, we are also interested in obtaining some measure of uncertainty around our point forecasts.
 
@@ -144,9 +147,6 @@ Prediction intervals require a number of additional arguments. The key design qu
 __Questions:__
 * Do prediction intervals depend on training, i.e. is it necessary in some cases to specify prediction interval arguments in `fit()`? 
 * Do prediction intervals depend on point predictions, i.e. is it  always necessary to call `predict()` before computing prediction intervals? 
-
-__Implementation notes__:
-* Warnings should be raised if the forecasting horizon given in trainig is overwritten with a forecasting horizon passed in prediction.
 
 ## Exogeneous variables: nowcasting vs forecasting
 Many forecasters can also use information in additional exogeneous, potentially multivariate time series data. In deployment, these situation are fundamentally different: In nowcasting, exogenous variables are available when making predictions. In forecasting, strictly speaking, the exogeneous variables are not available. 
