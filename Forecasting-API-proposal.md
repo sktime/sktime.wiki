@@ -204,7 +204,10 @@ class Forecaster(BaseForecaster):
     def update_predict(self, y, X=None, cv=None, udpate_params=False, return_conf_int=False, alpha=0.05):
         pass
         
-    def score(self, y, X=None, fh=None, cv=None, update_params=False):
+    def score(self, y, fh=None, X=None):
+        pass
+
+    def update_score(y, X=None, cv=None, update_params=False):
         pass
 ```
 
