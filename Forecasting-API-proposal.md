@@ -48,7 +48,7 @@ def fit(y, fh=None, insample=False):
 
 ```python
 fh = np.array([-len(y_train), 0])  # from the first to the last time point of the training set
-fh = np.array([-2, -1, 0]). # the last three time points of the training set
+fh = np.array([-2, -1, 0])  # the last three time points of the training set
 ```
 
 * string values 
