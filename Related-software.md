@@ -36,6 +36,7 @@ The Python ecosystem contains numerous packages that can be used to store and pr
 |[PyEMMA](https://github.com/markovmodel/PyEMMA)| Analysis of extensive molecular dynamics simulations based on Markov models |
 | [PyFlux](https://github.com/RJT1990/pyflux) | Classical time series forecasting models |
 | [PyHubs](https://sourceforge.net/projects/pyhubs/) | Hubness-aware machine learning in Python including time series classification via dynamic time warping based KNN classification |
+| [PyOD](https://github.com/yzhao062/pyod) | Toolbox for outlier detection |
 | [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible machine learning library for supervised/panel forecasting |
 | [pyramid](https://github.com/tgsmith61591/pyramid) | Port of R's auto.arima method to Python |
 | [pyts](https://github.com/johannfaouzi/pyts) | Contains time series preprocessing, transformation as well as classification techniques |
