@@ -16,6 +16,7 @@ The Python ecosystem contains numerous packages that can be used to store and pr
 | [adtk](https://github.com/arundo/adtk) | Anomaly Detection Tool Kit, a Python package for unsupervised/rule-based time series anomaly detection |
 | [cesium](https://github.com/cesium-ml/cesium) | Time series platform with feature extraction aiming for non uniformly sampled signals |
 | [catch22](https://github.com/chlubba/op_importance) | Feature selection pipeline for [hctsa](https://github.com/benfulcher/hctsa) and the so-called catch22 feature set |
+| [dtw](https://github.com/pierre-rouanet/dtw) | Scipy-based dynamic time warping |
 | [GENDIS](https://github.com/IBCNServices/GENDIS) | Shapelet discovery by genetic algorithms | 
 | [glm-sklearn](https://github.com/jcrudy/glm-sklearn) | scikit-learn compatible wrapper around the GLM module in [statsmodels](https://github.com/statsmodels/statsmodels) |
 | [Featuretools](https://github.com/Featuretools/featuretools) | Time series feature extraction, with possible conditionality on other variables with a pandas compatible relational-database-like data container |
