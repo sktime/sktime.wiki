@@ -45,6 +45,7 @@ Other reasons are:
 
 
 ## Alternative data containers in Python
+* [numpy structured arrays](https://docs.scipy.org/doc/numpy/user/basics.rec.html)
 * [awkward-array](https://github.com/scikit-hep/awkward-array)
 * [modin.pandas](https://github.com/modin-project/modin)
 * sparse numpy/scipy arrays
