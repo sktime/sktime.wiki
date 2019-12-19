@@ -87,7 +87,7 @@ While many forecasters only need the forecasting horizon during prediction, some
 __Implementation notes:__
 * Any forecasting horizon passed in training should be remember by the forecaster and used in prediction, unless a new forecasting horizon is given in prediction. 
 * Appropriate errors should be raised if no forecasting horizon is passed but required in training.
-* For those forecasters that require past data to make forecasts, the necessary data (e.g. the last window of the training set) needs to be stored in the forecaster during training, so that it can be accessed during prediction.
+* For those forecasters that require past data to make forecasts, the necessary data needs to be stored in the forecaster during training, so that it can be accessed during prediction (e.g. the last window of the training set for out-of-sample predictions and the first window for in-sample predictions).
 
 __Questions:__
 * Should the training data always be stored in the forecaster? 
