@@ -1,4 +1,4 @@
 # Classifiers
-| name | sktime module/class | paper | maintainer 
+| name | sktime class | maintainer | literature
 | ------ | ------- | ------ | ------- | 
-| Time Series Forest | TimeSeriesForestClassifier | [tsf paper](https://arxiv.org/abs/1302.2277) | @mloning | 
+| Time Series Forest | TimeSeriesForestClassifier | @mloning | [A Time Series Forest for Classification and Feature Extraction](https://arxiv.org/abs/1302.2277) | 
