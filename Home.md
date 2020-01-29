@@ -1,8 +1,6 @@
-### News
-* Notes from our last [development sprint](https://github.com/alan-turing-institute/sktime/wiki/2019-sktime-MLJ-tutorial-development-sprint)
-
-### Online documentation
-You can find tutorials and a full API reference on our [website](https://alan-turing-institute.github.io/sktime/). 
+### Documentation & tutorials
+* a full API reference and example notebooks are on our [website](https://alan-turing-institute.github.io/sktime/)
+* material from sktime tutorials can be found [here](https://github.com/sktime/sktime-workshops) 
 
 ### Related time series resources
 * [Related software](https://github.com/alan-turing-institute/sktime/wiki/related-software)

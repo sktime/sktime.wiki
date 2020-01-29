@@ -16,6 +16,7 @@ The Python ecosystem contains numerous packages that can be used to store and pr
 | [adtk](https://github.com/arundo/adtk) | Anomaly Detection Tool Kit, a Python package for unsupervised/rule-based time series anomaly detection |
 | [cesium](https://github.com/cesium-ml/cesium) | Time series platform with feature extraction aiming for non uniformly sampled signals |
 | [catch22](https://github.com/chlubba/op_importance) | Feature selection pipeline for [hctsa](https://github.com/benfulcher/hctsa) and the so-called catch22 feature set |
+| [dtw](https://github.com/pierre-rouanet/dtw) | Scipy-based dynamic time warping |
 | [GENDIS](https://github.com/IBCNServices/GENDIS) | Shapelet discovery by genetic algorithms | 
 | [glm-sklearn](https://github.com/jcrudy/glm-sklearn) | scikit-learn compatible wrapper around the GLM module in [statsmodels](https://github.com/statsmodels/statsmodels) |
 | [Featuretools](https://github.com/Featuretools/featuretools) | Time series feature extraction, with possible conditionality on other variables with a pandas compatible relational-database-like data container |
@@ -36,9 +37,11 @@ The Python ecosystem contains numerous packages that can be used to store and pr
 |[PyEMMA](https://github.com/markovmodel/PyEMMA)| Analysis of extensive molecular dynamics simulations based on Markov models |
 | [PyFlux](https://github.com/RJT1990/pyflux) | Classical time series forecasting models |
 | [PyHubs](https://sourceforge.net/projects/pyhubs/) | Hubness-aware machine learning in Python including time series classification via dynamic time warping based KNN classification |
+| [PyOD](https://github.com/yzhao062/pyod) | Toolbox for outlier detection |
 | [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible machine learning library for supervised/panel forecasting |
 | [pyramid](https://github.com/tgsmith61591/pyramid) | Port of R's auto.arima method to Python |
 | [pyts](https://github.com/johannfaouzi/pyts) | Contains time series preprocessing, transformation as well as classification techniques |
+| [seasonal](https://github.com/welch/seasonal) | Toolkit to estimate trends and seasonality in time series |
 | [seglearn](https://github.com/dmbee/seglearn) | Extends the scikit-learn pipeline concept to sequence data |
 | [sktime](https://github.com/alan-turing-institute/sktime) | A scikit-learn compatible library for learning with time series/panel data including time series classification/regression and (supervised/panel) forecasting |
 | [statsmodels](https://github.com/statsmodels/statsmodels) | Contains a submodule for classical time series models and hypothesis tests |

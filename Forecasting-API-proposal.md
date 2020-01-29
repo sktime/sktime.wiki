@@ -48,7 +48,7 @@ def fit(y_train, fh=None, insample=False):
 
 ```python
 fh = np.array([-len(y_train), 0])  # from the first to the last time point of the training set
-fh = np.array([-2, -1, 0]). # the last three time points of the training set
+fh = np.array([-2, -1, 0])  # the last three time points of the training set
 ```
 
 * string values 
@@ -89,7 +89,7 @@ __Implementation notes:__
  forecasting horizon is given in prediction than in training, the new one should be used, but an appropriate warning
   should be raised. 
 * Appropriate errors should be raised if no forecasting horizon is passed but required in training.
-* For those forecasters that require past data to make forecasts, the necessary data (e.g. the last window of the training set) needs to be stored in the forecaster during training, so that it can be accessed during prediction.
+* For those forecasters that require past data to make forecasts, the necessary data needs to be stored in the forecaster during training, so that it can be accessed during prediction (e.g. the last window of the training set for out-of-sample predictions and the first window for in-sample predictions).
 
 __Questions:__
 * Should the whole training data always be stored in the forecaster? 
@@ -113,6 +113,7 @@ __Implementation notes:__
  training, both the first window for in-sample predictions and the last window for out-of-sample predictions. 
 * For those forecasters that depend on the forecasting horizon in training, we need to check that any new forecasting
  horizon passed in prediciton is a subset of the one passed in training. 
+* Warnings should be raised if the forecasting horizon given in training is overwritten with a forecasting horizon passed in prediction.
 
 
 ## Updating: online learning 
@@ -142,7 +143,6 @@ The joint update-predict method then needs to know:
 __Question:__
 * In some cases, one may want to update forecasters by passing additional past data. Should we still raise warnings if the passed data is not newer than the data seen during training?
 
-
 ## Prediction intervals
 In addition to point forecasts, we are also interested in obtaining some measure of uncertainty around our point forecasts.
 
@@ -151,9 +151,6 @@ Prediction intervals require a number of additional arguments. The key design qu
 __Questions:__
 * Do prediction intervals depend on training, i.e. is it necessary in some cases to specify prediction interval arguments in `fit()`? 
 * Do prediction intervals depend on point predictions, i.e. is it  always necessary to call `predict()` before computing prediction intervals? 
-
-__Implementation notes__:
-* Warnings should be raised if the forecasting horizon given in training is overwritten with a forecasting horizon passed in prediction.
 
 ## Exogenous variables: nowcasting vs forecasting
 Many forecasters can also use information in additional exogenous, potentially multivariate time series data. In deployment, these situation are fundamentally different: In nowcasting, exogenous variables are available when making predictions. In forecasting, strictly speaking, the exogenous variables are not available. 
@@ -226,10 +223,14 @@ class Forecaster(BaseForecaster):
     def update_predict(self, y_test, cv=None, X_test=None, udpate_params=False, return_conf_int=False, alpha=0.05):
         pass
         
-    def score(self, y_test, X_test=None, fh=None, cv=None, update_params=False):
+    def score(self, y_test, fh=None, X_test=None):
+        pass
+
+    def update_score(self, y_test, cv=None, X_test=None, update_params=False):
         pass
 
     def update_predict_single(self, y_new, fh=None, X=None, update_params=False, return_conf_int=False, alpha=0.05):
+        pass
 ```
 
 Note that differentiating between the names of the input variables (i.e. `y_train`, `y_new` and `y_test`) can help users
@@ -260,7 +261,7 @@ class ForecastingTask(BaseTask):
         update_params=False,
         cv=None,
         alpha=0.05,
-    ):
+        ):
         pass
 ```
 
