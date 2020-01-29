@@ -1,7 +1,7 @@
 
 # Overview
 Forecasting describes the learning task in which we want to make temporal forward predictions of a given univariate time series. 
-We may have additional exogeneous, potentially multivariate time series which we can use as extra input data to predict the target series.
+We may have additional exogenous, potentially multivariate time series which we can use as extra input data to predict the target series.
 
 Forecasting involves a number of choices on how to fit forecasters and how to make and update forecasts. With sktime, our goal is to design a uniform interface for forecasting. All forecasters need to have at least methods for the following functionality: 
 
@@ -25,7 +25,7 @@ With regard to interface design, there are three key questions:
 
 While the first two questions are less clear, most people agree that whatever interface we choose for the forecasting horizon, it should be uniform, i.e. it should be specified and provided in the same way for all forecasters and methods.
 
-For _out-of-sample predicitons_, the forecasting horizon could conveniently be specified as an array with the future time periods to forecast, relative to the end of the training set. For example:
+For _out-of-sample predictions_, the forecasting horizon could conveniently be specified as an array with the future time periods to forecast, relative to the end of the training set. For example:
 
 ```python
 fh = np.array([1])
@@ -33,14 +33,14 @@ fh = np.array([3, 4, 5])
 fh = np.arange(1, 10)
 ```
 
-Simply specifying the forecasting horizon as the number of steps ahead is not enough, as some forecasters may train a separate models for each step, so it is necessary to know exaclty which time periods we want to forecast.
+Simply specifying the forecasting horizon as the number of steps ahead is not enough, as some forecasters may train a separate models for each step, so it is necessary to know exactly which time periods we want to forecast.
 
 For *in-sample predictions*, we have to additionally allow for either 
 
 * keyword arguments allowing the user to specify whether the passed forecasting horizon is relative to the end or start of the training set,
 
 ```python
-def fit(y, fh=None, insample=False):
+def fit(y_train, fh=None, insample=False):
     pass
 ```
 
@@ -73,7 +73,7 @@ __Implementation notes:__
 To specify a model, user can specify different hyper-parameters, ideally with sensible defaults for all of them. In principle, models specification should be separate from data and separate from task specific information. 
 
 __Questions:__
-* Based on what principle to we decide which arguments go in the constructor and in other methods? Typically, (tuneable) hyper-parameters and parameters that pick out a particular model instance from a wider model family are defined the the constructor. As an aside, note that scikit-learn, for example, also includes task specific information in the constructor, e.g. the class weights used in classification, possibly because of the lack of a more expressive task specification interface. 
+* Based on what principle to we decide which arguments go in the constructor and in other methods? Typically, (tunable) hyper-parameters and parameters that pick out a particular model instance from a wider model family are defined the the constructor. As an aside, note that scikit-learn, for example, also includes task specific information in the constructor, e.g. the class weights used in classification, possibly because of the lack of a more expressive task specification interface. 
 * In some cases of composite and reduction forecasters, task related information specifies a model (e.g. one may want to specify some model to forecast values for a certain forecasting horizon and then apply a different model to these forecasts to obtain the final forecasts). In these cases, this information could be passed to the constructor as it defines the particular composite strategy rather than the ultimate learning task. 
 * Should the forecasting horizon be specified in the constructor even though it is part of task specification? One reason may be that for some forecasters, the forecasting horizon changes the structure of the forecasters (e.g. reduction to regression where one model is learnt for each period of the forecasting horizon), but note that this is only one strategy among others to reduce forecasting to regression.
 
@@ -85,12 +85,14 @@ While many forecasters only need the forecasting horizon during prediction, some
 * Forecasting horizon (optional)
 
 __Implementation notes:__
-* Any forecasting horizon passed in training should be remember by the forecaster and used in prediction, unless a new forecasting horizon is given in prediction. 
+* Any forecasting horizon passed in training should be remember by the forecaster and used in prediction. If a different
+ forecasting horizon is given in prediction than in training, the new one should be used, but an appropriate warning
+  should be raised. 
 * Appropriate errors should be raised if no forecasting horizon is passed but required in training.
 * For those forecasters that require past data to make forecasts, the necessary data (e.g. the last window of the training set) needs to be stored in the forecaster during training, so that it can be accessed during prediction.
 
 __Questions:__
-* Should the training data always be stored in the forecaster? 
+* Should the whole training data always be stored in the forecaster? 
 
 ## Inspection
 Ideally, forecasters have a uniform interface to access fitted parameters (and not just hyper-parameters). In addition, users should be able to manually set fitted parameters. 
@@ -107,14 +109,16 @@ So, the prediction interface needs to know:
 * Whether to do in-sample or out-of-sample predictions, possibly specified via the forecasting horizon
 
 __Implementation notes:__
-* For those forecasters that require some past data to make forecasts, the required past data has to be stored in training, both the first window for insample predictions and the last window for out-of-sample predictions. 
-* For those forecasters that depend on the forecasting horizon in training, we need checks that any new forecasting horizon passed in prediciton is a subset of the one passed in training. 
+* For those forecasters that require some past data to make forecasts, the required past data has to be stored in
+ training, both the first window for in-sample predictions and the last window for out-of-sample predictions. 
+* For those forecasters that depend on the forecasting horizon in training, we need to check that any new forecasting
+ horizon passed in prediciton is a subset of the one passed in training. 
 
 
 ## Updating: online learning 
 While in some cases we only ever want to make a single forecast, in most real-world cases we want to repeatedly update our forecasts as soon as new data becomes available. 
 
-Updating can take two forms. Some forecasters use past data only during training. Once they are fitted, no past data is needed for prediction (e.g. ARIMA). These forecasters can be updated by udpating their fitted parameters (e.g. using Kalman smoothing for hidden state representation of ARIMA models or running additional iterations of the optimiser). 
+Updating can take two forms. Some forecasters use past data only during training. Once they are fitted, no past data is needed for prediction (e.g. ARIMA). These forecasters can be updated by updating their fitted parameters (e.g. using Kalman smoothing for hidden state representation of ARIMA models or running additional iterations of the optimiser). 
 
 Other forecasters use past data during training and prediction (e.g. reduction approaches to time series regression). These forecasters can be updated by updating the past data that is available to them during prediction and optionally also their fitted parameters (e.g. in the reduced time series regression setting, updating the last window used by a perceptron algorithm to make forecasts and optionally running a batch update to update its fitted weights). 
 
@@ -124,13 +128,16 @@ So, the updating method needs to know:
 
 One could of course also update forecasts by completely re-fitting the forecasters to the new data, but this is already covered by the training interface.
 
-In addition to having an `update()` method for making a single update, forecasters need an `update_predict()` method to update and make forecasts more dynamically. 
+In addition to having an `update()` method for making a single update, forecasters need a method to update and make forecasts more dynamically. 
 
-In model evaluation, this gives a more convenient method for obtaining predictions over the entire test set. In addition, many forecasters have more efficient joint update and predict procedures than simply calling them iteratively. 
+* In model evaluation, an `update_predict()` method gives a more convenient method for obtaining predictions from
+ temporal cross-validation over the entire test set. 
+* In deployment or for single predictions, many forecasters have more efficient joint update and predict procedures than
+ simply calling them iteratively, so we may also want an `update_predict_single()` method.
 
 The joint update-predict method then needs to know:
 * New data (e.g. entire test set) 
-* Time series splitter or cross-validation iterator specifiying how to iterate over the new data
+* Time series splitter or cross-validation iterator specifying how to iterate over the new data
 
 __Question:__
 * In some cases, one may want to update forecasters by passing additional past data. Should we still raise warnings if the passed data is not newer than the data seen during training?
@@ -146,15 +153,17 @@ __Questions:__
 * Do prediction intervals depend on point predictions, i.e. is it  always necessary to call `predict()` before computing prediction intervals? 
 
 __Implementation notes__:
-* Warnings should be raised if the forecasting horizon given in trainig is overwritten with a forecasting horizon passed in prediction.
+* Warnings should be raised if the forecasting horizon given in training is overwritten with a forecasting horizon passed in prediction.
 
-## Exogeneous variables: nowcasting vs forecasting
-Many forecasters can also use information in additional exogeneous, potentially multivariate time series data. In deployment, these situation are fundamentally different: In nowcasting, exogenous variables are available when making predictions. In forecasting, strictly speaking, the exogeneous variables are not available. 
+## Exogenous variables: nowcasting vs forecasting
+Many forecasters can also use information in additional exogenous, potentially multivariate time series data. In deployment, these situation are fundamentally different: In nowcasting, exogenous variables are available when making predictions. In forecasting, strictly speaking, the exogenous variables are not available. 
 
 In many popular libraries (e.g. R's forecast or statsmodels in Python), the forecaster becomes a nowcaster by default when exogenous variables are passed, so that we also have to pass values for the exogenous variables for time periods of the forecasting horizon when making predictions (e.g. in ARIMA). By contrast, in forecasting, strictly speaking, the exogenous variables are only available up to the point in time at which we make forecasts and need not be provided for prediction. 
 
 __Implementation notes:__
-* The decision whether defaulting to nowcasting when exogenous data is given affects training, updating and prediction interfaces. 
+* The decision whether defaulting to nowcasting when exogenous data is given affects training, updating and
+ prediction interfaces. For example, when passing exogenous variables to `update_predict()` it is not clear how to
+  distinguish between whether the data should only be used for updating, or for both updating and predicting (i.e. nowcasting).
 
 __Questions:__
 * How should we distinguish between nowcasters and forecasters? One could adopt the viewpoint that all forecasters may receive exogenous series for the future, but some choose to ignore it. From that viewpoint, the distinction would move to task specification rather than implying a split in the estimator inheritance hierarchy.
@@ -165,7 +174,16 @@ In principle, evaluation specific information should be explicit and not encapsu
 
 However, in an online learning setting, we provide the `update_predict()` method for convenience and more efficient dynamic update routines. 
 
-If we have a convenience `score()` method in line with scikit-learn, it needs to know everything that `predict()` needs to know and for dynamic updating everything that `update_predict()` needs to know.
+If we have a convenience `score()` method in line with scikit-learn, it needs to know everything `predict
+()` needs to know. For dynamic updating, `update_score()` would need to know everything `update_predict()` needs to
+ know.
+ 
+## Performance metrics
+Performance metrics compare a series of forecasts with a series of observed (or "true") values and assign some score to
+the difference between them. In model evaluation, it is common practice to use temporal cross-validation, i.e. a
+rolling window to repeatedly update and make forecasts. When forecasting multiple steps ahead, forecasts can
+overlap so that we have multiple forecasts for the same observed "true" value. As a consequence, performance
+metrics for forecasting need to handle multiple forecast values and return appropriately aggregated scores.    
 
 ## Interfacing other libraries
 __Implementation notes:__
@@ -196,21 +214,27 @@ class Forecaster(BaseForecaster):
     def __init__(self, **hyperparams):
         pass
     
-    def fit(self, y, fh=None, X=None):
+    def fit(self, y_train, fh=None, X_train=None):
         pass
     
     def predict(self, fh=None, X=None, return_conf_int=False, alpha=0.05):
         pass
     
-    def update(self, y, X=None, update_params=False):
+    def update(self, y_new, X_new=None, update_params=False):
         pass
     
-    def update_predict(self, y, X=None, cv=None, udpate_params=False, return_conf_int=False, alpha=0.05):
+    def update_predict(self, y_test, cv=None, X_test=None, udpate_params=False, return_conf_int=False, alpha=0.05):
         pass
         
-    def score(self, y, X=None, fh=None, cv=None, update_params=False):
+    def score(self, y_test, X_test=None, fh=None, cv=None, update_params=False):
         pass
+
+    def update_predict_single(self, y_new, fh=None, X=None, update_params=False, return_conf_int=False, alpha=0.05):
 ```
+
+Note that differentiating between the names of the input variables (i.e. `y_train`, `y_new` and `y_test`) can help users
+ understand the difference in the methods and when they are useful. However, the same does not work for the exogenous
+  variables (i.e. `X`), as they may be used for updating only, or also for nowcasting. 
 
 This approach could also be combined with the task based approach, by adding additional methods (e.g. inherited via a mix-in class), for example: 
 
@@ -263,8 +287,8 @@ class Forecaster(BaseForecaster):
 ```
 
 __Implementation notes:__
-* To allow user to modify their specified task object, there must be a way to update the task information in the forecaster. This is relevant for example, when one wants to change predicton interval parameters (e.g. alpha) after training if alpha or change the forecasting horizon after training.
-* In contrast to the approach based on methods/keyword arguments, the input data format varies. If exogeneous variables are available, it has to be a data frame. If no exogeneous variables are available, it should be a series.  
+* To allow user to modify their specified task object, there must be a way to update the task information in the forecaster. This is relevant for example, when one wants to change prediction interval parameters (e.g. alpha) after training if alpha or change the forecasting horizon after training.
+* In contrast to the approach based on methods/keyword arguments, the input data format varies. If exogenous variables are available, it has to be a data frame. If no exogenous variables are available, it should be a series.  
 
 # Contributions
 @mloning, @fkiraly, @matteogales, @big-o, @prockenschaub 
