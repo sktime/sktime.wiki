@@ -14,6 +14,8 @@ Forecasting involves a number of choices on how to fit forecasters and how to ma
 
 Before looking at concrete proposals, we discuss each of these methods and related key concepts and questions below. 
 
+For preliminary discussion of the API design, see issue [#18](https://github.com/alan-turing-institute/sktime/issues/18).
+
 # Key concepts and questions
 ## Forecasting horizon
 The forecasting horizon specifies the time periods (or steps or time points) which we want to predict. In deployment, the forecasting horizon is in the future. In model evaluation, it is a subset of the test set. When assessing the goodness-of-fit, it is often part of the training set. 
