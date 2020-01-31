@@ -29,4 +29,4 @@ sktime/
 - clustering/
 - …
 
-This allows to put everything that the classification and regression setting share in a single folder: `series_as_features`. 
+This allows to put everything that the classification and regression setting share in a single folder: `series_as_features` but we give up the much more intuitive `classification` and `regression` submodules 
