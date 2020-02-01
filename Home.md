@@ -1,5 +1,5 @@
 ### Google Summer of Code
-* [Forecasting project]()
+* [Forecasting project](https://github.com/alan-turing-institute/sktime/wiki/GSoC-Forecasting)
 * [Time series classification project]()
 
 ### Documentation & tutorials
