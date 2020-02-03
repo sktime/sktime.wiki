@@ -1,6 +1,5 @@
 ### Google Summer of Code
-* [Forecasting project](https://github.com/alan-turing-institute/sktime/wiki/GSoC-Forecasting)
-* [Time series classification project]()
+* [overview](https://github.com/alan-turing-institute/sktime/wiki/Google-Summer-of-Code-2020)
 
 ### Documentation & tutorials
 * a full API reference and example notebooks are on our [website](https://alan-turing-institute.github.io/sktime/)
