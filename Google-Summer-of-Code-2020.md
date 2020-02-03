@@ -7,7 +7,7 @@ This is our projects page. Join the sktime team for a summer full of coding, lea
 **We explicitly encourage female students to apply**.
 
 ## How to get started?
-First, read our [how to get started guide](). The best way to start is to solve one of the [entrance tasks](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue). We do not consider students who have not contributed any kind of code in the run up to GSoC.
+First, read our [how to get started guide](https://github.com/alan-turing-institute/sktime/wiki/how-to-get-started). The best way to start is to solve one of the [entrance tasks](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue). We do not consider students who have not contributed any kind of code in the run up to GSoC.
 
 ## What we expect
 GSoC is a marathon, not a sprint, and we expect good performance over the whole project. This means that you are in daily contact with the community and that you work 40 hours per week. 
