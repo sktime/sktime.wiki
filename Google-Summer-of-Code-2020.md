@@ -25,7 +25,7 @@ We're actively looking for contributors and your help is extremely welcome. Ther
 then GSoC with sktime is for you! You'll spend the summer working with our enthusiastic and open-minded team of developers who are creating one of the first comprehensive time series ML toolboxes out there.
 
 ## What we expect
-GSoC is a marathon, not a sprint, and we expect good performance over the whole project. This means that you are in daily contact with your mentors and wider community and that you work 40 hours per week. 
+GSoC is a marathon, not a sprint, and we expect good performance over the whole project. This means that you are in daily contact with your mentors and wider community and that you work full time on the project. 
 
 In addition to the individual projects, all students will be required to:
 
