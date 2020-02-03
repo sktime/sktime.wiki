@@ -1,4 +1,3 @@
-# How to get started
 Welcome to our how to get started guide! If you can't find what you're looking for, [contact us](). 
 
 1. We assume familiarity with [scikit-learn](). If you haven't work with scikit-learn before, take a look at their [tutorials](). If you want a more in-depth introduction, check out this [machine learning university course]() based on scikit-learn or just search the web!
