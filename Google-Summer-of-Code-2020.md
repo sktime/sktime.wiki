@@ -12,8 +12,7 @@ sktime is a new Python toolbox for machine learning with time series and, to the
 
 ## How to apply?
 1. Read our [how to get started guide](https://github.com/alan-turing-institute/sktime/wiki/how-to-get-started); 
-2. Try to solve one of the [entrance tasks](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue) via a PR on GitHub. We will strongly prefer students who have at least attempted to solve one of these tasks, and almost never consider applications without any kind of code submission in the run up to GSoC;
-3. Submit formal application via GSoC.
+2. Try to solve one of the [entrance tasks](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue) via a PR on GitHub. We will strongly prefer students who have at least attempted to solve one of these tasks, and will only consider applications without any kind of previous code submission in exceptional circumstances.
 
 ## What we are looking for
 We're actively looking for contributors and your help is extremely welcome. Therefore, if
