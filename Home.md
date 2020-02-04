@@ -1,5 +1,5 @@
 ### Google Summer of Code
-* [overview](https://github.com/alan-turing-institute/sktime/wiki/Google-Summer-of-Code-2020)
+* [GSoC 2020](https://github.com/alan-turing-institute/sktime/wiki/Google-Summer-of-Code-2020)
 
 ### Documentation & tutorials
 * a full API reference and example notebooks are on our [website](https://alan-turing-institute.github.io/sktime/)
