@@ -10,6 +10,7 @@
 * [Related datasets](https://github.com/alan-turing-institute/sktime/wiki/related-datasets)
 
 ### sktime developer guides
+* [How to get started](https://github.com/alan-turing-institute/sktime/wiki/How-to-get-started)
 * [Code of Conduct](https://github.com/alan-turing-institute/sktime/blob/master/CODE_OF_CONDUCT.md)
 * [Contributing guidelines](https://github.com/alan-turing-institute/sktime/blob/master/CONTRIBUTING.md)
 * [Glossary](https://github.com/alan-turing-institute/sktime/wiki/Glossary) of terminology used in sktime
