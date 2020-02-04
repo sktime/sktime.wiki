@@ -18,7 +18,8 @@ This is our first year applying for GSoC. To get a feeling what sktime is about,
 ## What we are looking for
 We're actively looking for contributors and your help is extremely welcome. Therefore, if
  * you are interested in time series, machine learning (ML), statistics, API design and software architecture,
- * you like Python coding,
+ * you like coding in Python,
+ * you are familiar with the basic data science ecosystem in Python, including bumpy, pandas and scikit-learn, 
  * you enjoy working with a vibrant team of experienced ML scientists and software engineers,
  * you always wanted to join an open-source community. 
 
