@@ -31,7 +31,7 @@ GSoC is a marathon, not a sprint, and we expect good performance over the whole 
 In addition to the individual project work, all students will be required to:
 
  * peer-review a fellow student's work in the middle and at the end of GSoC,
- * write weekly blog posts about your contribution,
+ * write weekly blog posts about your contribution and a final summary post at the end of the project,
  * have a good time web-socializing with the other students.
 
 Finally, our goal, apart from improving sktime, is to onboard new *long-term* developers and we would really like you to stay around after GSoC.
