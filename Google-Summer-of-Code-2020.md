@@ -43,7 +43,7 @@ Finally, our goal, apart from improving sktime, is to onboard new *long-term* de
 More projects details will follow soon. 
 
 ## Mentors
-* Markus Löning
+* Markus Löning [GitHub: [@mloning](https://github.com/mloning)]
 * Tony Bagnall
 * Jason Lines
 * Aaron Bostrom
