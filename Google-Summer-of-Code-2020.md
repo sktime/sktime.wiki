@@ -28,7 +28,7 @@ then GSoC with sktime is for you! You'll spend the summer working with our enthu
 ## What we expect
 GSoC is a marathon, not a sprint, and we expect good performance over the whole project. This means that you are in daily contact with your mentors and wider community and that you work full time on the project. 
 
-In addition to the individual projects, all students will be required to:
+In addition to the individual project work, all students will be required to:
 
  * peer-review a fellow student's work in the middle and at the end of GSoC,
  * write weekly blog posts about your contribution,
