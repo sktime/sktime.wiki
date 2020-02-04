@@ -20,7 +20,7 @@ We're actively looking for contributors and your help is extremely welcome. Ther
  * you like coding in Python,
  * you are familiar with the basic data science ecosystem in Python, including numpy, pandas and scikit-learn, 
  * you enjoy working with a vibrant team of experienced ML scientists and software engineers,
- * you always wanted to join an open-source community. 
+ * you always wanted to join an open-source community,
 
 then GSoC with sktime is for you! You'll spend the summer working with our enthusiastic and open-minded team of developers who are creating one of the first comprehensive time series ML toolboxes out there.
 
