@@ -1,7 +1,7 @@
 # Students, we want you!
 sktime will be applying as a mentoring organization for Google Summer of Code 2020. 
 
-This is our projects page. Join the sktime team for a summer full of coding, learning and fun. Be part of our diverse community and join our efforts to advance machine learning and time series analysis capabilities!
+This is our Ideas Page. Join the sktime team for a summer full of coding, learning and fun. Be part of our diverse community and join our efforts to advance machine learning and time series analysis capabilities!
 
 We explicitly encourage female students to apply.
 
