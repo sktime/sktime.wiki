@@ -11,7 +11,7 @@ Time series data is ubiquitous in many applications. Examples include sensor rea
 sktime is a new Python toolbox for machine learning with time series and, to the best of our knowledge, the first unified toolbox for time series. Our ambition is to provide for time series what scikit-learn provides for tabular data. This involves extending scikit-learn to the different time series learning tasks, such as time series classification, clustering, forecasting and anomaly detection. To find out more, check out our [paper](https://arxiv.org/abs/1909.07872) published at the [Workshop on Systems for ML at NeurIPS 2019](http://learningsys.org/neurips19/). 
 
 ## How to apply?
-1. Read our [how to get started guide](https://github.com/alan-turing-institute/sktime/wiki/how-to-get-started); 
+1. Read our [how to get started guide](https://github.com/alan-turing-institute/sktime/wiki/how-to-get-started), 
 2. Try to solve one of the [entrance tasks](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue) via a PR on GitHub. We will give preference to students who have at least tried to solve one of these tasks,
 3. Contact us informally to discuss applying or apply by sending us your CV and covering letter to info@sktime.org.
 
