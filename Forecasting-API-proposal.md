@@ -35,39 +35,17 @@ fh = np.array([3, 4, 5])
 fh = np.arange(1, 10)
 ```
 
-Simply specifying the forecasting horizon as the number of steps ahead is not enough, as some forecasters may train a separate models for each step, so it is necessary to know exactly which time periods we want to forecast.
+Simply specifying the forecasting horizon as the number of steps ahead is not enough, as some forecasters may train a separate models for each step, so it is important to know exactly which time periods we want to forecast.
 
-For *in-sample predictions*, we have to additionally allow for either 
-
-* keyword arguments allowing the user to specify whether the passed forecasting horizon is relative to the end or start of the training set,
-
-```python
-def fit(y_train, fh=None, insample=False):
-    pass
-```
-
-* negative values in the forecasting horizon, 
-
-```python
-fh = np.array([-len(y_train), 0])  # from the first to the last time point of the training set
-fh = np.array([-2, -1, 0])  # the last three time points of the training set
-```
-
-* string values 
-
-```python
-fh = "insample"  # convenient keyword arguments
-```
-
-Allowing for a combination of string values for convenience and negative values for full expressivity seems reasonable and avoids introducing another keyword argument in the method signature.
-
+For *in-sample predictions*, please see the section below.  
 
 __Questions:__
-* Should we encode in-sample predictions in the forecasting horizon, for example as negative forecasting horizons, or with additional keyword arguments indicating whether the forecasting horizon is *relative* to the start or the end of the training time series? 
-* For convenience, the forecasting horizon may be specified as an integer. Should the given integer in this case indicate the exact step ahead or the number of steps ahead? While the number of steps ahead may be the more common use case, it risks confusing users, as then `fh=2` and `fh=np.array([2])` would not be the same. 
+* For convenience, the forecasting horizon may be specified as an integer. Should the given integer in this case indicate the exact step ahead or the number of steps ahead? 
+ 
+While the number of steps ahead may be the more common use case, it risks confusing users, as `fh=2` and `fh=np.array([2])` would no longer denote the same forecasting horizon. 
 
 __Implementation notes:__
-* Appropriate input checks for the passed forecasting horizon are needed, checks should return sorted forecasting horizon in form of a numpy array (e.g. transforming string values to corresponding forecasting horizon based on training data).
+* Appropriate input checks for the passed forecasting horizon are needed, checks should return sorted forecasting horizon in form of a numpy array (e.g. transforming string values to corresponding forecasting horizon based on training data). 
 * Is any of this affected when we eventually add support for date and time indices (on an absolute time scale)? For example, date/time ranges could be passed which do not necessarily align with the actual observed time points. 
 * One could also allow for fractional indices to be given in the forecasting horizon instead of only integers, e.g. one may want to make forecasts on interpolated time points at higher frequencies than the observed frequency.   
 
@@ -106,19 +84,52 @@ Once we have a fitted forecaster, we can make forecasts for a given forecasting 
 
 In most situations, users will already know the forecasting horizon of interest when fitting the forecaster. To still allow users to change it without forcing them to re-fit the whole model, `predict()` also needs to accept a forecasting horizon. 
 
-In addition to forecasting future values, we may also be interested in in-sample predictions on the training set, for example when assessing the goodness-of-fit and other model diagnostics. 
-
 So, the prediction interface needs to know: 
 * Forecasting horizon (optional)
-* Whether to do in-sample or out-of-sample predictions, possibly specified via the forecasting horizon
+
 
 __Implementation notes:__
-* For those forecasters that require some past data to make forecasts, the required past data has to be stored in
- training, both the first window for in-sample predictions and the last window for out-of-sample predictions. 
-* For those forecasters that depend on the forecasting horizon in training, we need to check that any new forecasting
- horizon passed in prediciton is a subset of the one passed in training. 
+* For those forecasters that require some past data to make forecasts, the required past data has to be stored in training, both the first window for in-sample predictions and the last window for out-of-sample predictions. 
+* For those forecasters that depend on the forecasting horizon in training, we need to check that any new forecasting horizon passed in prediciton is a subset of the one passed in training. 
 * Warnings should be raised if the forecasting horizon given in training is overwritten with a forecasting horizon passed in prediction.
 
+## In-sample predictions
+In addition to forecasting future values, we may also be interested in *in-sample predictions* for the time points seen in the training set. This is important for 
+* assessing the goodness-of-fit of a model qualitatively by comparing the observed values with the in-sample predictions,
+* for computing residuals which are in turn important for obtaining prediction intervals, 
+* for detrending pipelines, when we first want to detrend a time series before fitting a forecaster on the detrended series.
+
+To allow for in-sample predictions, we have a couple of options, including
+
+* an *additional keyword argument* in `fit()` allowing the user to specify whether the passed forecasting horizon is relative to the end or start of the training set,
+```python
+def fit(y_train, fh=None, insample=False):
+    pass
+```
+
+* allowing *negative values* in the forecasting horizon,  going backwards from the end of the training series
+
+```python
+fh = np.array([-len(y_train), 0])  # from the first to the last time point of the training set
+fh = np.array([-2, -1, 0])  # the last three time points of the training set
+```
+
+* accepting an *"insample" string value* for the forecasting horizon to return in-sample forecasts for entire training series
+
+```python
+fh = "insample"  # convenient keyword arguments
+```
+
+* adding a *separate method* specifically for in-sample forecasts, any forecasting horizon passed to this method would be interpreted relative to the start of the training series
+```python
+def predict_in_sample(y_train, fh=None, return_pred_int=False, alpha=0.05):
+    pass
+```
+
+__Implementation notes:__
+* Forecasting horizons are not only used in forecasters, but also in other classes like temporal cross-validators, but in-sample forecasts only make sense for forecasters. So, extending the accepted input formats to string values or negative values would force us to write separate input validation functions. When using a separate method, input validation does not change. 
+* Internally, the routines for in-sample predictions are likely to be factored out into their own methods anyway.
+* Having a separate method would allow us to ingest the training data again if necessary, so that we don't have to stored in the forecasters.
 
 ## Updating: online learning 
 While in some cases we only ever want to make a single forecast, in most real-world cases we want to repeatedly update our forecasts as soon as new data becomes available. 
@@ -162,29 +173,22 @@ Many forecasters can also use information in additional exogenous, potentially m
 In many popular libraries (e.g. R's forecast or statsmodels in Python), the forecaster becomes a nowcaster by default when exogenous variables are passed, so that we also have to pass values for the exogenous variables for time periods of the forecasting horizon when making predictions (e.g. in ARIMA). By contrast, in forecasting, strictly speaking, the exogenous variables are only available up to the point in time at which we make forecasts and need not be provided for prediction. 
 
 __Implementation notes:__
-* The decision whether defaulting to nowcasting when exogenous data is given affects training, updating and
- prediction interfaces. For example, when passing exogenous variables to `update_predict()` it is not clear how to
-  distinguish between whether the data should only be used for updating, or for both updating and predicting (i.e. nowcasting).
+* The decision whether defaulting to nowcasting when exogenous data is given affects training, updating and prediction interfaces. For example, when passing exogenous variables to `update_predict()` it is not clear how to distinguish between whether the data should only be used for updating, or for both updating and predicting (i.e. nowcasting).
 
 __Questions:__
 * How should we distinguish between nowcasters and forecasters? One could adopt the viewpoint that all forecasters may receive exogenous series for the future, but some choose to ignore it. From that viewpoint, the distinction would move to task specification rather than implying a split in the estimator inheritance hierarchy.
 * If we followed scitypes, we would keep them separate, but given that we're interfacing existing package, it may require a lot of code duplications to actually keep them separate.
 
 ## Model evaluation
-In principle, evaluation specific information should be explicit and not encapsulated in classes or methods. For example, training and test split should be specified explicitly outside of methods (e.g. in rolling window model evaluation). 
+In principle, evaluation specific information should be explicit and not encapsulated in classes or methods. For example, training and test split should be specified explicitly outside of methods (e.g. in sliding window model evaluation). 
 
 However, in an online learning setting, we provide the `update_predict()` method for convenience and more efficient dynamic update routines. 
 
 If we have a convenience `score()` method in line with scikit-learn, it needs to know everything `predict
-()` needs to know. For dynamic updating, `update_score()` would need to know everything `update_predict()` needs to
- know.
+()` needs to know. For dynamic updating, `update_score()` would need to know everything `update_predict()` needs to know.
  
 ## Performance metrics
-Performance metrics compare a series of forecasts with a series of observed (or "true") values and assign some score to
-the difference between them. In model evaluation, it is common practice to use temporal cross-validation, i.e. a
-rolling window to repeatedly update and make forecasts. When forecasting multiple steps ahead, forecasts can
-overlap so that we have multiple forecasts for the same observed "true" value. As a consequence, performance
-metrics for forecasting need to handle multiple forecast values and return appropriately aggregated scores.    
+Performance metrics compare a series of forecasts with a series of observed (or "true") values and assign some score to the difference between them. In model evaluation, it is common practice to use temporal cross-validation, i.e. a sliding window to repeatedly update and make forecasts. When forecasting multiple steps ahead, forecasts can overlap so that we have multiple forecasts for the same observed "true" value. As a consequence, performance metrics for forecasting need to handle multiple forecast values and return appropriately aggregated scores. 
 
 ## Interfacing other libraries
 __Implementation notes:__
@@ -224,7 +228,7 @@ class Forecaster(BaseForecaster):
     def update(self, y_new, X_new=None, update_params=False):
         pass
     
-    def update_predict(self, y_test, cv=None, X_test=None, udpate_params=False, return_conf_int=False, alpha=0.05):
+    def update_predict(self, y_test, cv=None, X_test=None, udpate_params=False, return_pred_int=False, alpha=0.05):
         pass
         
     def score(self, y_test, fh=None, X_test=None):
@@ -233,13 +237,14 @@ class Forecaster(BaseForecaster):
     def update_score(self, y_test, cv=None, X_test=None, update_params=False):
         pass
 
-    def update_predict_single(self, y_new, fh=None, X=None, update_params=False, return_conf_int=False, alpha=0.05):
+    def update_predict_single(self, y_new, fh=None, X=None, update_params=False, return_pred_int=False, alpha=0.05):
+        pass
+        
+    def predict_in_sample(self, y_train, fh=None, return_pred_int=False, alpha=0.05):
         pass
 ```
 
-Note that differentiating between the names of the input variables (i.e. `y_train`, `y_new` and `y_test`) can help users
- understand the difference in the methods and when they are useful. However, the same does not work for the exogenous
-  variables (i.e. `X`), as they may be used for updating only, or also for nowcasting. 
+Note that differentiating between the names of the input variables (i.e. `y_train`, `y_new` and `y_test`) can help users understand the difference in the methods and when they are useful. However, the same does not work for the exogenous variables (i.e. `X`), as they may be used for updating only, or also for nowcasting. 
 
 This approach could also be combined with the task based approach, by adding additional methods (e.g. inherited via a mix-in class), for example: 
 
@@ -297,5 +302,3 @@ __Implementation notes:__
 
 # Contributions
 @mloning, @fkiraly, @matteogales, @big-o, @prockenschaub 
-
-
