@@ -97,7 +97,9 @@ __Questions:__
 * Should the whole training data always be stored in the forecaster? 
 
 ## Inspection
-Ideally, forecasters have a uniform interface to access fitted parameters (and not just hyper-parameters). In addition, users should be able to manually set fitted parameters. 
+Ideally, forecasters have a uniform interface to access fitted parameters (and not only hyper-parameters). This would for example allow to forecasters for feature extraction in other learning tasks such as time series classification or regression (see e.g. the RISE classifier).
+
+In addition, users should be able to manually set fitted parameters. 
 
 ## Prediction
 Once we have a fitted forecaster, we can make forecasts for a given forecasting horizon. 
