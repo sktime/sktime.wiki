@@ -14,7 +14,7 @@ Forecasting involves a number of choices on how to fit forecasters and how to ma
 
 Before looking at concrete proposals, we discuss each of these methods and related key concepts and questions below. 
 
-For preliminary discussion of the API design, see issue [#18](https://github.com/alan-turing-institute/sktime/issues/18).
+For preliminary discussions of the API design presented here, see issue [#18](https://github.com/alan-turing-institute/sktime/issues/18).
 
 # Key concepts and questions
 ## Forecasting horizon
