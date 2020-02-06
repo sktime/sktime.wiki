@@ -39,7 +39,7 @@ Finally, our goal, apart from improving sktime, is to onboard new *long-term* de
 ## Projects
 * Time series classification
 * [Forecasting](https://github.com/alan-turing-institute/sktime/wiki/GSoC-Forecasting)
-* Clustering
+* Clustering (time series distances, kernels, 2nd degree transformers)
 
 More projects details will follow soon. 
 
