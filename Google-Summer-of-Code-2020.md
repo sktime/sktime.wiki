@@ -37,10 +37,11 @@ In addition to the individual project work, all students will be required to:
 Finally, our goal, apart from improving sktime, is to onboard new *long-term* developers and we would really like you to stay around after GSoC.
 
 ## Projects
-* Time series classification
-* [Forecasting](https://github.com/alan-turing-institute/sktime/wiki/GSoC-Forecasting)
-* Clustering (time series distances, kernels, 2nd degree transformers)
-* Regression
+* Time series classification [@TonyBagnall]
+* [Forecasting](https://github.com/alan-turing-institute/sktime/wiki/GSoC-Forecasting) [@mloning]
+* Clustering (time series distances, kernels, 2nd degree transformers) ]
+* Regression (refactoring classification) 
+* Implement a new framework [@fkiraly]
 
 More projects details will follow soon. 
 
