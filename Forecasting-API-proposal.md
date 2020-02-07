@@ -1,9 +1,14 @@
+Contributors: @mloning, @fkiraly, @matteogales, @big-o, @prockenschaub 
 
 # Overview
-Forecasting describes the learning task in which we want to make temporal forward predictions of a given univariate time series. 
-We may have additional exogenous, potentially multivariate time series which we can use as extra input data to predict the target series.
 
-Forecasting involves a number of choices on how to fit forecasters and how to make and update forecasts. With sktime, our goal is to design a uniform interface for forecasting. All forecasters need to have at least methods for the following functionality: 
+### Forecasting
+Forecasting describes the learning task in which we want to make temporal forward predictions of a given univariate time series. We may have additional exogenous, potentially multivariate time series which we can use as extra input data to predict the target series.
+
+### API design
+Forecasting involves a number of choices on how to fit forecasters and how to make and update forecasts. API design is about how to best map these choices onto classes and methods in Python. 
+
+With sktime, our goal is to design a uniform interface for forecasting, similar to the scikit-learn's uniform interface for tabular (or cross-sectional) prediction setting. All forecasters need to have methods for at least the following functionality: 
 
 1. Model specification (constructor, hyper-parameters)
 2. Training/estimation
@@ -12,9 +17,27 @@ Forecasting involves a number of choices on how to fit forecasters and how to ma
 5. Updating
 6. Persistence (save, load) 
 
-Before looking at concrete proposals, we discuss each of these methods and related key concepts and questions below. 
+Before looking at concrete proposals, we discuss these methods and related key concepts and questions below. 
 
-For preliminary discussions of the API design presented here, see issue [#18](https://github.com/alan-turing-institute/sktime/issues/18).
+For preliminary discussions of the API design presented here, see issue [#18](https://github.com/alan-turing-institute/sktime/issues/18). 
+
+### Content
+**I.** [**Key concepts and questions**](#Key-concepts-and-questions)
+1. [Forecasting horizon](#Forecasting-horizon)
+2. [Model specificaton](#Model-specification)
+3. [Training](#Training)
+4. [Inspection](#Inspection)
+5. [Prediction](#Prediction)
+6. [In-sample predictions](#In-sample-predictions)
+7. [Updating: online leanring](#Updating:-online-learning)
+8. [Prediction-intervals](#Prediction-intervals)
+9. [Exogenous variables: nowcasting vs forecasting](#Exogenous-variables:-nowcasting-vs-forecasting)
+
+**II.** [**API proposals**](#API-proposals)
+1. [Proposal based on methods signature](#Proposal-based-on-methods/keyword-arguments)
+2. [Proposal based on dispatch on task objects](#Proposal-based-on-dispatch-on-task-objects)
+3. [Class hierarchy](#Class-hierarchy)
+
 
 # Key concepts and questions
 ## Forecasting horizon
@@ -37,7 +60,7 @@ fh = np.arange(1, 10)
 
 Simply specifying the forecasting horizon as the number of steps ahead is not enough, as some forecasters may train a separate models for each step, so it is important to know exactly which time periods we want to forecast.
 
-For *in-sample predictions*, please see the section below.  
+For *in-sample predictions*, please see the [section below](#In-sample-predictions).
 
 __Questions:__
 * For convenience, the forecasting horizon may be specified as an integer. Should the given integer in this case indicate the exact step ahead or the number of steps ahead? 
@@ -75,9 +98,24 @@ __Questions:__
 * Should the whole training data always be stored in the forecaster? 
 
 ## Inspection
-Ideally, forecasters have a uniform interface to access fitted parameters (and not only hyper-parameters). This would for example allow to forecasters for feature extraction in other learning tasks such as time series classification or regression (see e.g. the RISE classifier).
+Forecasters should not only have a uniform interface for hyper-parameters, but also for fitted parameters. 
 
-In addition, users should be able to manually set fitted parameters. 
+```python
+def get_fitted_params(self):
+    pass
+```
+
+This is useful for reduction approaches. For example, when solving a time series classification task, one could fit a forecaster on the time series of each instance and use the learnt parameters as features, i.e. a form of feature extraction (see e.g. the RISE classifier or tsfresh library).
+
+In addition, users would ideally be able to manually set fitted parameters. 
+
+```python
+def set_fitted_params(self, **params):
+    pass
+```
+
+__Implementation notes:__
+* When interfacing or wrapping other methods, their hyper-parameters and fitted parameters should be exposed in a uniform interface, similar to the forecasters implemented directly in sktime. 
 
 ## Prediction
 Once we have a fitted forecaster, we can make forecasts for a given forecasting horizon. 
@@ -99,6 +137,7 @@ In addition to forecasting future values, we may also be interested in *in-sampl
 * for computing residuals which are in turn important for obtaining prediction intervals, 
 * for detrending pipelines, when we first want to detrend a time series before fitting a forecaster on the detrended series.
 
+#### A few options 
 To allow for in-sample predictions, we have a couple of options, including
 
 * an *additional keyword argument* in `fit()` allowing the user to specify whether the passed forecasting horizon is relative to the end or start of the training set,
@@ -187,12 +226,9 @@ However, in an online learning setting, we provide the `update_predict()` method
 If we have a convenience `score()` method in line with scikit-learn, it needs to know everything `predict
 ()` needs to know. For dynamic updating, `update_score()` would need to know everything `update_predict()` needs to know.
  
-## Performance metrics
+### Performance metrics
 Performance metrics compare a series of forecasts with a series of observed (or "true") values and assign some score to the difference between them. In model evaluation, it is common practice to use temporal cross-validation, i.e. a sliding window to repeatedly update and make forecasts. When forecasting multiple steps ahead, forecasts can overlap so that we have multiple forecasts for the same observed "true" value. As a consequence, performance metrics for forecasting need to handle multiple forecast values and return appropriately aggregated scores. 
 
-## Interfacing other libraries
-__Implementation notes:__
-* When interfacing or wrapping other methods, their hyper-parameters and fitted parameters should be exposed in a uniform interface, similar to the forecasters implemented directly in sktime. 
 
 # API proposals
 We consider two main proposals for the forecasting API. 
@@ -257,7 +293,7 @@ def predict_task(self):
 ```
 
 
-## Proposal based on task object
+## Proposal based on dispatch on task objects
 ```python
 class ForecastingTask(BaseTask):
     
@@ -300,5 +336,23 @@ __Implementation notes:__
 * To allow user to modify their specified task object, there must be a way to update the task information in the forecaster. This is relevant for example, when one wants to change prediction interval parameters (e.g. alpha) after training if alpha or change the forecasting horizon after training.
 * In contrast to the approach based on methods/keyword arguments, the input data format varies. If exogenous variables are available, it has to be a data frame. If no exogenous variables are available, it should be a series.  
 
-# Contributions
-@mloning, @fkiraly, @matteogales, @big-o, @prockenschaub 
+## Class hierarchy
+What are sensible base classes? 
+
+* BaseTemporalEstimator(BaseEstimator) 
+    * inherits from sklearn's BaseEstimator
+    * implements common methods for keeping track of observations horizon and current state in time ("now") 
+    * parent of transformers (e.g. Detrender) and forecasters
+
+* BaseForecaster(BaseTemporalEstimator)
+    * defines abstract methods for all forecasters (shared API) 
+    * adds common default routines (e.g. `update_predict()` by calling `update()` and `predict()` iteratively)
+    
+* BaseForecasterOptionalFHinFit(BaseForecaster)
+    * adds setting/getting of fh for forecasters which take the forecasting horizon either in `fit()` or `predict()`
+
+* BaseForecasterRequiredFHinFit(BaseForecaster)
+    * adds setting/getting of fh for forecasters which require the forecasting horizon in `fit()`
+
+
+
