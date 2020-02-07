@@ -40,8 +40,8 @@ Finally, our goal, apart from improving sktime, is to onboard new *long-term* de
 * Time series classification [@TonyBagnall]
 * [Forecasting](https://github.com/alan-turing-institute/sktime/wiki/GSoC-Forecasting) [@mloning]
 * Clustering (time series distances, kernels, 2nd degree transformers) ]
-* Regression (refactoring classification) 
-* Implement a new framework [@fkiraly]
+* Time series regression (refactoring classification) 
+* [Build a new framework](https://github.com/alan-turing-institute/sktime/wiki/GSoC-Build-a-new-framework) [@fkiraly]
 
 More projects details will follow soon. 
 
