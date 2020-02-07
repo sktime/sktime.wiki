@@ -37,20 +37,30 @@ In addition to the individual project work, all students will be required to:
 Finally, our goal, apart from improving sktime, is to onboard new *long-term* developers and we would really like you to stay around after GSoC.
 
 ## Projects
-* Time series classification [@TonyBagnall]
-* [Forecasting](https://github.com/alan-turing-institute/sktime/wiki/GSoC2020-Forecasting) [@mloning]
-* Clustering (time series distances, kernels, 2nd degree transformers) ]
-* Time series regression (refactoring classification) 
-* [Build a new framework](https://github.com/alan-turing-institute/sktime/wiki/GSoC2020-Build-a-new-framework) [@fkiraly]
+Please find below a list topics to help you get started. But please don't hesitate to propose your own topic to work on. 
 
-More projects details will follow soon. 
+
+| Title | Mentors | Short Description  | Difficulty | What you need to know |
+|---|---|---|---|---|
+| **Time series classification**  | @TonyBagnall |   |  beginner  | classification with scikit-learn |
+| **Time series regression** |   | (refactoring classification) | beginner | |
+| **Time series clustering** |   | (time series distances, kernels, 2nd degree transformers)  |  beginner |
+| [**Forecasting**](https://github.com/alan-turing-institute/sktime/wiki/GSoC2020-Forecasting)  | @mloning  |  model selection, composition, reduction  | medium |
+| [**Develop a framework**](https://github.com/alan-turing-institute/sktime/wiki/GSoC2020-Build-a-new-framework) | @fkirlay | | hard
+
+
+> More projects details will follow soon. In the meantime, check out our [development roadmap](https://github.com/alan-turing-institute/sktime/issues/228) and [good first issues](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue)!
+
 
 ## Mentors
-* Markus Löning [GitHub: [@mloning](https://github.com/mloning)]
-* Tony Bagnall
-* Jason Lines
-* Aaron Bostrom
-* Franz Király
 
-More details on mentors will follow shortly. 
+| Name  | GitHub | Website |
+|---|---|---|
+| Markus Löning   | [@mloning](https://github.com/mloning) |
+| Tony Bagnall | [@TonyBagnall](https://github.com/TonyBagnall) | [website](http://www.timeseriesclassification.com/index.php)  |
+| Jason Lines | [@jasonlines](https://github.com/jasonlines) | | 
+Aaron Bostrom | | |
+| Franz Király | [@fkiraly](https://github.com/fkiraly) | [website](https://www.ucl.ac.uk/statistics/people/franz-kiraly) |
+| George Oastler | [@goastler](https://github.com/goastler) | |
 
+> More details on mentors will follow shortly. 
