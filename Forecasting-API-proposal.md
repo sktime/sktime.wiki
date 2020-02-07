@@ -169,6 +169,7 @@ __Implementation notes:__
 * Forecasting horizons are not only used in forecasters, but also in other classes like temporal cross-validators, but in-sample forecasts only make sense for forecasters. So, extending the accepted input formats to string values or negative values would force us to write separate input validation functions. When using a separate method, input validation does not change. 
 * Internally, the routines for in-sample predictions are likely to be factored out into their own methods anyway.
 * Having a separate method would allow us to ingest the training data again if necessary, so that we don't have to stored in the forecasters.
+* However, having a separate interface point for prediction creates problems: for example, when detrending a series with the predicted values from a forecaster, after the forecaster is fitted on the training series, during `transform()` or `inverse_transform()` the detrender needs to find out whether the series to be transformed is in-sample, out-of-sample or some of both, then call the methods accordingly and finally append the results. With a single method, this is dealt with in the forecaster. 
 
 ## Updating: online learning 
 While in some cases we only ever want to make a single forecast, in most real-world cases we want to repeatedly update our forecasts as soon as new data becomes available. 
@@ -276,13 +277,13 @@ class Forecaster(BaseForecaster):
     def update_predict_single(self, y_new, fh=None, X=None, update_params=False, return_pred_int=False, alpha=0.05):
         pass
         
-    def predict_in_sample(self, y_train, fh=None, return_pred_int=False, alpha=0.05):
+    def get_fitted_params(self):
         pass
 ```
 
 Note that differentiating between the names of the input variables (i.e. `y_train`, `y_new` and `y_test`) can help users understand the difference in the methods and when they are useful. However, the same does not work for the exogenous variables (i.e. `X`), as they may be used for updating only, or also for nowcasting. 
 
-This approach could also be combined with the task based approach, by adding additional methods (e.g. inherited via a mix-in class), for example: 
+Also note that this approach could be combined with the task based approach outlined below, by adding additional methods (e.g. inherited via a mix-in class), for example: 
 
 ```python
 def fit_task(self, train, task):
@@ -353,6 +354,3 @@ What are sensible base classes?
 
 * BaseForecasterRequiredFHinFit(BaseForecaster)
     * adds setting/getting of fh for forecasters which require the forecasting horizon in `fit()`
-
-
-
