@@ -83,7 +83,11 @@ __Questions:__
 ## Training
 In training, we fit a forecaster to the available past data (i.e. the training set). 
 
-While many forecasters only need the forecasting horizon during prediction, some forecasters need the forecasting horizon already during training. To create a uniform interface, all forecasters should accept the forecasting horizon in training, even if the particular forecaster does not need it for training. So the training method needs to know about: 
+While most forecasters need the forecasting horizon only during prediction, some need it already during training. Examples of forecasters that require the forecasting horizon during training include: 
+* the direct reduction strategy to regression where one forecaster is fitted for each step ahead in the forecasting horizon, 
+* tuning algorithms where the a best forecaster is selected for each step ahead.
+
+To create a uniform interface, all forecasters should accept the forecasting horizon in training, even if the particular forecaster does not need it for training. So the training method needs to know about: 
 * Training data
 * Forecasting horizon (optional)
 
