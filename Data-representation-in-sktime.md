@@ -47,6 +47,7 @@ Other reasons are:
 * [numpy structured arrays](https://docs.scipy.org/doc/numpy/user/basics.rec.html)
 * [awkward-array](https://github.com/scikit-hep/awkward-array)
 * [modin.pandas](https://github.com/modin-project/modin)
+* [datatable](https://www.h2o.ai/blog/speed-up-your-data-analysis-with-pythons-datatable-package/)
 * sparse numpy/scipy arrays
 * tensorflow [ragged tensors](https://www.tensorflow.org/guide/ragged_tensor)
 * pandas custom series with [ExtensionArrays](https://pandas.pydata.org/pandas-docs/stable/development/extending.html)
