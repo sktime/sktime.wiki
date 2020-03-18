@@ -1,4 +1,4 @@
-Contributors: @fkiraly, @matteogales, @mloning, @prockenschaub
+Contributors: @fkiraly, @matteogales, @mloning, @big-o, @prockenschaub
 
 For preliminary discussions, see issue [#15](https://github.com/alan-turing-institute/sktime/issues/15).
 
@@ -6,14 +6,15 @@ For development work, see the [sktime/data-container](https://github.com/sktime/
 
 ## Contents
 * [Problem statement](#Problem-statement)
-    * [Introdution: representing time series](#Introduction:-representing-time-series)
+    * [Representing time series](#Representing-time-series)
     * [Data container requirements](#Data-container-requirements)
 * [Proposals: extending pandas](#Proposals:-extending-pandas)
-    * [Nested dataframe](#Nested--dataframe)
+    * [Nested dataframe](#Nested-dataframe)
     * [Extension array](#Extension-arrays)
+* [List of Python data containers](#Alternative-data-containers)
 
 # Problem statement
-## Introduction: representing time series
+## Representing time series
 Time series data comes in many different forms and there are different ways to represent them. For an overview, see our [paper](https://arxiv.org/pdf/1909.07872.pdf) or this [document](https://github.com/MaxBenChrist/awesome_time_series_in_python/blob/master/standardize_time_series_formats.md) by one of the tsfresh developers. 
 
 Data containers are fundamental to any toolbox, as they determine how data is stored, accessed and manipulated. 
@@ -29,9 +30,9 @@ This richness of generative scenarios is mirrored not only in a richness of lear
 * in the long format, with rows representing time points and columns representing the unique identifier of independent instances and variables;
 * in the wide format, with rows representing instances and columns representing time points.
 
-Note that both have important drawbacks for the machine learning workflows. 
-* In the long format, rows no longer represent i.i.d. instances, so that any operation over i.i.d. instances, like for example random sampling as in cross-validation, has to be blocked by instances. 
-* In the wide format, only univariate data can be represented (unless column names also encode variable names in addition to time points which introduces more complications).
+Note that both have important drawbacks for the machine learning workflows: 
+* in the long format, rows no longer represent i.i.d. instances, so that any operation over i.i.d. instances, like for example random sampling as in cross-validation, has to be blocked by instances. 
+* in the wide format, only univariate data can be represented (unless column names also encode variable names in addition to time points which introduces more complications).
 
 ## Data container requirements 
 For the purpose of specifying and applying machine learning workflows to time series data, key requirements for data containers are to handle:
@@ -65,7 +66,7 @@ There are a number of additional reasons to extend pandas:
 * More efficient slicing/selecting in time index/dimension,
 
 
-## Nested pandas dataframes
+## Nested dataframe
 While pandas data containers are designed to store only primitive data types in their cells, technically cells can store arbitrary types. This gives us a very flexible representation of time series data. It enables us to represent time heterogenous series, i.e. series which do not share a common time index across instances and/or variables. At the same time, we can still make use of most of pandas' functionality and familiar interface. 
 
 This is inspired by [xpandas](https://github.com/alan-turing-institute/xpandas). 
@@ -80,14 +81,22 @@ pandas comes with its own extension class for dataframe columns, called [Extensi
 The idea is to represent time series as a new column type, which internally stores time series as 2d numpy arrays for equal length series. For unequal length series, we will consider [awkward-array](https://github.com/scikit-hep/awkward-array). 
 
 
-## Alternative data containers
+# Alternative data containers
 
 | Data container | Comments |
 |---|---|
-| [numpy structured arrays](https://docs.scipy.org/doc/numpy/user/basics.rec.html) | |
+| [numpy structured arrays](https://docs.scipy.org/doc/numpy/user/basics.rec.html) |  |
+|[awkward-array](https://github.com/scikit-hep/awkward-array)| |
 |[modin.pandas](https://github.com/modin-project/modin) | extends pandas, no additional time series features, but more performant |
 | [datatable](https://www.h2o.ai/blog/speed-up-your-data-analysis-with-pythons-datatable-package/) | |
 | sparse numpy/scipy arrays | |
 | TensorFlow [ragged tensors](https://www.tensorflow.org/guide/ragged_tensor) | |
 | [xarray](http://xarray.pydata.org/en/stable/) | supports only grid-like, equal-length series |
 | 3d numpy array | used in tslearn, with padding for unequal length series |
+| [artic](https://github.com/man-group/arctic) | Arctic is a high performance datastore for numeric data. It supports Pandas, numpy arrays and pickled objects out-of-the-box, with pluggable support for other data types and optional versioning. |
+| [Featuretools](https://github.com/Featuretools/featuretools) | Time series feature extraction, with possible conditionality on other variables with a pandas compatible relational-database-like data container |
+| [xarray](https://github.com/pydata/xarray) | Labelled, multi-dimensional data structures as long as they have a shared time index |
+| [xpandas](https://github.com/alan-turing-institute/xpandas) | Labelled 1D and 2D data container for storing type-heterogeneous tabular data of any type, including time series, and encapsulates feature extraction and transformation modelling in an sklearn-compatible transformer interface, work in progress. |
+| [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible library for supervised forecasting with its own data container |
+| [pystore](https://github.com/ranaroussi/pystore) | PyStore is a simple (yet powerful) datastore for Pandas dataframes, and while it can store any Pandas object, it was designed with storing timeseries data in mind. It's built on top of Pandas, Numpy, Dask, and Parquet (via Fastparquet) | 
+| [Dask bag](https://docs.dask.org/en/latest/bag.html) | A generic Dask container of Python objects with basic parallelised operations for selecting and manipulating data |
