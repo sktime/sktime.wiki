@@ -11,17 +11,14 @@ For development work, see the [sktime/data-container](https://github.com/sktime/
 * [Proposals: extending pandas](#Proposals:-extending-pandas)
     * [Nested dataframe](#Nested--dataframe)
     * [Extension array](#Extension-arrays)
-    * [awkward arrays](#ackward-arrays)
 
 # Problem statement
 ## Introduction: representing time series
 Time series data comes in many different forms and there are different ways to represent them. For an overview, see our [paper](https://arxiv.org/pdf/1909.07872.pdf) or this [document](https://github.com/MaxBenChrist/awesome_time_series_in_python/blob/master/standardize_time_series_formats.md) by one of the tsfresh developers. 
 
-Data container are fundamental to any toolbox, as they determine how data is stored, accessed and manipulated. 
+Data containers are fundamental to any toolbox, as they determine how data is stored, accessed and manipulated. 
 
-There are various data containers in Python, with pandas and numpy being the most popular ones. However, all of them have important shortcomings for the purpose of modelling and evaluating machine learning workflows with time series, which is what we want to do in sktime.
-
-There is currently no consensus on how to best represent time series data for this purpose. 
+There are various data containers in Python, with pandas and numpy being the most popular ones. However, all of them have important shortcomings for the purpose of modelling and evaluating machine learning workflows with time series.
 
 For machine learning with time series, it is important to understand the different forms such data may take. The data can come in the form of a single (or univariate) time series; but in many applications, multiple time series are observed. It is crucial to distinguish the two fundamentally different ways in which this may happen:
 * Multivariate time series data, where two or more variables are observed over time, with variables representing different kinds of measurements within a single experimental unit;
@@ -46,10 +43,9 @@ For the purpose of specifying and applying machine learning workflows to time se
 * be intuitive (e.g. following standard mathematical notation with X being feature matrix with rows representing i.i.d. instances and columns representing variables and y being the target vector to predict),
 * handle type-heterogeneous data (e.g. time series data combined with scalar data, or float, integer and string values)
 
-To the best of our knowledge, there is no library that is flexible enough to meet all of the requirements. 
+To the best of our knowledge, there is no library that is flexible enough to meet all of the requirements, and there is no consensus on how to best represent time series data for this purpose. 
 
-For a list of available data containers that we have considered, please see our [wiki entry on related software](https://github.com/alan-turing-institute/sktime/wiki/Related-software#time-series-data-containers). 
-
+For a list of available data containers that we have considered, please see our [wiki entry on related software](https://github.com/alan-turing-institute/sktime/wiki/Related-software#time-series-data-containers).
 
 # Proposals: extending pandas
 Initially, we decided to use [pandas](https://pandas.pydata.org), because it 
@@ -74,7 +70,7 @@ While pandas data containers are designed to store only primitive data types in 
 
 This is inspired by [xpandas](https://github.com/alan-turing-institute/xpandas). 
 
-Nevertheless, there are a number of disadvantages:
+However, there are a number of disadvantages:
 * unintuitive to most users who are familiar with the intended usage of pandas,
 * not very performant.
 
