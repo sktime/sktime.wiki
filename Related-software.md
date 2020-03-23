@@ -41,6 +41,7 @@ For time series data containers, see [our wiki entry](https://github.com/alan-tu
 | [pysf](https://github.com/alan-turing-institute/pysf) | A scikit-learn compatible machine learning library for supervised/panel forecasting |
 | [pyramid](https://github.com/tgsmith61591/pyramid) | Port of R's auto.arima method to Python |
 | [pyts](https://github.com/johannfaouzi/pyts) | Contains time series preprocessing, transformation as well as classification techniques |
+| [ruptures](https://github.com/deepcharles/ruptures) | time series annotation: change point detection, segmentation |
 | [seasonal](https://github.com/welch/seasonal) | Toolkit to estimate trends and seasonality in time series |
 | [seqlearn](https://github.com/larsmans/seqlearn) | Extends the scikit-learn pipeline concept to time series annotation |
 | [seglearn](https://github.com/dmbee/seglearn) | Extends the scikit-learn pipeline concept to time series data for classification, regression and forecasting |
