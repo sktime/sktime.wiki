@@ -5,7 +5,7 @@ Contributors: @fkiraly, @mloning
 ## What's time series annotation?
 Time series annotation describes the learning task in which we want to annotate the observations of a given time series. 
 
-More formally, for given observations $\textbf{x} = (x(t_1)\dots x(t_T))$ of a single time series at $T$  time points $t_1 ... t_T$, the task is to learn an annotator that accurately predicts a series of annotations $\hat{\textbf{y}} = (\hat{y}(a_1)\dots \hat{y}(a_A))$ for the observed series $\textbf{x}$, where $a_1\dots a_A$ denotes the time indices of the annotations. The task varies by value domain and interpretation of the annotations $\hat{\textbf{y}}$ in relation to $\textbf{x}$. For example,
+More formally, for given observations $`\textbf{x} = (x(t_1)\dots x(t_T))`$ of a single time series at $T$  time points $t_1 ... t_T$, the task is to learn an annotator that accurately predicts a series of annotations $\hat{\textbf{y}} = (\hat{y}(a_1)\dots \hat{y}(a_A))$ for the observed series $\textbf{x}$, where $a_1\dots a_A$ denotes the time indices of the annotations. The task varies by value domain and interpretation of the annotations $\hat{\textbf{y}}$ in relation to $\textbf{x}$. For example,
 * in change-point detection, $\hat{\textbf{y}}$ contains change points and the type of change point; 
 * in anomaly detection, the $a_j$ are a sub-set of the $t_j$ and indicate anomalies, possibly with the anomaly type; 
 * in segmentation, the $a_j$ are interpreted to subdivide the series $\textbf{x}$ into segments, annotated by the type of segment. 
