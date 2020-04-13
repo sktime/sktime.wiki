@@ -13,10 +13,11 @@ For time series data containers, see [our wiki entry](https://github.com/alan-tu
 | Project Name | Description |
 | ------- | ------ |
 | [Arrow](https://github.com/crsmithdev/arrow) | A sensible, human-friendly approach to creating, manipulating, formatting and converting dates, times, and timestamps |
-| [atspy](https://github.com/firmai/atspy) | Collection of forecasting models, wraps several statistical and machine learning models for forecasting |
+| [atspy](https://github.com/firmai/atspy) | Collection of forecasting models, wraps existing statistical and machine learning models for forecasting, automated benchmarking |
 | [adtk](https://github.com/arundo/adtk) | Anomaly Detection Tool Kit, a Python package for unsupervised/rule-based time series anomaly detection |
 | [cesium](https://github.com/cesium-ml/cesium) | Time series platform with feature extraction aiming for non uniformly sampled signals |
 | [catch22](https://github.com/chlubba/op_importance) | Feature selection pipeline for [hctsa](https://github.com/benfulcher/hctsa) and the so-called catch22 feature set |
+| [deltapy](https://github.com/firmai/deltapy) | Collection of data augmentation tools, including feature extraction from time series, wraps existing toolkits like tsfresh |
 | [dtw](https://github.com/pierre-rouanet/dtw) | Scipy-based dynamic time warping |
 | [GENDIS](https://github.com/IBCNServices/GENDIS) | Shapelet discovery by genetic algorithms | 
 | [glm-sklearn](https://github.com/jcrudy/glm-sklearn) | scikit-learn compatible wrapper around the GLM module in [statsmodels](https://github.com/statsmodels/statsmodels) |
