@@ -134,6 +134,9 @@ A main problem that arises with this definition is how to deal with ExtensionArr
 
 The current way in which we deal with this case is by throwing away the dimensions in (a) when selecting only missing rows. In this way, both will have the same underlying representation (= ExtensionArray with underlying numpy arrays of dimension Nx0).
 
+#### Definition of (common) pandas functions for time series
+Basic pandas types (e.g. numbers) allow for a number of convenient functions out of the box. Examples are counts/histograms of values in the series, mathematical and logical functions, sorting, unique values, factorization, shifting, etc. We need to decide which of these functions are relevant/defined for time series and which do not make sense and should raise a NotImplementedError. For examples of methods see the [ExtensionArray unit test suite provided by pandas](https://github.com/pandas-dev/pandas/blob/master/pandas/tests/extension/base/__init__.py).
+
 
 # Alternative data containers
 
