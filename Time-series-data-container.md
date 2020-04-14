@@ -2,7 +2,7 @@ Contributors: @fkiraly, @matteogales, @mloning, @big-o, @prockenschaub
 
 For preliminary discussions, see issue [#15](https://github.com/alan-turing-institute/sktime/issues/15).
 
-For development work, see the [sktime/data-container](https://github.com/sktime/data-container) repository.
+For development work, see the [data-container](https://github.com/alan-turing-institute/sktime/tree/data-container) branch.
 
 ## Contents
 * [Problem statement](#Problem-statement)
@@ -75,10 +75,64 @@ However, there are a number of disadvantages:
 * unintuitive to most users who are familiar with the intended usage of pandas,
 * not very performant.
 
-## Extension arrays
+## ExtensionArrays
 pandas comes with its own extension class for dataframe columns, called [ExtensionArrays](https://pandas.pydata.org/pandas-docs/stable/development/extending.html). ExtensionArrays allow to store data in arbitraries ways, subject to only some requirements so that it still is compatible with the dataframe structure. 
 
 The idea is to represent time series as a new column type, which internally stores time series as 2d numpy arrays for equal length series. For unequal length series, we will consider [awkward-array](https://github.com/scikit-hep/awkward-array). 
+
+### Implementation
+
+The preliminary ExtensionArray solution primarily consists of three classes:
+
+1. *TimeArray*: A subclass of ExtensionArray which defines how data and indices are stored under the hood. This class also provides all compatibility with pandas. 
+2. *TimeSeries*: A subclass of pandas Series that implements additional functionality if the underlying values are a TimeArray (e.g. by providing a function to tabularise or slice along the time axis). Allows for the storage and easy access to meta information.
+3. *TimeFrame*: A subclass of pandas DataFrame that implements additional functionality if any of its columns contains a TimeArray. Allows for the storage and easy access to meta information.
+
+The naming so far was more or less chosen by simply putting Time in front of the superclass names. This might become confusing, especially for the TimeSeries which does not contain a single time series but:
+* if the underlying value object is a TimeArray, an entire list of time series
+* if the undelrying value object is **not** a TimeArray, a list of scalar values just like a vanilla pandas Series
+
+It might make sense to make this distinction clearer in the naming. 
+
+### Open questions
+
+#### Types of data/index combinations to consider
+1. *All stored series are equal length*
+    1. Sequence: No explicit index is needed, data of the form NxT is simply indexed by its position in each row, i.e. the implicit index ranges from 0, …, T-1
+    2. Series with equal index: Each data point has an explicit index (e.g. integer - discrete time, floating point number - continuous time, date time object – continuous time); the index is shared across different series (i.e. rows) and can be represented by a single vector with T elements
+    3. Series with unequal indices: Each data point has an explicit index; the index may differ from row to row and must be represented by a matrix of the form NxT
+
+Data in each of these cases can be represented within the ExtensionArray as numpy arrays. The time index could be stored in the same way, i.e. an array of the same size as data (this is the current implementation). Scenarios i. and ii., however, also allow for a more memory efficient storage of the index by omitting the index completely (i.) or by just storing one row of the index (ii.). If we want to allow for this, we will have to make sure that the representation of the index stays consistent when changes to the TimeArray result in the move from one scenario to the other. In addition, care must be taken when slicing with unequal indices (point iii.), since it might result in an unequal length of the data (see next section).
+
+2. *Series can be of arbitrary/unequal length*
+    1. Sequence: As in 1.i. no explicit index is needed, ragged data of the form Nx? is simply indexed by its position in each row, i.e. the implicit index of row n ranges from 0, …, length(n)
+    2.	Series with (unequal) row indices: Each data point has an explicit index; the index may differ from row to row and must be represented by a ragged matrix of the same form as data
+
+Data and index can not be represented by numpy arrays, and a different solution such as awkwardarray must be used to represent the information within the ExtensionArray.
+
+#### Time indices
+Time index are represented by numpy arrays (or awkwardarrays in the case of unequal lengths) and can therefore in theory take any data type that can be stored in a numpy array. However, the current implementation of many internal functions assumes for simplicity that the index is integer or float. Making this assumptin is mostly relevant for missing data operations, where checking for missing data differs for different data types. In order to truly allow for other index types, all functions must be generalized to indices of other types.
+
+#### Representing a single element
+ExtensionArrays require a base object that represents an atomic element in the ExtensionArray. In our case, this would be a single row represented by a one-dimensional data vector plus a one-dimensional index vector. This corresponds to a single pandas Series in the current nested implemented in the master branch. Unfortunately, pandas Series can not be used as a base object in ExtensionArray because the interface does not allow base objects to have a `shape` property. 
+A TimeBase class was therefore introduced to represent this base object. TimeBase is in its essence a thin wrapper around two pandas arrays (data and index). It primarily acts as a data storage but also implements a small number of functions dealing with comparison, print formatting, and converting to pandas Series and numpy arrays.
+
+#### Missing data
+Consistent and intuitive representation of missing data represents one of the larger challenges in creating a time series ExtensionArray. As opposed to one-dimensional data, it is not immediately clear with time series objects what should and should not count as “being missing”. Pandas requires the following definitions:
+
+1. An atomic representation of a single row being missing. Must be able to be compared via python’s `is` operator. 
+2. A function `isna(self)` that returns a Boolean vector of all items in the ExtensionArray that are missing.
+
+The implication of allowing for `is` in 1. is that we cannot simply us a `TimeBase(None, None)` object to represent atomic missingness, since two objects are not identical unless they point to the same underlying object, which isn’t true in general. 
+
+The following definitions of missingness are currently used to allow compatibility with pandas. These might be subject to change if they are found to pose unnecessary restrictions or if a better definition can be found:
+
+* A row in ExtensionArray is missing as required for `isna(self)` if both all data elements and all time indices in the row are missing.
+* A single missing row in ExtensionArray is represented by a missing row in both the data and the time index representation of the underlying numpy arrays. If a missing row is taken out of the context of its ExtensionArray (e.g. by `__getitem__` or `__array__`), it is represented by None.
+
+A main problem that arises with this definition is how to deal with ExtensionArrays with only missing data. For example, if we a) have a ExtensionArray with both non-missing and missing rows, the underlying numpy arrays have a width that is determined by the non-missing rows. When we slice this array for only missing rows, each row is considered missing (i.e. no data and no index) but the underlying numpy arrays still have the width of the non-missing rows. On the other hand, if we b) create a ExtensionArray object with the same number of rows from a list of None types, we do not have any information about any width and the underlying np.ndarrays consequently have width 0. We now have two equivalent ExtensionArray that are represented differently internally. 
+
+The current way in which we deal with this case is by throwing away the dimensions in (a) when selecting only missing rows. In this way, both will have the same underlying representation (= ExtensionArray with underlying numpy arrays of dimension Nx0).
 
 
 # Alternative data containers
