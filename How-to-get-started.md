@@ -1,6 +1,6 @@
 Welcome to our how to get started guide! If you can't find what you're looking for, [contact us](https://gitter.im/sktime/community). 
 
-1. We assume familiarity with [scikit-learn](). If you haven't work with scikit-learn before, take a look at their [getting-started guide](https://scikit-learn.org/stable/getting_started.html). For more, just search the web,  there are plenty of online videos and tutorials! Even if you've used scikit-learn before, it may still be useful to read through their [developers' guide](https://scikit-learn.org/stable/developers/index.html). 
+1. We assume familiarity with [scikit-learn](). If you haven't work with scikit-learn before, take a look at their [getting-started guide](https://scikit-learn.org/stable/getting_started.html). For more, just search the web,  there are plenty of online tutorials! Even if you've used scikit-learn before, it may still be useful to read through their [developers' guide](https://scikit-learn.org/stable/developers/index.html). 
 
 2. If you're familiar with scikit-learn, run the example notebooks on [Binder](https://mybinder.org/v2/gh/alan-turing-institute/sktime/master?filepath=examples); this runs the notebooks in the cloud and doesn't require you to install anything. Play around with the different notebooks to get to know sktime - if something doesn't look right, [chat to us](https://gitter.im/sktime/community) or [raise an issue](https://github.com/alan-turing-institute/sktime/issues/new/choose). 
 
