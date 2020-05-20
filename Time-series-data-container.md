@@ -15,11 +15,9 @@ For development work, see the [data-container](https://github.com/alan-turing-in
 
 # Problem statement
 ## Representing time series
-Time series data comes in many different forms and there are different ways to represent them. For an overview, see our [paper](https://arxiv.org/pdf/1909.07872.pdf) or this [document](https://github.com/MaxBenChrist/awesome_time_series_in_python/blob/master/standardize_time_series_formats.md) by one of the tsfresh developers. 
+Time series observations can arise in many different settings, and time series data comes in many different forms and shapes. There is no single representation of time series data or consensus on how to best represent them. For an overview of common representations, see our [paper](https://arxiv.org/pdf/1909.07872.pdf) or this [document](https://github.com/MaxBenChrist/awesome_time_series_in_python/blob/master/standardize_time_series_formats.md) by one of the tsfresh developers. 
 
-Data containers are fundamental to any toolbox, as they determine how data is stored, accessed and manipulated. 
-
-There are various data containers in Python, with pandas and numpy being the most popular ones. However, all of them have important shortcomings for the purpose of modelling and evaluating machine learning workflows with time series.
+Data containers are fundamental in any toolbox: they determine how data is represented, accessed and manipulated. There are various data containers in Python, with Pandas and NumPy being the most common ones. However, most of them have important shortcomings for the purpose of modelling and evaluating machine learning workflows with time series.
 
 For machine learning with time series, it is important to understand the different forms such data may take. The data can come in the form of a single (or univariate) time series; but in many applications, multiple time series are observed. It is crucial to distinguish the two fundamentally different ways in which this may happen:
 * Multivariate time series data, where two or more variables are observed over time, with variables representing different kinds of measurements within a single experimental unit;
@@ -48,7 +46,28 @@ To the best of our knowledge, there is no library that is flexible enough to mee
 
 For a list of available data containers that we have considered, please see our [wiki entry on related software](https://github.com/alan-turing-institute/sktime/wiki/Related-software#time-series-data-containers).
 
-# Proposals: extending pandas
+# Proposal: Using 3d NumPy arrays
+For the series-as-features setting, we could use 3d NumPy arrays. 
+
+## Advantages:
+* Familiarity: Used throughout the scientific computing community in Python, familiar to most, and most intuitive direct extension of tabular scikit-learn setting, 
+* Efficiency: highly optimised in terms of CPU and memory usage (vectorisation, threading, etc.),
+* Reliability: well maintained, thoroughly unit and field tested,
+* Usability: very powerful and intuitive interface for arrays (slicing in the temporal dimension, etc.),
+* Maintenance: no extra maintenance burden on our side,
+* Compatibility: used by scikit-learn and tslearn, ensure easy compatibility and perhaps later convergence of different time series related toolboxes,
+
+## Disadvantages:
+* only equal-length data (across instances and columns/variables)
+* does not handle time indexes/timestamps
+
+## Comments
+* all of our functionality assumes equal-length series at the moment, so the disadvantage isn't really a disadvantage, at least for now ...
+* none of our series-as-features functionality makes use of time indices at the moment, generally time indices don't seem very relevant in the prediction algorithms, only in preprocessing, but I believe we have been and should continue to focus on algorithms, model composition and model evaluation
+* perhaps it's better to adopt Numpy arrays, and only rely on additional data container for unequal length cases
+
+
+# Proposal: Extending Pandas
 Initially, we decided to use [pandas](https://pandas.pydata.org), because it 
 * one of the most developed data containers in Python,
 * familiar to most,
