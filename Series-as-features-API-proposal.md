@@ -1,4 +1,3 @@
-# Series-as-features API design proposal
 Contributors: @fkirlay, @mloning, @TonyBagnall, @jasonlines, @sajaysurya
 
 This presents the API design for the series-as-features setting, which includes:
