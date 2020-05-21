@@ -1,0 +1,1 @@
+sktime enables understandable and composable machine learning with time series, with instructive documentation & a friendly community. It provides a unified interface for time series learning tasks and dedicated time series algorithms and composite model building tools to solve these tasks. 
