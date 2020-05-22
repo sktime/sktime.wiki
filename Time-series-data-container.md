@@ -49,15 +49,15 @@ For a list of available data containers that we have considered, please see our 
 # Proposal: Using 3d NumPy arrays
 For the series-as-features setting, we could use 3d NumPy arrays. 
 
-## Advantages:
+## Advantages
 * Familiarity: Used throughout the scientific computing community in Python, familiar to most, and most intuitive direct extension of tabular scikit-learn setting, 
 * Efficiency: highly optimised in terms of CPU and memory usage (vectorisation, threading, etc.),
 * Reliability: well maintained, thoroughly unit and field tested,
 * Usability: very powerful and intuitive interface for arrays (slicing in the temporal dimension, etc.),
 * Maintenance: no extra maintenance burden on our side,
-* Compatibility: used by scikit-learn and tslearn, ensure easy compatibility and perhaps later convergence of different time series related toolboxes,
+* Compatibility: used by scikit-learn and tslearn, ensure easy compatibility with PyData ecosystem and perhaps later convergence of different time series related toolboxes,
 
-## Disadvantages:
+## Disadvantages
 * only equal-length data (across instances and columns/variables)
 * does not handle time indexes/timestamps
 
@@ -67,6 +67,7 @@ For the series-as-features setting, we could use 3d NumPy arrays.
 * none of our series-as-features functionality makes use of time indices at the moment, generally time indices don't seem very relevant in the prediction algorithms, only in preprocessing, but I believe we have been and should continue to focus on algorithms, model composition and model evaluation
 * perhaps it's better to adopt Numpy arrays, and only rely on additional data container for unequal length cases
 * for open-source toolboxes, it's important to focus on easy problems to solve, implementing or extending a data container seems a lot harder than building a scikit-learn-like toolbox for ML with time series
+* potential compromise: allow multiple data containers, using common input validation function for conversion, use 3d NumPy array as standard data container where possible, use extended Pandas data frame (or other ragged array) for unequal-length cases
 
 # Proposal: Extending Pandas
 Initially, we decided to use [pandas](https://pandas.pydata.org), because it 
