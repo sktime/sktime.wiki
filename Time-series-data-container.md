@@ -62,6 +62,7 @@ For the series-as-features setting, we could use 3d NumPy arrays.
 * does not handle time indexes/timestamps
 
 ## Comments
+* currently, many bugs, a lot of debugging, and a lot of things that are unclear to users are due to the data container
 * all of our functionality assumes equal-length series at the moment, so the disadvantage isn't really a disadvantage, at least for now ...
 * none of our series-as-features functionality makes use of time indices at the moment, generally time indices don't seem very relevant in the prediction algorithms, only in preprocessing, but I believe we have been and should continue to focus on algorithms, model composition and model evaluation
 * perhaps it's better to adopt Numpy arrays, and only rely on additional data container for unequal length cases
