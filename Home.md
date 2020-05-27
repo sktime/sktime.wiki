@@ -15,3 +15,4 @@
 * [Contributing guidelines](https://github.com/alan-turing-institute/sktime/blob/master/CONTRIBUTING.md)
 * [Glossary](https://github.com/alan-turing-institute/sktime/wiki/Glossary) of terminology used in sktime
 * [Guide](https://github.com/alan-turing-institute/sktime/wiki/distribution-and-website) on how to distribute new releases
+* [Extra resources](https://github.com/alan-turing-institute/sktime/wiki/Dev-resources)
