@@ -46,6 +46,9 @@ To the best of our knowledge, there is no library that is flexible enough to mee
 
 For a list of available data containers that we have considered, please see our [wiki entry on related software](https://github.com/alan-turing-institute/sktime/wiki/Related-software#time-series-data-containers).
 
+# Proposal: Using Pandas DataFrame with column multi-index 
+* gives limited ability to slice temporal dimension, but essentially still nested
+
 # Proposal: Using 3d NumPy arrays
 For the series-as-features setting, we could use 3d NumPy arrays. 
 
