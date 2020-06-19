@@ -54,7 +54,7 @@ For the series-as-features setting, we could use 3d NumPy arrays.
 
 ## Advantages
 * Familiarity: Used throughout the scientific computing community in Python, familiar to most, and most intuitive direct extension of tabular scikit-learn setting, 
-* Efficiency: highly optimised in terms of CPU and memory usage (vectorisation, threading, etc.),
+* Efficiency: highly optimised in terms of CPU and memory usage (vectorisation, threading, etc.) mostly due to restricted computation domain (machine typed arrays rather than arbitrary objects),
 * Reliability: well maintained, thoroughly unit and field tested,
 * Usability: very powerful and intuitive interface for arrays (slicing in the temporal dimension, etc.),
 * Maintenance: no extra maintenance burden on our side,
