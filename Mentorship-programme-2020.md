@@ -32,6 +32,6 @@ In addition to the individual project work, all students are be expected to:
 ## How to apply
 
 1. Make PR on [our main repo](https://github.com/alan-turing-institute/sktime), fixing a [good-first issue](https://github.com/alan-turing-institute/sktime/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or contributing to sktime in any other way. If you've contributed to sktime previously, you can go straight to step 2. 
-2. Submit an application through our [online form]().
+2. Submit an application through our [online form](https://forms.gle/2ejpry9bMRPwkjjNA).
 
 If you have any questions or get stuck, please don't hesitate to [chat with us](https://gitter.im/sktime/community) or email us at info@sktime.org.
