@@ -28,6 +28,7 @@ In addition to the individual project work, all students are be expected to:
 * discuss proposed changes online on GitHub issues,
 * write a final blog post about your contribution.
 
+Please also read our [Code of Conduct](https://github.com/alan-turing-institute/sktime/blob/master/CODE_OF_CONDUCT.rst).
 
 ## How to apply
 
