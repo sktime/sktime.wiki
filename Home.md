@@ -1,5 +1,5 @@
 ### Mentorship programme
-* [Mentorship programme 2020](https://github.com/alan-turing-institute/sktime/wiki/Mentorship-programme-2020)
+* [Mentorship programme](https://github.com/alan-turing-institute/sktime/wiki/Mentorship-programme)
 
 ### Google Summer of Code
 * [GSoC 2020](https://github.com/alan-turing-institute/sktime/wiki/Google-Summer-of-Code-2020)
