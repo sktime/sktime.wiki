@@ -31,6 +31,7 @@ For time series data containers, see [our wiki entry](https://github.com/alan-tu
 | [khiva-python](https://github.com/shapelets/khiva-python) | A Time Series library with accelerated analytics on GPUS, it provides feature extraction and motif discovery among other functionalities.|
 | [lifelines](https://github.com/CamDavidsonPilon/lifelines) | Toolkit for survival analysis |
 | [matrixprofile-ts](https://github.com/target/matrixprofile-ts)| A Python library for detecting patterns and anomalies in massive datasets using the Matrix Profile |
+| [mcfly](https://mcfly.readthedocs.io/en/latest/)| Deep learning for time series classification with automated hyperparameter selection |
 | [Microsoft forecasting](https://github.com/microsoft/forecasting) | Collection of forecasting models and best practices, interfaces existing libraries in Python and R |
 | [Nitime](https://github.com/nipy/nitime) |  Time series analysis for neuroscience data |
 | [pomegranate](https://pomegranate.readthedocs.io/en/latest/index.html) | Probabilistic models ranging from individual probability distributions to compositional models such as Bayesian networks and hidden Markov models. |
