@@ -13,7 +13,7 @@ We explicitly encourage students from underrepresented groups in the data scienc
 ## What we offer
 * A mentorship programme for 2 - 3 months, depending on your availability;
 * We will help you find an interesting topic to work on; you can of course propose your own topic;
-* We pair you with one a more experienced contributor; You can expect to have weekly calls with your mentor, in which you receive feedback on your work, can ask questions, and discuss the next steps. 
+* We pair you with one a more experienced contributor; you can expect to have weekly calls with your mentor, in which you receive feedback on your work, can ask questions, and discuss the next steps. 
 
 We have an active community of researchers and students who work on sktime. We will onboard you and you will have time to socialise with the other contributors and students in the community. 
 
