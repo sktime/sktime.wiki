@@ -52,6 +52,7 @@ For time series data containers, see [our wiki entry](https://github.com/alan-tu
 | [sktime](https://github.com/alan-turing-institute/sktime) | A scikit-learn compatible library for learning with time series/panel data including time series classification/regression and (supervised/panel) forecasting |
 | [statsmodels](https://github.com/statsmodels/statsmodels) | Contains a submodule for classical time series models and hypothesis tests |
 | [stumpy](https://github.com/TDAmeritrade/stumpy) | Calculates matrix profile for time series subsequence all-pairs-similarity-search |
+| [tbats](https://pypi.org/project/tbats/) | Package provides BATS and TBATS time series forecasting methods |
 | [TensorFlow-Time-Series-Examples](https://github.com/hzy46/TensorFlow-Time-Series-Examples) | Time Series Prediction with tf.contrib.timeseries |
 | [tensorflow_probability.sts](https://github.com/tensorflow/probability/tree/master/tensorflow_probability/python/sts) | Bayesian Structural Time Series model in Tensorflow Probability |
 | [timechop](https://github.com/dssg/timechop) | Toolkit for temporal cross-validation, part of the Data Science for Social Good predictive analytics framework |
