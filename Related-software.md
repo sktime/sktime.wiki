@@ -17,6 +17,7 @@ For time series data containers, see [our wiki entry](https://github.com/alan-tu
 | [Arrow](https://github.com/crsmithdev/arrow) | A sensible, human-friendly approach to creating, manipulating, formatting and converting dates, times, and timestamps |
 | [cesium](https://github.com/cesium-ml/cesium) | Time series platform with feature extraction aiming for non uniformly sampled signals |
 | [catch22](https://github.com/chlubba/op_importance) | Feature selection pipeline for [hctsa](https://github.com/benfulcher/hctsa) and the so-called catch22 feature set |
+| [crystalball](https://github.com/heidelbergcement/hcrystalball)| A python library for forecasting with scikit-learn like API | 
 | [deltapy](https://github.com/firmai/deltapy) | Collection of data augmentation tools, including feature extraction from time series, wraps existing toolkits like tsfresh |
 | [darts](https://github.com/unit8co/darts) | A python library for forecasting with scikit-learn like API, wraps fbprophet and pmdarima | 
 | [dtw](https://github.com/pierre-rouanet/dtw) | Scipy-based dynamic time warping |
