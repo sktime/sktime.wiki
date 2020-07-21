@@ -19,7 +19,7 @@ For time series data containers, see [our wiki entry](https://github.com/alan-tu
 | [catch22](https://github.com/chlubba/op_importance) | Feature selection pipeline for [hctsa](https://github.com/benfulcher/hctsa) and the so-called catch22 feature set |
 | [crystalball](https://github.com/heidelbergcement/hcrystalball)| A python library for forecasting with scikit-learn like API | 
 | [deltapy](https://github.com/firmai/deltapy) | Collection of data augmentation tools, including feature extraction from time series, wraps existing toolkits like tsfresh |
-| [darts](https://github.com/unit8co/darts) | A python library for forecasting with scikit-learn like API, wraps fbprophet and pmdarima | 
+| [darts](https://github.com/unit8co/darts) | Python collection of time series forecasting tools, from preprocessing to models (uni-/multivariate, prophet, neural networks) and backtesting utilities | 
 | [dtw](https://github.com/pierre-rouanet/dtw) | Scipy-based dynamic time warping |
 | [GENDIS](https://github.com/IBCNServices/GENDIS) | Shapelet discovery by genetic algorithms | 
 | [glm-sklearn](https://github.com/jcrudy/glm-sklearn) | scikit-learn compatible wrapper around the GLM module in [statsmodels](https://github.com/statsmodels/statsmodels) |
