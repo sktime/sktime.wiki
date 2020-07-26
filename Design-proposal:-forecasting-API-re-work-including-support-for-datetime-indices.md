@@ -46,10 +46,13 @@ It should be noted that without the `mode` flag, there is ambiguity in a case wh
 Expected implemented behaviour is to forecast - or interpolate/denoise - values at the indices indicated to the estimator by `fh` and the information in `mode`.
 
 Advantages:  
-minimally invasive
+* minimally invasive
+* reasonably quick to implement
 
 Disadvantage:  
-puts implementation burden with the method implementer to support the different cases - introduces a somewhat high bar for extending sktime (contribution or custom estimators)
+* puts implementation burden with the method implementer to support the different cases - introduces a somewhat high bar for extending sktime (contribution or custom estimators)
+* may imply a major refactor of existing methods
+* no support for exogeneous variables
 
 
 ## Design 2 - luxurious
@@ -86,6 +89,8 @@ The input/output checks in that case must be extended to include `fh` and `mode`
 Advantages:  
 * very user friendly if done well
 * implementation burden is not with method owner or custom extender
+* supports exogeneous variables as well
+* should be simple to re-factor in existing methods
 
 Disadvantage:  
 this is substantially more work than design 1
