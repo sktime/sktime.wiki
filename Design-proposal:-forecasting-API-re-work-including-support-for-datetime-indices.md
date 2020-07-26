@@ -12,8 +12,8 @@ The fact that datetime indexing is `loc` based, while the current interface is `
 ## Interface design targets
 
 There are multiple problems to be solved if datetime indices are to be supported:  
-(a) How to input the horizon, and the information whether `loc` or `iloc` indexing is desired.
-(b) Which input/output machine types to support, e.g., series, data frames, etc.  
+(a) How to input the horizon, and the information whether `loc` or `iloc` indexing is desired.  
+(b) Which input/output machine types to support, e.g., series, data frames, etc.   
 (c) How, if at all, to support exogeneous variables
 
 ## Design principles
