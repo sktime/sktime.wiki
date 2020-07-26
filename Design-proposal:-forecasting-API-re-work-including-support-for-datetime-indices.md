@@ -45,6 +45,12 @@ It should be noted that without the `mode` flag, there is ambiguity in a case wh
 
 Expected implemented behaviour is to forecast - or interpolate/denoise - values at the indices indicated to the estimator by `fh` and the information in `mode`.
 
+Advantages:  
+minimally invasive
+
+Disadvantage:  
+puts implementation burden with the method implementer to support the different cases - introduces a somewhat high bar for extending sktime (contribution or custom estimators)
+
 
 ## Design 2 - luxurious
 
@@ -76,3 +82,10 @@ Exceptions is where `fh` is a `datetime` (`loc-absolute`) or `timedelta` (`loc-r
 How to implement this?  
 I suggest it relies on a clean implementation of input/output checks following this [multi-input/output type design](https://github.com/alan-turing-institute/sktime/wiki/Design-proposal%3A-multi-type-input-output).  
 The input/output checks in that case must be extended to include `fh` and `mode`.
+
+Advantages:  
+* very user friendly if done well
+* implementation burden is not with method owner or custom extender
+
+Disadvantage:  
+this is substantially more work than design 1
