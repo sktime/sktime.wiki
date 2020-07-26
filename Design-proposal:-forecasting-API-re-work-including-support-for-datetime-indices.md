@@ -74,4 +74,4 @@ Exceptions is where `fh` is a `datetime` (`loc-absolute`) or `timedelta` (`loc-r
 `ValueError`s are thrown if the type of `fh` and value of `mode` are incompatible with potential index of `y_train`.
 
 How to implement this?
-I suggest it relies on a clean implementation of input/output checks following this [multi-input/output type design](https://github.com/alan-turing-institute/sktime/wiki/Design-proposal%3A-multi-type-input-output/_edit).
+I suggest it relies on a clean implementation of input/output checks following this [multi-input/output type design](https://github.com/alan-turing-institute/sktime/wiki/Design-proposal%3A-multi-type-input-output).
