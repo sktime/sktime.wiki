@@ -15,38 +15,40 @@ For development work, see the [data-container](https://github.com/alan-turing-in
 
 # Problem statement
 ## Representing time series
-Time series observations can arise in many different settings, and time series data comes in many different forms and shapes. There is no single representation of time series data or consensus on how to best represent them. For an overview of common representations, see our [paper](https://arxiv.org/pdf/1909.07872.pdf) or this [document](https://github.com/MaxBenChrist/awesome_time_series_in_python/blob/master/standardize_time_series_formats.md) by one of the tsfresh developers. 
-
-Data containers are fundamental in any toolbox: they determine how data is represented, accessed and manipulated. There are various data containers in Python, with Pandas and NumPy being the most common ones. However, most of them have important shortcomings for the purpose of modelling and evaluating machine learning workflows with time series.
-
-For machine learning with time series, it is important to understand the different forms such data may take. The data can come in the form of a single (or univariate) time series; but in many applications, multiple time series are observed. It is crucial to distinguish the two fundamentally different ways in which this may happen:
+Time series data can arise in different settings, and time series data comes in different forms and shapes. For machine learning with time series, it is important to understand the different forms such data may take. The data can come in the form of a single (or univariate) time series; but in many applications, multiple time series are observed. It is crucial to distinguish the two fundamentally different ways in which this may happen:
 * Multivariate time series data, where two or more variables are observed over time, with variables representing different kinds of measurements within a single experimental unit;
 * Panel data, sometimes also called longitudinal data, where multiple independent instances of the same kinds of measurements. While it is implausible to assume the different univariate component time series to be i.i.d. In multivariate data, in panel data, the i.i.d. assumption with respect to the different instances is plausible. However, time series observations within a given instance are still likely to depend on previous observations. In addition, panel data may be multivariate, which corresponds to i.i.d. instances of multivariate time series. In this case, the different instances are i.i.d., but the univariate component series within an instance are not.
 
-This richness of generative scenarios is mirrored not only in a richness of learning tasks applicable to such data, but also in a richness of data representations. To name just two examples, panel data is often represented:
+This richness of generative scenarios is mirrored in a richness of data representations, and there seems to be no consensus or established standard for representing time series. For example, panel data can be represented as follows:
 
 * in the long format, with rows representing time points and columns representing the unique identifier of independent instances and variables;
 * in the wide format, with rows representing instances and columns representing time points.
 
-Note that both have important drawbacks for the machine learning workflows: 
+For an overview of common representations, see our [paper](https://arxiv.org/pdf/1909.07872.pdf) or this [document](https://github.com/MaxBenChrist/awesome_time_series_in_python/blob/master/standardize_time_series_formats.md) by one of the tsfresh developers. 
+
+Data containers (in-memory representation) are fundamental in any toolbox: they determine how data can be accessed and manipulated. There are various data containers in Python, with Pandas and NumPy being the most common ones. However, most of them have important shortcomings for the purpose of modelling and evaluating machine learning workflows with time series.
+
+Note that most available data containers have important limitations for the machine learning with time series. For example, 
 * in the long format, rows no longer represent i.i.d. instances, so that any operation over i.i.d. instances, like for example random sampling as in cross-validation, has to be blocked by instances. 
 * in the wide format, only univariate data can be represented (unless column names also encode variable names in addition to time points which introduces more complications).
 
 ## Data container requirements 
 For the purpose of specifying and applying machine learning workflows to time series data, key requirements for data containers are to handle:
-* a single time series as well as multiple i.i.d. instances of time series (panel data), 
-* univariate and multivariate time series, and
-* time heterogeneous data where time indices vary across instances and/or variables (e.g. unequal length series).
-* keep track of index of series (time series vs sequences),
-* keep track of meta-data (having a data container with meta-data allows to update the meta-data when applying data transformations, e.g. in pipelines),
-* be intuitive (e.g. following standard mathematical notation with X being feature matrix with rows representing i.i.d. instances and columns representing variables and y being the target vector to predict),
-* handle type-heterogeneous data (e.g. time series data combined with scalar data, or float, integer and string values)
+* univariate time series 
+* multivariate time series
+* panel data (multiple i.i.d. instances of time series), 
+* date/time indexing (time series vs sequences),
+* time-heterogeneous indices where time points vary across instances and/or variables (e.g. unequal length series, unequally spaced time points).
+* type-heterogeneous data (e.g. time series data combined with scalar data, float, integer and string values)
+* meta-data for variable names (having a data container with meta-data allows to update the meta-data when applying data transformations, e.g. in pipelines).
 
-To the best of our knowledge, there is no library that is flexible enough to meet all of the requirements, and there is no consensus on how to best represent time series data for this purpose. 
+Ideally, the data container should also align with common mathematical notation and be intuitive to use (e.g. following standard mathematical notation with X being feature matrix with rows representing i.i.d. instances and columns representing variables and y being the target vector to predict).
 
-For a list of available data containers that we have considered, please see our [wiki entry on related software](https://github.com/alan-turing-institute/sktime/wiki/Related-software#time-series-data-containers).
+To our knowledge, there is no library that is flexible enough to meet all of the requirements. 
 
-# Proposal: Using Pandas DataFrame with column multi-index 
+For a list of data containers we considered, please see our [wiki entry on related software](https://github.com/alan-turing-institute/sktime/wiki/Related-software#time-series-data-containers).
+
+# Proposal: Using pandas DataFrame with column multi-index 
 * gives limited ability to slice temporal dimension, but essentially still nested
 
 # Proposal: Using 3d NumPy arrays
