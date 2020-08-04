@@ -36,6 +36,7 @@ For time series data containers, see [our wiki entry](https://github.com/alan-tu
 | [mcfly](https://mcfly.readthedocs.io/en/latest/)| Deep learning for time series classification with automated hyperparameter selection |
 | [Microsoft forecasting](https://github.com/microsoft/forecasting) | Collection of forecasting models and best practices, interfaces existing libraries in Python and R |
 | [Nitime](https://github.com/nipy/nitime) |  Time series analysis for neuroscience data |
+| [NoLiTSA](https://github.com/manu-mannattil/nolitsa) | Non-linear time series analysis | 
 | [pomegranate](https://pomegranate.readthedocs.io/en/latest/index.html) | Probabilistic models ranging from individual probability distributions to compositional models such as Bayesian networks and hidden Markov models. |
 | [Pastas](https://github.com/pastas/pastas) | Time series analysis for hydrological data |
 | [prophet](https://github.com/facebook/prophet) |  Time series forecasting for time series data that has multiple seasonality with linear or non-linear growth |
