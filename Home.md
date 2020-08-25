@@ -6,7 +6,7 @@
 
 ### Documentation & tutorials
 * a full API reference and example notebooks are on our [website](https://alan-turing-institute.github.io/sktime/)
-* sktime workshops and tutorials can be found [here](https://github.com/sktime/sktime-workshops) 
+* blog posts and video tutorials can be found [here](https://github.com/alan-turing-institute/sktime/wiki/resources) 
 
 ### Related time series resources
 * [Related software](https://github.com/alan-turing-institute/sktime/wiki/related-software)
