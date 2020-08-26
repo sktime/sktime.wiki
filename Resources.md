@@ -6,5 +6,5 @@
 
 ## Tutorials
 * https://github.com/sktime/sktime-tutorial-pydata-amsterdam-2020
-* https://www.youtube.com/watch?v=_32S561Jmzg
+* https://www.youtube.com/watch?v=_32S561Jmzg  
 https://medium.com/translating-ai-into-social-and-economic-change-in/time-series-regression-with-sktime-198dc1f5694
