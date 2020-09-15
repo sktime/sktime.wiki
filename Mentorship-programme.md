@@ -1,14 +1,12 @@
-Our goal, apart from improving sktime, is to onboard new contributors and we would really like you to stay around after the sprint. Your help is extremely welcome!
+Our goal, apart from improving sktime, is to onboard new contributors and we would really like you to stay around after your first visit to our project. Your help is extremely welcome!
 
-We're starting an informal mentorship programme over 2 - 3 months to onboard you as new contributors. The goal is to help you become more familiar with sktime, machine learning with time series, and open-source software development.
+For this reason, we have launched an informal mentorship programme over 2 - 3 months to onboard new contributors. The goal is to help new and/or anxious contributors to become more familiar with sktime, machine learning, and open-source software development.
 
-We explicitly encourage students from underrepresented groups in the data science field to apply! 
+We explicitly encourage students from underrepresented groups or who have experienced discrimination in the past to apply! 
 
 ## Overview
 
-* Weekly meetings/calls with a more experienced contributor;
-* We accept new contributors on a rolling basis;
-* Typically, 1 - 2 day(s) per week for 2 - 3 months over the summer.
+* Typically, we expect mentees to work on sktime for 1 - 2 day(s) per week for 2 - 3 months.
 
 ## What we offer
 * A mentorship programme for 2 - 3 months, depending on your availability;
