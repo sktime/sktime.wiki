@@ -4,33 +4,33 @@ For this reason, we have launched an informal mentorship programme over 2 - 3 mo
 
 We explicitly encourage students from underrepresented groups or who have experienced discrimination in the past to apply! 
 
-## Overview
-
-* Typically, we expect mentees to work on sktime for 1 - 2 day(s) per week for 2 - 3 months.
-
 ## What we offer
-* A mentorship programme for 2 - 3 months, depending on your availability;
-* We will help you find an interesting topic to work on; you can of course propose your own topic;
+
+* Mentorship programme for 2 - 3 months, depending on your availability;
+* We will help you find an interesting topic to work on; or you can propose your own topic;
 * We pair you with one a more experienced contributor; you can expect to have weekly calls with your mentor, in which you receive feedback on your work, can ask questions, and discuss the next steps. 
 
-We have an active community of researchers and students who work on sktime. We will onboard you and you will have time to socialise with the other contributors and students in the community. 
+We have an active community of researchers and students who work on sktime. We will onboard you and you will have time to socialize with other contributors and mentees in the community. 
 
+You can find our mentors in our [list of contributors](https://github.com/alan-turing-institute/sktime/blob/master/CONTRIBUTORS.md) by looking for the mentorship emoji: 🧑‍🏫. 
 
 ## What we expect
 
-We expect you to choose and work on a project for a significant amount of time during 2 - 3 months. Typically, we expect students to work 1 day per week on sktime. 
+We expect you to choose and work on sktime for a significant amount of time. Typically, we expect students to work 1 - 2 days per week for 2 - 3 months. 
 
 In addition to the individual project work, all students are be expected to:
 
-* regularly peer-review fellow contributors' work (PR reviews on GitHub),
-* discuss proposed changes online on GitHub issues,
-* write a final blog post about your contribution.
+* Regularly peer-review fellow contributors' work (PR reviews on GitHub),
+* Discuss proposed changes online on GitHub issues,
+* Write a final blog post about your contribution.
 
 Please also read our [Code of Conduct](https://github.com/alan-turing-institute/sktime/blob/master/CODE_OF_CONDUCT.rst).
 
 ## How to apply
 
-1. Make PR on [our main repo](https://github.com/alan-turing-institute/sktime), fixing a [good-first issue](https://github.com/alan-turing-institute/sktime/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or contributing to sktime in any other way. If you've contributed to sktime previously, you can go straight to step 2. 
+1. Make PR on [our main repo](https://github.com/alan-turing-institute/sktime) or contribute to sktime in any other way. Check out our [contributing guide](https://github.com/alan-turing-institute/sktime/blob/master/CONTRIBUTING.md) to get started! If you've contributed to sktime previously, you can go straight to step 2. 
 2. Submit an application through our [online form](https://forms.gle/2ejpry9bMRPwkjjNA).
+
+We accept applications on a rolling basis. 
 
 If you have any questions or get stuck, please don't hesitate to [chat with us](https://gitter.im/sktime/community) or email us at info@sktime.org.
