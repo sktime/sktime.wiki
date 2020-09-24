@@ -1,2 +1,0 @@
-* [The Turing Way](https://github.com/alan-turing-institute/the-turing-way), hand book for reproducible research
-* [Producing Open Source Software](https://producingoss.com), book on setting up and managing open-source projects
