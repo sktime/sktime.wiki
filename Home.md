@@ -1,13 +1,5 @@
-### Mentorship programme
-* [Mentorship programme](https://github.com/alan-turing-institute/sktime/wiki/Mentorship-programme)
-
 ### Google Summer of Code
 * [GSoC 2020](https://github.com/alan-turing-institute/sktime/wiki/Google-Summer-of-Code-2020)
-
-### Documentation & tutorials
-* a full API reference and example notebooks are on our [website](https://alan-turing-institute.github.io/sktime/)
-* blog posts and video tutorials can be found [here](https://github.com/alan-turing-institute/sktime/wiki/resources) 
-* [Glossary](https://github.com/alan-turing-institute/sktime/wiki/Glossary) of terminology used in sktime
 
 ### Related time series resources
 * [Related software](https://github.com/alan-turing-institute/sktime/wiki/related-software)
