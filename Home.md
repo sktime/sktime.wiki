@@ -12,7 +12,3 @@
 ### Related time series resources
 * [Related software](https://github.com/alan-turing-institute/sktime/wiki/related-software)
 * [Related datasets](https://github.com/alan-turing-institute/sktime/wiki/related-datasets)
-
-### sktime developer guides
-* [How to get started](https://github.com/alan-turing-institute/sktime/wiki/How-to-get-started)
-* [Extra resources](https://github.com/alan-turing-institute/sktime/wiki/Dev-resources)
