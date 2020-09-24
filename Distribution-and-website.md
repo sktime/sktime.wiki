@@ -10,13 +10,20 @@ More info can be found here:
 * [Python guide for packaging](https://packaging.python.org/guides/)
 
 ## Release instructions
-When releasing a new sktime version, follow these steps:
-1. Update the version number in the [`__init__.py`](https://github.com/alan-turing-institute/sktime/blob/master/sktime/__init__.py) file in the root directory using [semantic versioning](https://semver.org).
-2. Update the online documentation on the website as described below. The website is deployed automatically on `master` branch using travis and Github pages.
-2. Push all changes to the protected `master` branch via a pull request, ideally following the recommended [Git workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) with a separate release branch that collects all the new changes.
-3. Create a new [release](https://help.github.com/en/articles/creating-releases) on Github using [tags](https://git-scm.com/book/en/v2/Git-Basics-Tagging) with [semantic versioning](https://semver.org).
-3. Changes on master (or new tags depending on CI configuration) will trigger new builds on the CI services which provide the wheels for different platforms, either via automatic deployment to Github releases or as downloadable build artefacts.  
-3. Collect all platform-specific wheels in local `/dist` folder and distribute the new version via [pypi](https://pypi.org/project/sktime/) following the steps [here](https://packaging.python.org/tutorials/packaging-projects/). See available wheels on pypi [here](https://pypi.org/simple/sktime/).
+You can find our releases [here](https://github.com/alan-turing-institute/sktime/releases). 
+
+To make a new release, you need write access on our master branch. 
+
+We use continuous integration services to automatically build and distribute new releases based on [tagged commits](https://git-scm.com/book/en/v2/Git-Basics-Tagging). To make the release process easier, we have an interactive script that you can follow. Simply run:
+
+```bash
+make release
+```
+
+This calls [maint_tools/make_release.py](https://github.com/alan-turing-institute/sktime/blob/master/maint_tools/make_release.py) and will guide you through the release process. 
+
+* Create a new [release](https://help.github.com/en/articles/creating-releases) on Github using [tags](https://git-scm.com/book/en/v2/Git-Basics-Tagging) with [semantic versioning](https://semver.org).
+* Pushing a new tag will trigger a new build on the CI services which provide the wheels for different platforms and automatically upload them to PyPI. 
 
 ## Website
 Instructions for updating the website:
