@@ -7,6 +7,7 @@
 ### Documentation & tutorials
 * a full API reference and example notebooks are on our [website](https://alan-turing-institute.github.io/sktime/)
 * blog posts and video tutorials can be found [here](https://github.com/alan-turing-institute/sktime/wiki/resources) 
+* [Glossary](https://github.com/alan-turing-institute/sktime/wiki/Glossary) of terminology used in sktime
 
 ### Related time series resources
 * [Related software](https://github.com/alan-turing-institute/sktime/wiki/related-software)
@@ -14,8 +15,4 @@
 
 ### sktime developer guides
 * [How to get started](https://github.com/alan-turing-institute/sktime/wiki/How-to-get-started)
-* [Code of Conduct](https://github.com/alan-turing-institute/sktime/blob/master/CODE_OF_CONDUCT.md)
-* [Contributing guidelines](https://github.com/alan-turing-institute/sktime/blob/master/CONTRIBUTING.md)
-* [Glossary](https://github.com/alan-turing-institute/sktime/wiki/Glossary) of terminology used in sktime
-* [Guide](https://github.com/alan-turing-institute/sktime/wiki/distribution-and-website) on how to distribute new releases
 * [Extra resources](https://github.com/alan-turing-institute/sktime/wiki/Dev-resources)
