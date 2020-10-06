@@ -1,3 +1,8 @@
+
+NOTE: THIS DOCUMENT IS OUTDATED, FOR THE UP-TO-DATE VERSION GO TO: https://github.com/sktime/enhancement-proposals/blob/master/steps/02_data_container/step.md
+
+---
+
 Contributors: @fkiraly, @matteogales, @mloning, @big-o, @prockenschaub
 
 For preliminary discussions, see issue [#15](https://github.com/alan-turing-institute/sktime/issues/15).
