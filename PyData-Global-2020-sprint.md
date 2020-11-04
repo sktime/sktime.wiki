@@ -1,4 +1,4 @@
-Friday, 13th of November 2020, 5 - 8:50pm GMT
+Friday, 13th of November 2020, 5-9pm GMT
 
 ## How to get started 
 Welcome to sktime's sprint at the PyData Global 2020 - we're actively looking for new contributors and your help is extremely welcome!
