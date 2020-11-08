@@ -1,7 +1,7 @@
 Friday, 13th of November 2020, 5-9pm GMT
 
 ## How to get started 
-Welcome to sktime's sprint at the PyData Global 2020 - we're actively looking for new contributors and your help is extremely welcome!
+Welcome to sktime's sprint at the [PyData Global](https://global.pydata.org) 2020 - we're actively looking for new contributors and your help is extremely welcome!
 
 To get started, read our [contributing guidelines](https://github.com/alan-turing-institute/sktime/blob/master/CONTRIBUTING.rst). Make sure to take a look at our [Code of Conduct](https://github.com/alan-turing-institute/sktime/blob/master/CODE_OF_CONDUCT.rst) too. 
 
