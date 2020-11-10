@@ -1,6 +1,6 @@
 Friday, 13th of November 2020, 5-9pm GMT
 
-Connect with us on [Twitter](https://twitter.com/sktime_toolbox), [Gitter](https://gitter.im/sktime/community), or [Discord](https://discord.gg/gqSab2K). 
+Connect with us on [Twitter](https://twitter.com/sktime_toolbox), [Gitter](https://gitter.im/sktime/community) or [Discord](https://discord.gg/gqSab2K). 
 
 ## How to get started 
 Welcome to sktime's sprint at the [PyData Global](https://global.pydata.org) 2020 - we're actively looking for new contributors and your help is extremely welcome!
