@@ -12,8 +12,9 @@ If you get stuck or have a question, please comment on the relevant issue, or ch
 ## What to work on
 We here suggest a few topics to work on, but please don't hesitate to propose your own topic!
 
-* We have labelled beginner-friendly issues with the [good-first issue](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue) tag, feel free to pick up any of those. 
-* We've also added the [pydata-sprint]() label to some other issue which we think may be good projects to work on during the sprint. 
+We have labelled beginner-friendly issues with the [good-first issue](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue) tag, feel free to pick up any of those. 
+
+We also list a few more projects to work on during the sprint below:
 
 ### Beginner-friendly
 * 🔬 User testing: play around with the [tutorial notebooks](https://github.com/alan-turing-institute/sktime/tree/master/examples), try to understand the code, and give us feedback! For example, which time series classifier achieves the best performance on the arrow head problem? Which forecaster achieves the best performance on the airline data set?
