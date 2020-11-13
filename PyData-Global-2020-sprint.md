@@ -16,7 +16,7 @@ We have labelled beginner-friendly issues with the [good-first issue](https://gi
 
 We also list a few more projects to work on during the sprint below:
 
-### Beginner-friendly
+### Beginner
 * 🔬 User testing: play around with the [tutorial notebooks](https://github.com/alan-turing-institute/sktime/tree/master/examples), try to understand the code, and give us feedback! For example, which time series classifier achieves the best performance on the arrow head problem? Which forecaster achieves the best performance on the airline data set?
 * 📚 Improve our [online documentation](https://alan-turing-institute.github.io/sktime/api_reference.html) - many classes and methods have missing doc strings!
 * 📖 Improve our [example notebooks](https://github.com/alan-turing-institute/sktime/tree/master/examples) - make them more engaging and instructive.
