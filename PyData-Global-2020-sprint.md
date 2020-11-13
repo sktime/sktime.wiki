@@ -22,14 +22,14 @@ We also list a few more projects to work on during the sprint below:
 * 📖 Improve our [example notebooks](https://github.com/alan-turing-institute/sktime/tree/master/examples) - make them more engaging and instructive.
 
 ### Intermediate 
-* ⚙️ Take a look at our [good-first issues](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue) and pick one that interests you. 
-* 🚧 Improve our dev ops, see [#196](https://github.com/alan-turing-institute/sktime/issues/196)! (dev ops skills)
+* ⚙️ Take a look at our [good-first issues](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue) and pick one that interests you!
+* 🚧 Improve our dev ops, see [#196](https://github.com/alan-turing-institute/sktime/issues/196) (dev ops skills)
 * 💻 Enhance our [website](https://alan-turing-institute.github.io/sktime) (web development skills)
 * 💻 Refactor [time series classifiers](https://github.com/alan-turing-institute/sktime/tree/master/sktime/classification) into [regressors](https://github.com/alan-turing-institute/sktime/tree/master/sktime/regression), see [#212](https://github.com/alan-turing-institute/sktime/issues/212)
 
 ### Advanced
 * 🧰 Create interfaces to other toolboxes like [gluon-ts](https://github.com/awslabs/gluon-ts) or [fbprophet](https://github.com/facebook/prophet)
-* 🎨 Pick a topic from our [development roadmap](https://github.com/alan-turing-institute/sktime/issues/228) and propose an API design - for examples, see previous [enhancement proposals](https://github.com/sktime/enhancement-proposals/tree/master/steps).
+* 🎨 Pick a topic from our [development roadmap](https://github.com/alan-turing-institute/sktime/issues/228) and propose an API design - for examples, see previous [enhancement proposals](https://github.com/sktime/enhancement-proposals/tree/master/steps)
 
 ## How to find out more
 If you haven't done so already, watch our [online tutorial at PyData Amsterdam](https://github.com/sktime/sktime-tutorial-pydata-amsterdam-2020) to become familiar with sktime. Alternatively, work through our [tutorial notebooks](https://github.com/alan-turing-institute/sktime/tree/master/examples). 
