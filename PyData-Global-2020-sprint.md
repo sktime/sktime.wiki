@@ -7,7 +7,7 @@ Welcome to sktime's sprint at the [PyData Global](https://global.pydata.org) 202
 
 To get started, read our [contributing guidelines](https://github.com/alan-turing-institute/sktime/blob/master/CONTRIBUTING.rst). Make sure to take a look at our [Code of Conduct](https://github.com/alan-turing-institute/sktime/blob/master/CODE_OF_CONDUCT.rst) too. 
 
-If you get stuck or have a question, please comment on the relevant issue, or chat with us on [Gitter](https://gitter.im/sktime/community) or our [discord server](https://discord.gg/gqSab2K). 
+If you get stuck or have a question, please comment on the relevant issue, or chat with us on [Gitter](https://gitter.im/sktime/community) or our [discord server](https://discord.gg/gqSab2K).
 
 ## What to work on
 We here suggest a few topics to work on, but please don't hesitate to propose your own topic!
