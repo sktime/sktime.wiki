@@ -25,7 +25,7 @@ We also list a few more projects to work on during the sprint below:
 * ⚙️ Take a look at our [good-first issues](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue) and pick one that interests you. 
 * 🚧 Improve our dev ops, see [#196](https://github.com/alan-turing-institute/sktime/issues/196)! (dev ops skills)
 * 💻 Enhance our [website](https://alan-turing-institute.github.io/sktime) (web development skills)
-* 💻 Refactor [time series classifiers](https://github.com/alan-turing-institute/sktime/tree/master/sktime/classification) into [regressors](https://github.com/alan-turing-institute/sktime/tree/master/sktime/regression)
+* 💻 Refactor [time series classifiers](https://github.com/alan-turing-institute/sktime/tree/master/sktime/classification) into [regressors](https://github.com/alan-turing-institute/sktime/tree/master/sktime/regression), see [#212](https://github.com/alan-turing-institute/sktime/issues/212)
 
 ### Advanced
 * 🧰 Create interfaces to other toolboxes like [gluon-ts](https://github.com/awslabs/gluon-ts) or [fbprophet](https://github.com/facebook/prophet)
