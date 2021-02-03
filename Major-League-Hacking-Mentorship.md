@@ -1,4 +1,5 @@
-Welcome to our landing page for students in the [MLH](https://fellowship.mlh.io) mentoring program. We hope you become part of our diverse community and join our efforts to advance time series analysis capabilities!
+## Welcome
+Welcome to our landing page for students in the [MLH](https://fellowship.mlh.io) mentoring program! We hope you become part of our diverse community and join our efforts to advance time series analysis capabilities!
 
 ## Why sktime?
 Time series data is ubiquitous in many applications. Examples include sensor readings from industrial processes, spectroscopy wave length data from chemical samples, or bed-side monitor medical data from patients. Developing advanced time series analysis capabilities for researchers and practitioners is one of the major challenges of contemporary machine learning. 
