@@ -1,3 +1,5 @@
+### Major League Hacking
+* [Major League Hacking guide](https://github.com/alan-turing-institute/sktime/wiki/Major-League-Hacking)
 
 ### PyData Global 2020
 * [Sprint info](https://github.com/alan-turing-institute/sktime/wiki/PyData-Global-2020-sprint)
