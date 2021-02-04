@@ -34,6 +34,8 @@ A forecaster has the following scitype-defining methods:
 * `predict` - forecasting or prediction. This method requires the forecaster to be in fitted state. This method queries and outputs predictions $\widehat{y}(t'_i)$ for some $y(t'_i)$. The query is passed to the method as the (finite length) sequence $t'_1,\dots, t'_N$ for which predictions are queried; the method returns the predictions $\widehat{y}(t'_i)$. In addition, some or all $x'(t'_i)$ may be passed here. The state is not changed. It is not necessarily assumed that $t'_i > \tau$ for all $i$, i.e., some predictions might be "hindcasts" instead of foreasts in the strict sense.
 * `update` - updating the forecaster with new data, "ingesting additional data", while time progresses. This method requires the forecaster to be in fitted state. This method is called at some time $T>\tau$, and sets the state $\tau$ to the new current time $T$. It gives the forecaster access to some additional $t_i$, and some or all $x'(t_i)$; it also gives access to some $y(t_i), x(t_i)$ where $t_i\le T$. The method updates the model representation. The state is not changed. Intuitively, invoking `update` models the process of updating model representation as time progresses, ingesting additional data. 
 
+The concrete implementation of the three methods `fit`, `predict`, `update` combined defines a specific forecaster; behaviour is possibly parametric, dependent on the same parameters as the forecaster.
+
 Note: it is expressly not assumed nor excluded that ingesting data in multiple chunks through `fit` and multiple uses of `update` results in the same model representation as ingesting the same data as a singel chunk, through a single application of `fit`.
 
 ### Restrictions of implemented interface
