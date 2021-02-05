@@ -51,11 +51,89 @@ In comparison to the fulll conceptual model, a number of restrictions apply to t
 This section describes the interface contract that any estimator following the forecaster scitype are expected to fulfil.
 
 
-### Core interface 
+### Core interface
+
+Forecasters are represented as classes.
+
+State variables are represented as follows:
+* `_is_fitted` : `Boolean`; whether the model is in fitted state (`True`) or unfitted (`False`).
+* model representation is through any number of private variables. Variables corresponding to model state representation should start with underscore.
+* `cutoff` : `int` or `numpy.datetime64`; cut-off, models $\tau$
+
+The core interface of forecasters consists of the following methods:
+
+```python
+__init__(self, ...)
+```
+Behaviour: construction and initialization of estimator. Used for specification.
+
+Requirements:
+* hyper-parameters should be named arguments, and should be written to variables with identical name in `self`.
+* components should be `sklearn` estimators.
+* `__init__` should set the flag `_is_fitted` to `False`.
+
+
+```python
+fit(self, y, X=None, fh=None)
+```
+
+Parameters:
+* `y` : `pd.Series`; this models the $y(t_i)$ and $t_i$ to which access is given in `fit`. The $y(t_i)$ are the entries of `y`, and $t_i$ are `y.index`.
+* `X` : `pd.DataFrame`; this models $x(t_i)$ and $x'(t_i)$ to which access is given in `fit`. The $x(t_i)$ and $x'(t_i)$ are the entries of `X`, with different components being the different variables of `X`. The $t_i$ are `X.index`.
+* `fh` : `int`, `list`, `np.array`, or `ForecastingHorizon` object; for some forecasters, the information on the query on predict already needs to be passed on `fit` - this should be the same object, see below in `predict`.
+
+Behaviour:
+* fits a model and writes representation to any number of private variables representing the model to `self`. 
+* sets the cut-off to the largest of the $t_i$ passed in `y`, i.e., the largest element of `y.index`
+* sets `_is_fitted` to `True`
+* should have no side effects on arguments
+
+Returns: `self`
+
+```python
+predict(self, fh=None, X=None):
+```
+* `fh` : `int`, `list`, `np.array`, or `ForecastingHorizon` object; encodes the query to `predict` in the form of time indices $t_i$ at which to produce the predictions $\widehat{y}(t_i)$, as predictions for unknown $y(t_i)$.
+* `X` : `pd.DataFrame`; this models $x'(t_i)$ to which access is given in `predict`. The $x'(t_i)$ are the entries of `X`, with different components being the different variables of `X`. The $t_i$ are `X.index`. For easy implementation, it can be assumed that $x'(t_i)$ with $t_i>\tau$ are seen/passed only in `predict`.
+
+Behaviour:
+* accesses model representation and produces predictions
+* should have no side effects on arguments
+* should not change state variables
+
+Returns: 
+* `y_pred` : `pd.Series`: this models the predictions $\widehat{y}(t_i)$ and $t_i$ for the $t_i$ encoded in `fh`. The $\widehat{y}(t_i)$ are the entries of `y_pred`, and $t_i$ are `y_pred.index`.
+
+
+```python
+update(self, y, X=None, update_params=True):
+```
+* `y` : `pd.Series`; this models the $y(t_i)$ and $t_i$ to which access is given in `update`. The $y(t_i)$ are the entries of `y`, and $t_i$ are `y.index`.
+* `X` : `pd.DataFrame`; this models $x(t_i)$ and $x'(t_i)$ to which access is given in `update`. The $x(t_i)$ and $x'(t_i)$ are the entries of `X`, with different components being the different variables of `X`. The $t_i$ are `X.index`.
+* `update_params` : `Boolean`; this is a switch for the behaviour of `update`. If `True`, models default behaviour. If `False`, overrides the behaviour to prevent updating of model parameters.
+
+Behaviour if `update_params=True`:
+* retrieves then updates model representation, writes updates representation to any number of private variables representing the model to `self`. 
+* sets the cut-off to the largest of the $t_i$ passed in `y`, i.e., the largest element of `y.index`
+* should have no side effects on arguments
+
+Behaviour if `update_params=False`:
+* sets the cut-off to the largest of the $t_i$ passed in `y`, i.e., the largest element of `y.index`
+* should have no side effects on arguments
+* may change model representation (e.g., through storing `y` and `X` internally), but should not have an effect on subsequent calls of `predict` untnil `update` is called with argument `update_params=True` 
+
+Returns: `self`
+
 
 ### Inheritance requirements and class template
 
-### Mandatory methods to implement
+
+### Mandatory methods to implement and requirements
+
+talk about type checks here
+
+
+### Optional arguments to mandatory methods and optional behaviour
 
 
 ### Optional methods to implement
