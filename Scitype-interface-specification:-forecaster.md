@@ -124,13 +124,27 @@ Behaviour if `update_params=False`:
 
 Returns: `self`
 
+```python
+get_params, set_params
+```
+This should implement parameter access and follow the `sklearn` specifications verbatim.
+
+todo: add `update_predict`, `score`, `get_fitted_params`
 
 ### Inheritance requirements and class template
 
+Forecasters should inherit from:
+* `sklearn`'s `BaseEstimator` which provides hyper-parameter interface and estimator composition functionality
+* `sktime`'s `BaseForecaster` which provides scitype specific template functionality
 
 ### Mandatory methods to implement and requirements
 
 talk about type checks here
+
+
+
+### Default behaviour of non-mandatory core methods
+
 
 
 ### Optional arguments to mandatory methods and optional behaviour
