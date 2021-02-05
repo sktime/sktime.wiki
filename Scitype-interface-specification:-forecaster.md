@@ -149,6 +149,11 @@ talk about type checks here
 
 ### Optional arguments to mandatory methods and optional behaviour
 
+todo: `return_pred_int` and `alpha` for `predict`
+
 
 ### Optional methods to implement
 
+`update`
+`update_predict`
+`update_predict_single`
