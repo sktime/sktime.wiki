@@ -120,7 +120,7 @@ Behaviour if `update_params=True`:
 Behaviour if `update_params=False`:
 * sets the cut-off to the largest of the $t_i$ passed in `y`, i.e., the largest element of `y.index`
 * should have no side effects on arguments
-* may change model representation (e.g., through storing `y` and `X` internally), but should not have an effect on subsequent calls of `predict` untnil `update` is called with argument `update_params=True` 
+* may change model representation (e.g., through storing `y` and `X` internally), but should not have an effect on subsequent calls of `predict` until `update` is called with argument `update_params=True` 
 
 Returns: `self`
 
