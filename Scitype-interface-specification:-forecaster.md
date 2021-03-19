@@ -11,7 +11,7 @@ This section contains a copy-pasteable checklist for quick extension reference. 
 - [ ] the estimator must implement `update(self, y, X=None, update_params=True)`. This is model update with additional data after `fit` has been called. Arguments are `y : pd.Series` additional time series observations; `X : pd.DataFrame` exogeneous time series; `update_params : Boolean` controls whether model parameters are updated, or only data is ingested.
 - [ ] `fit` and `update` must set the attribute `cutoff` : `int` or `numpy.datetime64` to most recent time stamp in `y`
 - [ ] the estimator must implement `predict(self, fh=None, X=None)`. This is prediction after `fit` has been called. Arguments are `X : pd.DataFrame` exogeneous time series; mandatory: `fh` : `int`, `list`, `np.array`, or `ForecastingHorizon` object - forecasting horizon. Returns a forecast `pd.Series` at time indices `fh`.
-- [ ] consider using `_SktimeForecaster` and `_OptionalForecastingHorizonMixin` for extension
+- [ ] consider using `_SktimeForecaster` and `_OptionalForecastingHorizonMixin` for extension. `_SktimeForecaster` inherits from `BaseEstimator` and `BaseForecaster`, so inheriting from `_SktimeForecaster` can replace inheriting from the two latter classes.
 - [ ] mandatory input checks using `check_y_X`, `check_X`, `check_y`, `check_fh` should be performed in `fit`, `predict`, and `update` (where applicable)
 
 Optional functionality:
