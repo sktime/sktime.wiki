@@ -3,7 +3,8 @@
 
 ## Quick extension reference
 
-This section contains a copy-pasteable checklist for quick extension reference. Refer to the full design and extension guidelines below.
+This section contains a copy-pasteable checklist for quick extension reference. 
+Please refer to the full design and extension guidelines below.
 
 - [ ] the estimator should inherit form both `sklearn`'s `BaseEstimator` and `sktime`'s `BaseForecaster`.
 - [ ] the estimator must implement `fit(self, y, X=None, fh=None)`. This is first time model fitting. Arguments are `y : pd.Series` initial time series observations; `X : pd.DataFrame` exogeneous time series; optional: `fh` : `int`, `list`, `np.array`, or `ForecastingHorizon` object - forecasting horizon.
