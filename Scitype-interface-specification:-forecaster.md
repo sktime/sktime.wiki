@@ -3,7 +3,8 @@
 
 ## Quick extension reference
 
-This section contains a copy-pasteable checklist for quick extension reference. 
+This section contains a copy-pasteable checklist for quick extension reference.
+
 Please refer to the full design and extension guidelines below.
 
 - [ ] the estimator should inherit form both `sklearn`'s `BaseEstimator` and `sktime`'s `BaseForecaster`.
