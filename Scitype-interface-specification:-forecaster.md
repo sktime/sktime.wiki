@@ -6,7 +6,8 @@
 This section contains a copy-pasteable checklist for quick extension reference. Refer to the full design and extension guidelines below.
 
 - [ ] the estimator should inherit form both `sklearn`'s `BaseEstimator` and `sktime`'s `BaseForecaster`.
-- [ ] the estimator must implement `fit(self, y, X=None, fh=None)`. This is first time model fitting. Arguments are `y : pd.Series` initial time series observations; `X : pd.DataFrame` exogeneous time series; optional: `fh` : `int`, `list`, `np.array`, or `ForecastingHorizon` object - forecasting horizon. At least one model attribute ending in underscore `_` must be created by `fit`.
+- [ ] the estimator must implement `fit(self, y, X=None, fh=None)`. This is first time model fitting. Arguments are `y : pd.Series` initial time series observations; `X : pd.DataFrame` exogeneous time series; optional: `fh` : `int`, `list`, `np.array`, or `ForecastingHorizon` object - forecasting horizon.
+- [ ] `fit` must set the `_is_fitted` attribute to `True`.
 - [ ] the estimator must implement `update(self, y, X=None, update_params=True)`. This is model update with additional data after `fit` has been called. Arguments are `y : pd.Series` additional time series observations; `X : pd.DataFrame` exogeneous time series; `update_params : Boolean` controls whether model parameters are updated, or only data is ingested.
 - [ ] `fit` and `update` must set the attribute `cutoff` : `int` or `numpy.datetime64` to most recent time stamp in `y`
 - [ ] the estimator must implement `predict(self, fh=None, X=None)`. This is prediction after `fit` has been called. Arguments are `X : pd.DataFrame` exogeneous time series; mandatory: `fh` : `int`, `list`, `np.array`, or `ForecastingHorizon` object - forecasting horizon. Returns a forecast `pd.Series` at time indices `fh`.
