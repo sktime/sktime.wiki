@@ -7,13 +7,13 @@ This section contains a copy-pasteable checklist for quick extension reference.
 
 Please refer to the full design and extension guidelines below.
 
-- [ ] the estimator should inherit form both `sklearn`'s `BaseEstimator` and `sktime`'s `BaseForecaster`.
+- [ ] the estimator should inherit from `sktime`'s `BaseForecaster`. The `BaseForecaster` class inherits from `sklearn`'s `BaseEstimator` class, so satisfies the template inheritance requirements.
 - [ ] the estimator must implement `fit(self, y, X=None, fh=None)`. This is first time model fitting. Arguments are `y : pd.Series` initial time series observations; `X : pd.DataFrame` exogeneous time series; optional: `fh` : `int`, `list`, `np.array`, or `ForecastingHorizon` object - forecasting horizon.
 - [ ] `fit` must set the `_is_fitted` attribute to `True`.
-- [ ] the estimator must implement `update(self, y, X=None, update_params=True)`. This is model update with additional data after `fit` has been called. Arguments are `y : pd.Series` additional time series observations; `X : pd.DataFrame` exogeneous time series; `update_params : Boolean` controls whether model parameters are updated, or only data is ingested.
-- [ ] `fit` and `update` must set the attribute `cutoff` : `int` or `numpy.datetime64` to most recent time stamp in `y`
+- [ ] optionlly, the estimator overrides `update(self, y, X=None, update_params=True)`. This is model update with additional data after `fit` has been called. Arguments are `y : pd.Series` additional time series observations; `X : pd.DataFrame` exogeneous time series; `update_params : Boolean` controls whether model parameters are updated, or only data is ingested. If not overridden, `update` uses default logic from `BaseForecaster` which calls `fit`.
+- [ ] `fit` and `update` must set the attribute `cutoff` : `int` or `numpy.datetime64` to most recent time stamp in `y`. If `update` is inherited, this is automatically done; `fit` needs to implement this explicitly.
 - [ ] the estimator must implement `predict(self, fh=None, X=None)`. This is prediction after `fit` has been called. Arguments are `X : pd.DataFrame` exogeneous time series; mandatory: `fh` : `int`, `list`, `np.array`, or `ForecastingHorizon` object - forecasting horizon. Returns a forecast `pd.Series` at time indices `fh`.
-- [ ] consider using `_SktimeForecaster` and `_OptionalForecastingHorizonMixin` for extension. `_SktimeForecaster` inherits from `BaseEstimator` and `BaseForecaster`, so inheriting from `_SktimeForecaster` can replace inheriting from the two latter classes.
+- [ ] consider using `_SktimeForecaster` and `_OptionalForecastingHorizonMixin` for extension. `_SktimeForecaster` provides additional templating functionality; it also inherits from `BaseEstimator` and `BaseForecaster`, so inheriting from `_SktimeForecaster` can replace inheriting from the two latter classes.
 - [ ] mandatory input checks using `check_y_X`, `check_X`, `check_y`, `check_fh` should be performed in `fit`, `predict`, and `update` (where applicable)
 
 Optional functionality:
