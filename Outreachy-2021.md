@@ -49,7 +49,7 @@ During the interview, you will be expected to give a 10-minute presentation on a
 The interview can have the following three outcomes:
 * Acceptance to the sktime Outreachy programme 2021. This means unconditional acceptance to the Outreachy program with sktime. If you applied to, and were selected by multiple Outreachy projects, you have to pick at most one.
 * Shortlisting and conditional acceptance to the sktime Outreachy programme 2021. This means the internship slots have been offered to different candidates, but you are a runner-up or on the waiting list. A slot will be offered to you in case a sufficient number of offers is rejected, e.g., applicants being accepted for sktime and another project and selecting the other project.
-* A rejection for sktime Outreachy 2021. This means you are not put forward to any of the sktime Outreachy slots - but we would still very much welcome collaboration and contribution, outside of GSoC 2021, if you are interested.
+* A rejection for sktime Outreachy 2021. This means you are not put forward to any of the sktime Outreachy slots - but we would still very much welcome collaboration and contribution, outside of Outreachy 2021, if you are interested.
 
 The selection outcome will be communicated to you on May 17, when 2021 interns are publicly announced on the [Outreachy website](https://www.outreachy.org/alums/).
 
