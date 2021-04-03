@@ -64,7 +64,7 @@ We're actively looking for contributors and your help is extremely welcome. Ther
 
 then an internship with sktime is for you! You'll spend the summer working with our enthusiastic and open-minded team of developers who are creating one of the first comprehensive time series ML toolboxes out there.
 
-We are also looking to increase diversity of the sktime community, thus we especially welcome Outreachy interns who are passionate about D&I in tech, in particular those with the potential to become communtiy champions of the cause.
+We are also looking to increase diversity of the sktime community, thus we especially welcome Outreachy interns who are passionate about diversity and inclusion in data science, in particular those with the potential to become community champions of the cause in sktime.
 
 ## Projects
 Projects are listed on the Outreachy project page (https://www.outreachy.org/communities/cfp/sktime/), but we welcome your own ideas and interests on what to work on.
