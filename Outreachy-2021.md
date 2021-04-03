@@ -1,4 +1,4 @@
-# sktime Outreachy scholarships 2021
+# Welcome to Outreachy internships at sktime 2021!
 
 sktime is participating in the 2021 Outreachy internship programme (https://www.outreachy.org). Join the sktime team for a summer full of coding, learning and fun. Be part of our diverse community and join our efforts to advance machine learning and time series analysis capabilities!
 
