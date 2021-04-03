@@ -2,7 +2,7 @@
 
 sktime is participating in the 2021 Outreachy internship programme (https://www.outreachy.org). Join the sktime team for a summer full of coding, learning and fun. Be part of our diverse community and join our efforts to advance machine learning and time series analysis capabilities!
 
-Outreachy is a scholarship programme explicitly providing opportunities to communities underrepresented in the technology sector
+Outreachy is an internship programme explicitly providing opportunities to communities underrepresented in the technology sector.
 
 If you have questions, please feel free to reach out to us on Gitter (https://gitter.im/sktime/community) or GitHub (https://github.com/alan-turing-institute/sktime/discussions). 
 
@@ -12,12 +12,12 @@ Time series data is ubiquitous in many applications. Examples include sensor rea
 sktime is a new Python toolbox for machine learning with time series and, to the best of our knowledge, the first unified toolbox for time series. Our ambition is to provide for time series what scikit-learn provides for tabular data. This involves extending scikit-learn to the different time series learning tasks, such as time series classification, clustering, forecasting and anomaly detection. To find out more, check out our [paper](http://learningsys.org/neurips19/assets/papers/sktime_ml_systems_neurips2019.pdf) published at the [Workshop on Systems for ML at NeurIPS 2019](http://learningsys.org/neurips19/). 
 
 ## How to apply to sktime at Outreachy 2021?
-1. Submit an initial application to Outreachy by Feb 22, according to the [Outreachy application process](https://www.outreachy.org/apply/). In case of success, this will allow you to apply for specific projects.
+1. Submit an initial application to Outreachy by Feb 22, according to the Outreachy application process (https://www.outreachy.org/apply/). In case of success, this will allow you to apply for specific projects like sktime.
 2. Choose sktime as one of your target projects, and solve an entrance task by making a pull request (PR) to sktime. 
 This means opening a sensible PR, but your PR does not need to be merged yet. 
-Find out more about how to contribute in our guide (https://www.sktime.org/en/latest/contributing.html). You will also need to record your contributions(s) via the [Outreachy projects page](https://www.outreachy.org/apply/project-selection/).
+Find out more about how to contribute in our guide (https://www.sktime.org/en/latest/contributing.html). You will also need to record your contributions(s) via the Outreachy projects page (https://www.outreachy.org/apply/project-selection/).
 
-The application deadline for completing all steps above is April 30, 4pm UTC.. 
+The application deadline for completing all steps above is April 30, 4pm UTC. 
 
 If you get stuck or have questions, please feel free to reach out to us on Gitter (https://gitter.im/sktime/community) or GitHub (https://github.com/alan-turing-institute/sktime/discussions). 
 
@@ -32,14 +32,14 @@ In addition to the individual project work, all interns will be required (and ha
 
 ## What you can expect to get out of your participation
 
-The stipend will allow you to aquire cutting edge skills and participate in intensive mentoring sessions, in highly sought-after areas of data science (time series, toolboxes, healthcare & industry applications). 
+The internship will allow you to acquire cutting-edge skills and participate in intensive mentoring sessions, in highly sought-after areas of data science (time series, toolboxes, healthcare & industry applications). 
 
-Ultimately, one of our key goals is to onboard new *long-term* developers who are willing to step up and become next generation leaders in open source toolbox development.
+Ultimately, one of our key goals is to onboard new *long-term* developers who are willing to step up and become next generation leaders in open-source toolbox development.
 
 ## Candidate selection process
-A pre-selection will be carried out for applications submitted by May 1 based on the submitted application form and linked material. You will receive notification of the pre-selection outcome no later than May 2.
+A pre-selection will be carried out for applications submitted by May 1 based on the submitted application and linked material. You will receive notification of the pre-selection outcome no later than May 2.
 
-The outcome of the pre-selection can be either progression to the next stage, or a rejection. In the latter case, we would still very much welcome collaboration and contribution outside Outreachy. For example, you may be eligible for (unpaid) mentoring.
+The outcome of the pre-selection can be either progression to the next stage or a rejection. In the latter case, we would still very much welcome collaboration and contribution outside Outreachy. For example, you may be eligible for (unpaid) mentoring as part of sktime's own mentorship programme (https://www.sktime.org/en/latest/mentoring.html).
 
 If successful in the pre-selection, we will invite you to a structured interview (ca. 60 minutes length) with core community members of sktime, in the weeks of May 3.
 Preferred dates are May 6 and 7. Please keep these dates free if possible.
@@ -47,11 +47,11 @@ Preferred dates are May 6 and 7. Please keep these dates free if possible.
 During the interview, you will be expected to give a 10-minute presentation on a piece of Python code that you wrote. The interview will also focus on your motivation to join sktime, prior work experience, suitability for the specified project, and general technical background in data science and Python software development. 
 
 The interview can have the following three outcomes:
-* Acceptance to the sktime Outreachy programme 2021. This means unconditional acceptance to the Outreachy program with sktime. If you applied to, and were selected by multiple Outreachy projects, you have to pick at most one.
+* Acceptance to the sktime Outreachy programme 2021. This means unconditional acceptance to the Outreachy program with sktime. If you applied to, and were selected by multiple Outreachy projects, you have to pick one.
 * Shortlisting and conditional acceptance to the sktime Outreachy programme 2021. This means the internship slots have been offered to different candidates, but you are a runner-up or on the waiting list. A slot will be offered to you in case a sufficient number of offers is rejected, e.g., applicants being accepted for sktime and another project and selecting the other project.
 * A rejection for sktime Outreachy 2021. This means you are not put forward to any of the sktime Outreachy slots - but we would still very much welcome collaboration and contribution, outside of Outreachy 2021, if you are interested.
 
-The selection outcome will be communicated to you on May 17, when 2021 interns are publicly announced on the [Outreachy website](https://www.outreachy.org/alums/).
+The selection outcome will be communicated to you on May 17, when the 2021 interns are publicly announced on the [Outreachy website](https://www.outreachy.org/alums/).
 
 ## What we are looking for
 
@@ -67,26 +67,7 @@ then an internship with sktime is for you! You'll spend the summer working with 
 We are also looking to increase diversity of the sktime community, thus we especially welcome Outreachy interns who are passionate about D&I in tech, in particular those with the potential to become communtiy champions of the cause.
 
 ## Projects
-Please find below a list topics to help you get started. But please don't hesitate to propose your own topic to work on. Please check out our [development roadmap](https://github.com/alan-turing-institute/sktime/issues/228) and [good first issues](https://github.com/alan-turing-institute/sktime/labels/good%20first%20issue) to get an idea of the topics we're working on. 
-
-### Software engineering projects 
-| Title | Mentors | Short Description  | Difficulty | What you need to know |
-|---|---|---|---|---|
-| **Time series regression** |  @mloning | Refactoring classifiers into regressor | beginner | Regression with scikit-learn |
-| **Time series clustering** | @TonyBagnall | Implementing time series clustering algorithm using time series distances | beginner | Clustering with scikit-learn |
-| **Forecasting** | @mloning  | Implementing algorithms for model selection, composition and reduction | medium |
-| **Develop a framework** | @fkiraly | Annotation tasks, multi-sample forecasting tasks, event modelling tasks, probabilistic tasks; check out our [enhancement proposal](https://github.com/sktime/enhancement-proposals) to find out more about the design process  | ambitious :-) | 
-
-### Applied neuroscience projects
-#### Project 1: Classification using EEG 
-Mentor: @TonyBagnall
-
-Electroencephalograms (EEG) and magnetoencephalography (MEG) are techniques for measuring, directly or indirectly, actual or relative changes in voltage throughout the body. This type of time series data is often related to classification problems. EEG and MEG are also central to human computer interface research. The question we wish to address on this project is, what is the best way to make predictions from ECG/EEG and MEG? We will treat the problem as time series classification. We have an existing database of publicly available labelled EEG/MEG datasets, tools in both Python for time series classification and collaborators who are expert in traditional techniques for analysing EEG/MEG. Our ultimate goal is an effective automated end-to-end pipeline for EEG/MEG classification using open source software such as sktime. This would encourage reproducible research in the field and facilitate more widespread analysis. This ten week project will contribute to this goal and will involve three phases. The first will involve implementation of a pipeline benchmark approach of feature extraction and standard classification. This will require standard toolkits for features such as wavelets as soft dependencies in sktime and the evaluation of existing techniques with a range of transformation/scikit-learn  classifier combinations. The second phase will involve the development of existing time series classification algorithms to work directly with EEG data. The final phase will be to help construct and manage an experimental scheme to compare the performance of a range of algorithms on problems of this kind.   
- 
-#### Project 2: Detecting Early Onset Dementia
-Mentor: @TonyBagnall
-
-Sea Hero Quest (SHQ) is a citizen science project which uses gamification as a means to collect large scale data for future use in preclinical dementia diagnosis. SHQ has to date collected data from 4.5 million healthy people worldwide. In addition, our collaborator Prof. Hornberger has patient cohort data on the game. The game itself collects basic demographic and level outcome measures, and trajectory data (position, heading direction) for each player in each level is collected every 500ms. This fully anonymised data can potentially be used to predict the risk of early onset of dementia through trajectory information. This project will involve developing a direct interface the SHQ game so that we can develop tools to process data and ultimately, attempt to make predictions. 
+Projects are listed on the Outreachy project page (https://www.outreachy.org/communities/cfp/sktime/), but we welcome your own ideas and interests on what to work on.
 
 ## Mentors
 
