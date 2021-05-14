@@ -1,1 +1,1 @@
-This page has moved to https://github.com/sktime/community-council/blob/main/conferences/PyData_Global_2020/sprint.md
+This page has moved to https://github.com/sktime/community-council/blob/main/conferences/PyData_Amsterdam_2020/sprint.md
