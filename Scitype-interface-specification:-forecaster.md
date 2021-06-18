@@ -1,4 +1,6 @@
 
+WARNING: this is outdated, interface has been refactored since
+
 # Scitype interface specification: forecaster
 
 ## Quick extension reference
