@@ -1,5 +1,5 @@
 
-WARNING: this is outdated, interface has been refactored since
+WARNING: this is outdated, interface has been refactored since - refer to sphinx docs and [current extension templates](https://github.com/alan-turing-institute/sktime/blob/main/extension_templates/forecasting.py)
 
 # Scitype interface specification: forecaster
 
