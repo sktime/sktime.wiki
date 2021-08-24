@@ -1,1 +1,1 @@
-Document moved to: http://www.sktime.org/en/latest/mentoring.html
+Document moved to: https://www.sktime.org/en/latest/get_involved/mentoring.html
