@@ -1,1 +1,1 @@
-This page has moved to our website. Please go to: https://www.sktime.org/en/latest/related_software.html
+This page has moved to our website. Please go to: https://www.sktime.net/en/latest/related_software.html
