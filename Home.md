@@ -2,7 +2,7 @@
 
 Please visit one of the following pages instead:
 
-* for technical documentation: the official [sktime documentation page](https://www.sktime.org/en/latest/)
+* for technical documentation: the official [sktime documentation page](https://www.sktime.net/en/latest/)
 * for meeting minutes: the [sktime community org repository](https://github.com/sktime/community-org)
 * for design documents: the [sktime enhancement proposal repository](https://github.com/sktime/enhancement-proposals)
 * for details on mentoring and internships: the [sktime mentoring and internships repository](https://github.com/sktime/mentoring)
